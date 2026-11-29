@@ -1660,7 +1660,7 @@ html.js .hero-reveal.revealed {
 }
 
 .skit-section {
-  padding-top: clamp(48px, 7vw, 88px);
+  padding-top: clamp(28px, 6vw, 76px);
   padding-bottom: var(--section-pad);
 }
 
@@ -1669,26 +1669,26 @@ html.js .hero-reveal.revealed {
 }
 
 .skit-header-block {
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-5);
 }
 
 .skit-title {
-  margin-top: var(--space-3);
+  margin-top: var(--space-2);
   margin-bottom: var(--space-3);
 }
 
 .skit-stage-wrapper {
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-5);
 }
 
 .skit-state-card {
   text-align: center;
-  padding: clamp(32px, 5vw, 56px) var(--space-5);
+  padding: clamp(28px, 5vw, 56px) var(--space-4);
   margin: 0;
 }
 
 .skit-state-card h2 {
-  font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+  font-size: clamp(1.35rem, 2.5vw, 1.9rem);
   margin-bottom: var(--space-3);
 }
 
@@ -1709,7 +1709,7 @@ html.js .hero-reveal.revealed {
 .skit-countdown {
   font-family: var(--font-serif);
   font-variant-numeric: tabular-nums;
-  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-size: clamp(2.25rem, 8vw, 4rem);
   font-weight: 700;
   line-height: 1.1;
   color: var(--color-text);
@@ -1730,11 +1730,16 @@ html.js .hero-reveal.revealed {
   border: 1px solid var(--color-border);
   border-bottom: none;
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  padding: var(--space-3) var(--space-4);
-  font-size: 0.875rem;
+  padding: 10px var(--space-4);
+  font-size: 0.8125rem;
   font-weight: 600;
   color: var(--color-text);
   font-variant-numeric: tabular-nums;
+}
+
+body.skit-fs-lock {
+  overflow: hidden !important;
+  touch-action: none;
 }
 
 .skit-player-shell {
@@ -1747,14 +1752,21 @@ html.js .hero-reveal.revealed {
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-touch-callout: none;
   outline: none;
+  touch-action: manipulation;
 }
 
-.skit-player-shell:fullscreen {
-  border-radius: 0;
-  border: none;
-  width: 100vw;
-  height: 100vh;
+.skit-player-shell:fullscreen,
+.skit-player-shell.is-pseudo-fullscreen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  aspect-ratio: auto !important;
+  z-index: 9999 !important;
+  border-radius: 0 !important;
+  border: none !important;
 }
 
 .skit-video {
@@ -1764,12 +1776,17 @@ html.js .hero-reveal.revealed {
   object-fit: contain;
   background: #000000;
   pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+
+.skit-player-shell.is-blackout .skit-video {
+  opacity: 0 !important;
 }
 
 .skit-shield {
   position: absolute;
   inset: 0;
-  bottom: 56px;
+  bottom: 64px;
   z-index: 2;
   cursor: pointer;
 }
@@ -1780,19 +1797,78 @@ html.js .hero-reveal.revealed {
   pointer-events: none;
   user-select: none;
   font-family: var(--font-sans);
-  font-size: clamp(0.625rem, 1.1vw, 0.75rem);
+  font-size: clamp(0.6rem, 1.1vw, 0.75rem);
   font-weight: 600;
-  letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.34);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
-  padding: 6px 10px;
-  transition: opacity 0.4s ease;
+  letter-spacing: 0.07em;
+  color: rgba(255, 255, 255, 0.36);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+  padding: 4px 8px;
+  max-width: calc(100% - 24px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.skit-watermark.wm-pos-0 { top: 14px; left: 16px; }
-.skit-watermark.wm-pos-1 { top: 14px; right: 16px; }
-.skit-watermark.wm-pos-2 { bottom: 68px; right: 16px; }
-.skit-watermark.wm-pos-3 { bottom: 68px; left: 16px; }
+.skit-watermark.wm-pos-0 { top: 10px; left: 12px; }
+.skit-watermark.wm-pos-1 { top: 10px; right: 12px; }
+.skit-watermark.wm-pos-2 { bottom: 72px; right: 12px; }
+.skit-watermark.wm-pos-3 { bottom: 72px; left: 12px; }
+
+.skit-center-watermark {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-sans);
+  font-size: clamp(0.625rem, 1.3vw, 0.85rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.18);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
+  transform: rotate(-14deg);
+  transition: top 1.5s ease, left 1.5s ease;
+}
+
+.skit-center-watermark.cwm-pos-0 { top: 32%; left: 14%; }
+.skit-center-watermark.cwm-pos-1 { top: 28%; left: 32%; }
+.skit-center-watermark.cwm-pos-2 { top: 52%; left: 26%; }
+.skit-center-watermark.cwm-pos-3 { top: 44%; left: 12%; }
+
+.skit-blackout {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: #0B0A09;
+  color: #FFFFFF;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-5);
+}
+
+.skit-player-shell.is-blackout .skit-blackout {
+  display: flex;
+}
+
+.skit-blackout-inner {
+  max-width: 36ch;
+}
+
+.skit-blackout-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  font-weight: 600;
+  color: #FFFFFF;
+  margin-bottom: var(--space-2);
+}
+
+.skit-blackout-msg {
+  font-size: 0.875rem;
+  color: #CFC8BC;
+  margin-bottom: var(--space-4);
+}
 
 .skit-center-play {
   position: absolute;
@@ -1800,16 +1876,17 @@ html.js .hero-reveal.revealed {
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 4;
-  width: 68px;
-  height: 68px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   background: rgba(109, 40, 217, 0.92);
   color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  touch-action: manipulation;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
   transition: transform var(--dur-hover) var(--ease), background-color var(--dur-hover) var(--ease), opacity var(--dur-hover) var(--ease);
 }
@@ -1831,11 +1908,19 @@ html.js .hero-reveal.revealed {
   bottom: 0;
   z-index: 5;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
-  background: linear-gradient(transparent, rgba(15, 14, 12, 0.92));
+  gap: 6px var(--space-2);
+  padding: var(--space-3) var(--space-3) max(var(--space-2), env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, rgba(15, 14, 12, 0.94));
   color: #FFFFFF;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.skit-player-shell.controls-hidden .skit-controls {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px);
 }
 
 .skit-ctrl-btn {
@@ -1851,6 +1936,7 @@ html.js .hero-reveal.revealed {
   border-radius: var(--radius);
   color: #FFFFFF;
   cursor: pointer;
+  touch-action: manipulation;
   transition: background-color var(--dur-hover) var(--ease);
 }
 
@@ -1860,9 +1946,10 @@ html.js .hero-reveal.revealed {
 
 .skit-seek-wrap {
   flex: 1;
-  min-width: 0;
+  min-width: 120px;
   display: flex;
   align-items: center;
+  height: 32px;
 }
 
 .skit-seek {
@@ -1870,6 +1957,7 @@ html.js .hero-reveal.revealed {
   height: 6px;
   accent-color: #8B5CF6;
   cursor: pointer;
+  touch-action: none;
 }
 
 .skit-time {
@@ -1878,6 +1966,41 @@ html.js .hero-reveal.revealed {
   color: #E5E1D8;
   white-space: nowrap;
   padding: 0 var(--space-1);
+}
+
+@media (max-width: 600px) {
+  .skit-controls {
+    padding: 8px 10px max(8px, env(safe-area-inset-bottom));
+    gap: 2px 6px;
+  }
+  .skit-seek-wrap {
+    order: -1;
+    flex: 1 0 100%;
+    height: 28px;
+    padding: 0 4px;
+  }
+  .skit-time {
+    margin-right: auto;
+  }
+  .skit-shield {
+    bottom: 84px;
+  }
+  .skit-watermark.wm-pos-2,
+  .skit-watermark.wm-pos-3 {
+    bottom: 92px;
+  }
+  .skit-center-play {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media print {
+  .skit-stage-wrapper,
+  .skit-player-shell,
+  .skit-video {
+    display: none !important;
+  }
 }
 
 .skit-info-grid {

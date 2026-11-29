@@ -2,7 +2,7 @@
   'use strict';
 
   var START_MS = Date.parse('2026-11-29T15:45:00+05:30');
-  var END_MS = Date.parse('2026-11-29T16:00:00+05:30');
+  var END_MS = Date.parse('2026-11-29T16:30:00+05:30');
   var CONFIG_URL = '/mahabharat-skit/live-config.json';
 
   var root = document.getElementById('skit-root');
@@ -17,9 +17,28 @@
   var tickTimer = null;
   var syncTimer = null;
   var watermarkTimer = null;
+  var controlsHideTimer = null;
+  var blackoutTimer = null;
   var configPolling = false;
   var videoEl = null;
   var playerShell = null;
+  var blackoutEl = null;
+  var isPseudoFullscreen = false;
+  var sessionTag = createSessionTag();
+
+  function createSessionTag() {
+    try {
+      var arr = new Uint8Array(4);
+      window.crypto.getRandomValues(arr);
+      var hex = '';
+      for (var i = 0; i < arr.length; i++) {
+        hex += arr[i].toString(16).padStart(2, '0').toUpperCase();
+      }
+      return 'SID-' + hex;
+    } catch (e) {
+      return 'SID-' + String(Date.now()).slice(-6);
+    }
+  }
 
   function getNow() {
     return Date.now() + clockOffsetMs;
@@ -92,7 +111,7 @@
     timerEl.textContent = formatDuration(remainingMs);
 
     var desc = document.createElement('p');
-    desc.textContent = 'This screening will unlock automatically at 3:45 PM IST today (November 29, 2026) and close permanently at 4:00 PM IST. Keep this tab open or return during the window.';
+    desc.textContent = 'This screening will unlock automatically at 3:45 PM IST today (November 29, 2026) and close permanently at 4:30 PM IST. Keep this tab open or return during the window.';
 
     card.appendChild(kicker);
     card.appendChild(heading);
@@ -118,7 +137,7 @@
     heading.textContent = reasonTitle || 'Screening has ended';
 
     var desc = document.createElement('p');
-    desc.textContent = reasonText || 'The Mahabharat Skit screening window (November 29, 2026, 3:45 PM – 4:00 PM IST) has closed. Playback and streaming access are now disabled.';
+    desc.textContent = reasonText || 'The Mahabharat Skit screening window (November 29, 2026, 3:45 PM – 4:30 PM IST) has closed. Playback and streaming access are now disabled.';
 
     card.appendChild(kicker);
     card.appendChild(heading);
@@ -170,7 +189,7 @@
 
     var kicker = document.createElement('p');
     kicker.className = 'skit-state-kicker';
-    kicker.textContent = '3:45 PM – 4:00 PM IST Window Active';
+    kicker.textContent = '3:45 PM – 4:30 PM IST Window Active';
 
     var heading = document.createElement('h2');
     heading.textContent = 'Connecting to protected stream\u2026';
@@ -184,16 +203,42 @@
     root.appendChild(card);
   }
 
-  function teardownPlayer() {
-    if (watermarkTimer) {
-      clearInterval(watermarkTimer);
-      watermarkTimer = null;
+  function exitAllFullscreen() {
+    if (isPseudoFullscreen && playerShell) {
+      playerShell.classList.remove('is-pseudo-fullscreen');
+      document.body.classList.remove('skit-fs-lock');
+      isPseudoFullscreen = false;
     }
     if (document.fullscreenElement) {
       try {
         document.exitFullscreen().catch(function () {});
       } catch (e) {}
+    } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+      try {
+        document.webkitExitFullscreen();
+      } catch (e) {}
     }
+    if (window.screen && window.screen.orientation && window.screen.orientation.unlock) {
+      try {
+        window.screen.orientation.unlock();
+      } catch (e) {}
+    }
+  }
+
+  function teardownPlayer() {
+    if (watermarkTimer) {
+      clearInterval(watermarkTimer);
+      watermarkTimer = null;
+    }
+    if (controlsHideTimer) {
+      clearTimeout(controlsHideTimer);
+      controlsHideTimer = null;
+    }
+    if (blackoutTimer) {
+      clearTimeout(blackoutTimer);
+      blackoutTimer = null;
+    }
+    exitAllFullscreen();
     if (hlsInstance) {
       try {
         hlsInstance.destroy();
@@ -215,6 +260,7 @@
     }
     liveConfig = null;
     playerShell = null;
+    blackoutEl = null;
   }
 
   function createMaskedKeyLoader(maskBytes) {
@@ -244,6 +290,37 @@
     };
   }
 
+  function activateBlackout(reason, autoClearMs) {
+    if (currentState !== 'live' || !playerShell || !blackoutEl) return;
+    if (videoEl && !videoEl.paused) {
+      videoEl.pause();
+    }
+    playerShell.classList.add('is-blackout');
+    var msgEl = blackoutEl.querySelector('.skit-blackout-msg');
+    if (msgEl) {
+      msgEl.textContent = reason || 'Protected view paused while window is inactive.';
+    }
+    if (blackoutTimer) {
+      clearTimeout(blackoutTimer);
+      blackoutTimer = null;
+    }
+    if (autoClearMs) {
+      blackoutTimer = setTimeout(function () {
+        if (!document.hidden && document.hasFocus && document.hasFocus()) {
+          clearBlackout(false);
+        }
+      }, autoClearMs);
+    }
+  }
+
+  function clearBlackout(autoResume) {
+    if (!playerShell || !blackoutEl) return;
+    playerShell.classList.remove('is-blackout');
+    if (autoResume && videoEl && videoEl.paused && getNow() < END_MS) {
+      videoEl.play().catch(function () {});
+    }
+  }
+
   function buildPlayerUI(config) {
     if (!window.Hls || !window.Hls.isSupported()) {
       renderEnded(
@@ -255,7 +332,7 @@
 
     currentState = 'live';
     liveConfig = config;
-    setBadge('Live Now · Ends 4:00 PM IST', 'status-live');
+    setBadge('Live Now · Ends 4:30 PM IST', 'status-live');
     root.innerHTML = '';
 
     var bar = document.createElement('div');
@@ -280,6 +357,7 @@
     videoEl.setAttribute('webkit-playsinline', '');
     videoEl.setAttribute('disablePictureInPicture', '');
     videoEl.setAttribute('disableRemotePlayback', '');
+    videoEl.setAttribute('x-webkit-airplay', 'deny');
     videoEl.setAttribute('controlsList', 'nodownload noplaybackrate noremoteplayback');
     videoEl.preload = 'metadata';
 
@@ -297,7 +375,27 @@
     var watermark = document.createElement('div');
     watermark.className = 'skit-watermark wm-pos-0';
     watermark.setAttribute('aria-hidden', 'true');
-    watermark.textContent = 'ARRIVA \u00B7 PRIVATE SCREENING \u00B7 29 NOV 2026 \u00B7 NO DOWNLOAD';
+    watermark.textContent = 'ARRIVA \u00B7 ' + sessionTag + ' \u00B7 29 NOV 2026 \u00B7 NO RECORDING';
+
+    var centerWatermark = document.createElement('div');
+    centerWatermark.className = 'skit-center-watermark cwm-pos-0';
+    centerWatermark.setAttribute('aria-hidden', 'true');
+    centerWatermark.textContent = 'ARRIVA PRIVATE SCREENING \u00B7 ' + sessionTag + ' \u00B7 15:45\u201316:30 IST';
+
+    blackoutEl = document.createElement('div');
+    blackoutEl.className = 'skit-blackout';
+    blackoutEl.innerHTML =
+      '<div class="skit-blackout-inner">' +
+      '<p class="skit-blackout-title">Protected Screening Paused</p>' +
+      '<p class="skit-blackout-msg">Screen capture protection active while window is unfocused.</p>' +
+      '<button type="button" class="btn btn-primary skit-blackout-btn">Resume Playback</button>' +
+      '</div>';
+
+    var resumeBtn = blackoutEl.querySelector('.skit-blackout-btn');
+    resumeBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      clearBlackout(true);
+    });
 
     var controls = document.createElement('div');
     controls.className = 'skit-controls';
@@ -342,16 +440,18 @@
     fsBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>';
 
     controls.appendChild(playBtn);
-    controls.appendChild(seekWrap);
     controls.appendChild(timeLabel);
+    controls.appendChild(seekWrap);
     controls.appendChild(muteBtn);
     controls.appendChild(fsBtn);
 
     playerShell.appendChild(videoEl);
     playerShell.appendChild(shield);
     playerShell.appendChild(watermark);
+    playerShell.appendChild(centerWatermark);
     playerShell.appendChild(centerPlayBtn);
     playerShell.appendChild(controls);
+    playerShell.appendChild(blackoutEl);
 
     root.appendChild(bar);
     root.appendChild(playerShell);
@@ -360,7 +460,23 @@
     watermarkTimer = setInterval(function () {
       wmPos = (wmPos + 1) % 4;
       watermark.className = 'skit-watermark wm-pos-' + wmPos;
-    }, 18000);
+      centerWatermark.className = 'skit-center-watermark cwm-pos-' + ((wmPos + 2) % 4);
+    }, 12000);
+
+    function scheduleControlsAutoHide() {
+      if (!playerShell) return;
+      playerShell.classList.remove('controls-hidden');
+      if (controlsHideTimer) {
+        clearTimeout(controlsHideTimer);
+      }
+      if (videoEl && !videoEl.paused) {
+        controlsHideTimer = setTimeout(function () {
+          if (playerShell && videoEl && !videoEl.paused) {
+            playerShell.classList.add('controls-hidden');
+          }
+        }, 3200);
+      }
+    }
 
     function blockEvent(e) {
       e.preventDefault();
@@ -379,6 +495,8 @@
 
     function togglePlay() {
       if (!videoEl) return;
+      clearBlackout(false);
+      scheduleControlsAutoHide();
       if (videoEl.paused) {
         videoEl.play().catch(function () {});
       } else {
@@ -388,29 +506,71 @@
 
     function toggleMute() {
       if (!videoEl) return;
+      scheduleControlsAutoHide();
       videoEl.muted = !videoEl.muted;
       muteBtn.innerHTML = videoEl.muted ? volOffSvg : volOnSvg;
       muteBtn.setAttribute('aria-label', videoEl.muted ? 'Unmute' : 'Mute');
     }
 
+    function enterPseudoFullscreen() {
+      if (!playerShell) return;
+      playerShell.classList.add('is-pseudo-fullscreen');
+      document.body.classList.add('skit-fs-lock');
+      isPseudoFullscreen = true;
+      scheduleControlsAutoHide();
+    }
+
     function toggleFullscreen() {
       if (!playerShell) return;
-      if (document.fullscreenElement) {
-        document.exitFullscreen().catch(function () {});
-      } else if (playerShell.requestFullscreen) {
-        playerShell.requestFullscreen().catch(function () {});
+      scheduleControlsAutoHide();
+      if (document.fullscreenElement || document.webkitFullscreenElement || isPseudoFullscreen) {
+        exitAllFullscreen();
+        return;
+      }
+      var reqFs = playerShell.requestFullscreen || playerShell.webkitRequestFullscreen;
+      if (reqFs) {
+        try {
+          var p = reqFs.call(playerShell);
+          if (p && typeof p.then === 'function') {
+            p.then(function () {
+              if (window.screen && window.screen.orientation && window.screen.orientation.lock) {
+                window.screen.orientation.lock('landscape').catch(function () {});
+              }
+            }).catch(function () {
+              enterPseudoFullscreen();
+            });
+          }
+        } catch (err) {
+          enterPseudoFullscreen();
+        }
+      } else {
+        enterPseudoFullscreen();
       }
     }
 
     playBtn.addEventListener('click', togglePlay);
     centerPlayBtn.addEventListener('click', togglePlay);
-    shield.addEventListener('click', togglePlay);
+    shield.addEventListener('click', function () {
+      if (playerShell && playerShell.classList.contains('controls-hidden') && videoEl && !videoEl.paused) {
+        scheduleControlsAutoHide();
+        return;
+      }
+      togglePlay();
+    });
     shield.addEventListener('dblclick', toggleFullscreen);
     muteBtn.addEventListener('click', toggleMute);
     fsBtn.addEventListener('click', toggleFullscreen);
 
+    playerShell.addEventListener('pointermove', scheduleControlsAutoHide);
+    playerShell.addEventListener('touchstart', scheduleControlsAutoHide, { passive: true });
+    controls.addEventListener('click', scheduleControlsAutoHide);
+
     playerShell.addEventListener('keydown', function (e) {
-      if (e.key === ' ' || e.key === 'k' || e.key === 'K') {
+      scheduleControlsAutoHide();
+      if (e.key === 'Escape' && isPseudoFullscreen) {
+        e.preventDefault();
+        exitAllFullscreen();
+      } else if (e.key === ' ' || e.key === 'k' || e.key === 'K') {
         e.preventDefault();
         togglePlay();
       } else if (e.key === 'm' || e.key === 'M') {
@@ -432,17 +592,25 @@
       playBtn.innerHTML = pauseIconSvg;
       playBtn.setAttribute('aria-label', 'Pause');
       centerPlayBtn.classList.add('is-hidden');
+      playerShell.classList.add('is-playing');
+      scheduleControlsAutoHide();
     });
 
     videoEl.addEventListener('pause', function () {
       playBtn.innerHTML = playIconSvg;
       playBtn.setAttribute('aria-label', 'Play');
       centerPlayBtn.classList.remove('is-hidden');
+      playerShell.classList.remove('is-playing');
+      playerShell.classList.remove('controls-hidden');
+      if (controlsHideTimer) {
+        clearTimeout(controlsHideTimer);
+      }
     });
 
     var userSeeking = false;
     seekInput.addEventListener('input', function () {
       userSeeking = true;
+      scheduleControlsAutoHide();
       if (videoEl && isFinite(videoEl.duration) && videoEl.duration > 0) {
         var previewSec = (parseFloat(seekInput.value) / 100) * videoEl.duration;
         timeLabel.textContent = formatPlayerTime(previewSec) + ' / ' + formatPlayerTime(videoEl.duration);
@@ -453,6 +621,7 @@
         videoEl.currentTime = (parseFloat(seekInput.value) / 100) * videoEl.duration;
       }
       userSeeking = false;
+      scheduleControlsAutoHide();
     });
 
     function syncProgress() {
@@ -489,7 +658,7 @@
         } else {
           renderEnded(
             'Stream interrupted',
-            'The protected stream could not continue. Please reload if within the 3:45 PM – 4:00 PM IST window.'
+            'The protected stream could not continue. Please reload if within the 3:45 PM – 4:30 PM IST window.'
           );
         }
       }
@@ -568,7 +737,6 @@
       return;
     }
 
-    // Inside live window [START_MS, END_MS)
     if (currentState === 'live') {
       var remEl = document.getElementById('skit-remaining-window');
       if (remEl) {
@@ -594,18 +762,61 @@
     }
   }
 
-  function installKeyGuards() {
-    document.addEventListener('keydown', function (e) {
+  function installGuards() {
+    try {
+      if (navigator.mediaDevices && typeof navigator.mediaDevices.getDisplayMedia === 'function') {
+        navigator.mediaDevices.getDisplayMedia = function () {
+          return Promise.reject(new DOMException('Screen capture is restricted during private screening.', 'NotAllowedError'));
+        };
+      }
+    } catch (e) {}
+
+    function handleCaptureShortcut(e) {
       var k = (e.key || '').toLowerCase();
       var mod = e.ctrlKey || e.metaKey;
-      if (e.key === 'F12' || (mod && k === 's') || (mod && k === 'u') || (mod && e.shiftKey && (k === 'i' || k === 'j' || k === 'c'))) {
+      var isScreenshotKey =
+        e.key === 'PrintScreen' ||
+        (e.metaKey && e.shiftKey && (k === 's' || k === '3' || k === '4' || k === '5')) ||
+        (e.ctrlKey && e.shiftKey && k === 's');
+      if (isScreenshotKey) {
         e.preventDefault();
+        activateBlackout('Screen capture shortcut detected. Playback paused.', 2500);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText('').catch(function () {});
+        }
+        return;
+      }
+      if (
+        e.key === 'F12' ||
+        (mod && k === 's') ||
+        (mod && k === 'u') ||
+        (mod && e.shiftKey && (k === 'i' || k === 'j' || k === 'c'))
+      ) {
+        e.preventDefault();
+      }
+    }
+
+    document.addEventListener('keydown', handleCaptureShortcut);
+    document.addEventListener('keyup', function (e) {
+      if (e.key === 'PrintScreen') {
+        activateBlackout('Screenshot attempt blocked. Playback paused.', 2500);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText('').catch(function () {});
+        }
       }
     });
 
     document.addEventListener('visibilitychange', function () {
-      if (!document.hidden && clockSynced) {
+      if (document.hidden) {
+        activateBlackout('Playback paused when tab or app is hidden (Capture Protection).');
+      } else if (clockSynced) {
         syncServerTime().then(evaluateWindow).catch(function () {});
+      }
+    });
+
+    window.addEventListener('blur', function () {
+      if (currentState === 'live' && videoEl && !videoEl.paused) {
+        activateBlackout('Playback paused while window is inactive (Capture Protection).');
       }
     });
 
@@ -630,7 +841,7 @@
       });
   }
 
-  installKeyGuards();
+  installGuards();
   if (document.readyState !== 'loading') {
     boot();
   } else {
