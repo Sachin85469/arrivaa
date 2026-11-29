@@ -5,6 +5,8 @@ const os = require('os');
 const fs = require('fs');
 
 const chromePath = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const firebaseCfg = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', '..', 'firebase.json'), 'utf8'));
+const cspHeader = firebaseCfg.hosting.headers[0].headers.find(h => h.key === 'Content-Security-Policy').value;
 const websiteDir = fs.existsSync(path.resolve(__dirname, '..', '..', 'website'))
   ? path.resolve(__dirname, '..', '..', 'website')
   : path.resolve(__dirname, '..', 'website');
@@ -68,10 +70,10 @@ function createStaticServer(rootDir, port) {
     if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
       const notFoundPath = path.join(rootDir, '404.html');
       if (fs.existsSync(notFoundPath)) {
-        res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+        res.writeHead(404, { 'Content-Security-Policy': cspHeader, 'Content-Type': 'text/html; charset=utf-8' });
         fs.createReadStream(notFoundPath).pipe(res);
       } else {
-        res.writeHead(404);
+        res.writeHead(404, { 'Content-Security-Policy': cspHeader });
         res.end('Not Found');
       }
       return;
@@ -79,7 +81,7 @@ function createStaticServer(rootDir, port) {
 
     const ext = path.extname(filePath);
     const contentType = mimeTypes[ext] || 'application/octet-stream';
-    res.writeHead(200, { 'Content-Type': contentType });
+    res.writeHead(200, { 'Content-Security-Policy': cspHeader, 'Content-Type': contentType });
     fs.createReadStream(filePath).pipe(res);
   });
 
@@ -105,6 +107,7 @@ async function run() {
     '/orvix/privacy/',
     '/privacy/',
     '/contact/',
+    '/mahabharat-skit/',
     '/privacy.html',
     '/404.html',
     // Non-trailing slash (should redirect to trailing slash)
@@ -116,7 +119,8 @@ async function run() {
     '/orvix',
     '/orvix/privacy',
     '/privacy',
-    '/contact'
+    '/contact',
+    '/mahabharat-skit'
   ];
 
   let routeFailures = 0;
@@ -159,6 +163,7 @@ async function run() {
 
   const externalRequests = [];
   const consoleErrors = [];
+  const overflowIssues = [];
 
   ws.onmessage = (event) => {
     const msg = JSON.parse(event.data);
@@ -180,6 +185,16 @@ async function run() {
         consoleErrors.push(text);
       }
     }
+    if (msg.method === 'Log.entryAdded') {
+      if (msg.params.entry && msg.params.entry.level === 'error') {
+        const entryUrl = msg.params.entry.url || '';
+        const txt = msg.params.entry.text || '';
+        const isUnstagedLiveConfig = entryUrl.includes('live-config.json') && txt.includes('404');
+        if (!isUnstagedLiveConfig) {
+          consoleErrors.push(txt + (entryUrl ? ' (' + entryUrl + ')' : ''));
+        }
+      }
+    }
   };
 
   await new Promise((resolve, reject) => {
@@ -191,6 +206,7 @@ async function run() {
   await send('Page.enable');
   await send('Network.enable');
   await send('Runtime.enable');
+  await send('Log.enable');
 
   console.log('\n--- Step 4: Testing every page in Chrome at 360, 768, 1280 & capturing screenshots ---');
   const pagesToTest = [
@@ -203,7 +219,8 @@ async function run() {
     { name: 'orvix', url: `http://localhost:${httpPort}/orvix/` },
     { name: 'orvix-privacy', url: `http://localhost:${httpPort}/orvix/privacy/` },
     { name: 'studio-privacy', url: `http://localhost:${httpPort}/privacy/` },
-    { name: 'contact', url: `http://localhost:${httpPort}/contact/` }
+    { name: 'contact', url: `http://localhost:${httpPort}/contact/` },
+    { name: 'mahabharat-skit', url: `http://localhost:${httpPort}/mahabharat-skit/` }
   ];
 
   const viewports = [
@@ -231,7 +248,9 @@ async function run() {
         expression: 'document.documentElement.scrollWidth > window.innerWidth'
       });
       if (overflowEval.result && overflowEval.result.value) {
-        console.warn(`  WARNING: Horizontal overflow detected on ${p.name} at width ${vp.width}!`);
+        const msg = `Horizontal overflow detected on ${p.name} at width ${vp.width}!`;
+        console.error('  FAIL: ' + msg);
+        overflowIssues.push(msg);
       }
 
       // Save screenshot for home, tourist-guide, and tourist-guide-privacy
@@ -252,11 +271,11 @@ async function run() {
     externalRequests.forEach(u => console.error('  - ' + u));
   }
 
-  console.log('\n--- Step 6: Console Error Audit ---');
+  console.log('\n--- Step 6: Console & CSP Error Audit ---');
   if (consoleErrors.length === 0) {
-    console.log('PASS: Zero console errors on any page!');
+    console.log('PASS: Zero console or CSP errors on any page!');
   } else {
-    console.error('FAIL: Detected console errors:');
+    console.error('FAIL: Detected console/CSP errors:');
     consoleErrors.forEach(e => console.error('  - ' + e));
   }
 
@@ -264,9 +283,14 @@ async function run() {
   ws.close();
   chromeProc.kill();
   server.close();
+  await wait(400);
   try { fs.rmSync(tempUserData, { recursive: true, force: true }); } catch (e) {}
 
-  console.log('\nVerification complete!');
+  if (routeFailures > 0 || overflowIssues.length > 0 || externalRequests.length > 0 || consoleErrors.length > 0) {
+    console.error('\nVerification FAILED!');
+    process.exit(1);
+  }
+  console.log('\nVerification complete (ALL PASSED)!');
 }
 
 run().catch(err => {

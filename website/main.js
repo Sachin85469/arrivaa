@@ -88,6 +88,12 @@
         }
       }
     });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth >= 768 && nav.classList.contains('is-open')) {
+        closeMenu(false);
+      }
+    });
   }
 
   function initHero() {
@@ -151,11 +157,26 @@
         card.className = 'stop-card';
         card.setAttribute('data-stop', stop.id);
         card.setAttribute('role', 'listitem');
-        card.innerHTML = '<span class="stop-number">' + (idx + 1) + '</span>' +
-          '<div class="stop-details">' +
-          '<span class="stop-name">' + stop.name + '</span>' +
-          '<span class="stop-meta">' + stop.meta + '</span>' +
-          '</div>';
+
+        var numSpan = document.createElement('span');
+        numSpan.className = 'stop-number';
+        numSpan.textContent = String(idx + 1);
+
+        var details = document.createElement('div');
+        details.className = 'stop-details';
+
+        var nameSpan = document.createElement('span');
+        nameSpan.className = 'stop-name';
+        nameSpan.textContent = stop.name;
+
+        var metaSpan = document.createElement('span');
+        metaSpan.className = 'stop-meta';
+        metaSpan.textContent = stop.meta;
+
+        details.appendChild(nameSpan);
+        details.appendChild(metaSpan);
+        card.appendChild(numSpan);
+        card.appendChild(details);
         list.appendChild(card);
       });
     }
@@ -424,6 +445,11 @@
         if (reducedMotion) return;
         e.preventDefault();
 
+        if (item._animTimer) {
+          clearTimeout(item._animTimer);
+          item._animTimer = null;
+        }
+
         if (item.open) {
           var startHeight = content.offsetHeight;
           content.style.height = startHeight + 'px';
@@ -433,7 +459,8 @@
             content.style.height = '0px';
             content.style.opacity = '0';
           });
-          setTimeout(function () {
+          item._animTimer = setTimeout(function () {
+            item._animTimer = null;
             item.open = false;
             content.style.height = '';
             content.style.opacity = '';
@@ -451,7 +478,8 @@
             content.style.height = endHeight + 'px';
             content.style.opacity = '1';
           });
-          setTimeout(function () {
+          item._animTimer = setTimeout(function () {
+            item._animTimer = null;
             content.style.height = '';
             content.style.opacity = '';
             content.style.overflow = '';

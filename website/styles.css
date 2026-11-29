@@ -2042,3 +2042,28 @@ body.skit-fs-lock {
   font-size: 0.9375rem;
   margin-bottom: var(--space-1);
 }
+
+/* CSP-compliant layout and spacing utilities */
+.mt-2 { margin-top: var(--space-2); }
+.mt-3 { margin-top: var(--space-3); }
+.mt-4 { margin-top: var(--space-4); }
+.mt-5 { margin-top: var(--space-5); }
+.mt-7 { margin-top: var(--space-7); }
+.mb-0 { margin-bottom: 0; }
+.mb-2 { margin-bottom: var(--space-2); }
+.mb-3 { margin-bottom: var(--space-3); }
+.mb-4 { margin-bottom: var(--space-4); }
+.mb-5 { margin-bottom: var(--space-5); }
+.mb-6 { margin-bottom: var(--space-6); }
+.prose-wrap { max-width: var(--max-width-prose); }
+.lead-copy { font-size: 1.125rem; color: var(--color-text-secondary); }
+.muted-copy { color: var(--color-text-secondary); }
+.panel-heading-sm { font-size: 1.25rem; margin-bottom: var(--space-2); }
+.contact-link-lg { font-size: 1.1rem; font-weight: 600; }
+.contact-link-ext { font-size: 1.1rem; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+.preview-phone-single { max-width: 320px; margin: 0 auto; }
+.error-subtitle { font-size: 1.5rem; margin-bottom: var(--space-3); }
+.policy-list { margin-top: 0.5rem; padding-left: 1.25rem; }
+.redirect-layout { text-align: center; padding-top: 6rem; }
+.redirect-copy { margin: 1.5rem auto; }
+.redirect-link { font-weight: 600; }

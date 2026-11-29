@@ -44,7 +44,7 @@
     <section class="hero">
       <div class="container">
         <span class="status-label status-testing">In testing &middot; Preparing for closed test</span>
-        <h1 style="margin-top: var(--space-3); margin-bottom: var(--space-4);">Tourist Guide</h1>
+        <h1 class="mt-3 mb-4">Tourist Guide</h1>
         <p class="hero-sub">A focused travel companion built natively for Android, designed for travelers exploring Maharashtra's historic forts, mountain trails, and cultural landmarks.</p>
         <div class="btn-group">
           <a href="https://github.com/Sachin85469/Tourist_Guide_App" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View repository on GitHub</a>
@@ -55,7 +55,7 @@
 
     <section class="section reveal">
       <div class="container">
-        <h2 style="margin-bottom: var(--space-5);">Interface overview</h2>
+        <h2 class="mb-5">Interface overview</h2>
         <div class="screens-scroll-wrap">
           <div class="screens-row">
             <div class="phone-frame screen-card">
@@ -77,9 +77,9 @@
       <div class="container">
         <h2>What it does</h2>
         <p>Tourist Guide helps travelers explore destinations across Maharashtra with confidence. Each destination profile provides curated historical background, operating hours, entry charges, traveler notes, and estimated visit durations.</p>
-        <p style="margin-top: var(--space-4);">The trip planning module organizes multiple stops into sensible day itineraries based on travel group style (solo, friends, or family) and pacing preferences. A Kotlin route planner sequences stops to reduce backtracking across city roads.</p>
-        <p style="margin-top: var(--space-4);">To assist travelers across linguistic regions, on-device translation enables instant speech and text translation between English, Hindi, and Marathi. Translation models execute locally through Google ML Kit without uploading text to external servers. A phrasebook with native pronunciation covers common transport, food, and safety phrases.</p>
-        <p style="margin-top: var(--space-4);">In urgent situations, an emergency SOS button launches the system phone dialer pre-populated with emergency dispatch (112) or opens the SMS client with pre-filled GPS coordinates. Actions rely on Android Intent resolution, so nothing is transmitted without your explicit physical tap.</p>
+        <p class="mt-4">The trip planning module organizes multiple stops into sensible day itineraries based on travel group style (solo, friends, or family) and pacing preferences. A Kotlin route planner sequences stops to reduce backtracking across city roads.</p>
+        <p class="mt-4">To assist travelers across linguistic regions, on-device translation enables instant speech and text translation between English, Hindi, and Marathi. Translation models execute locally through Google ML Kit without uploading text to external servers. A phrasebook with native pronunciation covers common transport, food, and safety phrases.</p>
+        <p class="mt-4">In urgent situations, an emergency SOS button launches the system phone dialer pre-populated with emergency dispatch (112) or opens the SMS client with pre-filled GPS coordinates. Actions rely on Android Intent resolution, so nothing is transmitted without your explicit physical tap.</p>
       </div>
     </section>
 
@@ -87,8 +87,8 @@
       <div class="container">
         <h2>How it works</h2>
         <p>Destination information is synchronized from a cloud database hosted on Supabase and cached locally in an on-device Room SQLite database. Once downloaded, place profiles and itineraries remain accessible even without network reception.</p>
-        <p style="margin-top: var(--space-4);">Mapping utilizes a dual approach: Google Maps SDK delivers urban place searches and street-level views, while osmdroid renders offline vector contour maps for mountain trails and fort treks where cellular networks drop.</p>
-        <p style="margin-top: var(--space-4);">An optional travel chat connects through a lightweight proxy server on Render to Anthropic's Claude API. API credentials reside securely on the backend, authenticated via a private token exchange.</p>
+        <p class="mt-4">Mapping utilizes a dual approach: Google Maps SDK delivers urban place searches and street-level views, while osmdroid renders offline vector contour maps for mountain trails and fort treks where cellular networks drop.</p>
+        <p class="mt-4">An optional travel chat connects through a lightweight proxy server on Render to Anthropic's Claude API. API credentials reside securely on the backend, authenticated via a private token exchange.</p>
       </div>
     </section>
 
@@ -227,7 +227,7 @@
         <div class="privacy-data-block">
           <h2>Privacy and your data</h2>
           <p>Tourist Guide requests location, microphone, and notification permissions only when you actively trigger the corresponding feature. The application collects no advertising identifiers, device fingerprints, or contact address books.</p>
-          <p style="margin-top: var(--space-4);">
+          <p class="mt-4">
             <a href="/tourist-guide/privacy/">Read the Tourist Guide Privacy Policy</a> &middot;
             <a href="/tourist-guide/delete-account/">Account & data deletion guide</a> &middot;
             <a href="/contact/">Contact our developer</a>

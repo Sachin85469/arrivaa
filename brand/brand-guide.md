@@ -27,19 +27,17 @@ Balanced professional and casual. Explain the benefit first, show real product b
 - Treating every product as if it serves the same audience
 
 ## Visual identity
-- **Primary purple:** `#7C3AED`
-- **Light lavender:** `#F8F7FF`
-- **Deep navy:** `#0F172A`
-- **Green accent:** `#10B981`
-- **Typeface:** Poppins
-- **Logo direction:** bold, geometric, uppercase wordmark only
+- **Primary purple:** `#6D28D9` (hover `#5B21B6`, soft tint `#F3EEFF`)
+- **Warm off-white background:** `#F7F4EE` (`#FFFFFF` cards, `#EEE8DA` sand panels, `#E2DBCB` borders)
+- **Deep charcoal text:** `#1E1B16` (secondary `#5C574D`)
+- **Typefaces:** `Fraunces` (editorial display headings) & `Inter` (body/UI), self-hosted WOFF2
+- **Wordmark & domain:** `ARRIVA` studio wordmark on `arrivaa.tech` (`arrivaa-6bab1`)
 
 ## Usage
-- Let purple be the most recognizable accent.
-- Use lavender or white as the main background.
-- Use navy for body text and high contrast.
-- Use green sparingly for small highlights.
-- Keep layouts spacious, readable, and mobile-friendly.
+- Let `#6D28D9` purple serve as the single primary interactive accent.
+- Use `#F7F4EE` warm off-white and `#EEE8DA` sand panels as the main surfaces.
+- Use `#1E1B16` deep charcoal for headings and body copy to preserve strong contrast.
+- Keep layouts spacious, readable, and mobile-friendly with `>= 44x44px` touch targets.
 - Prefer genuine app screenshots and screen recordings over generic stock visuals.
 - Product brands use the unified naming system: ARRIVA Tourist Guide, ARRIVA NEXUS, ARRIVA ORVIX.
 
