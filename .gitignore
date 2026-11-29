@@ -18,3 +18,4 @@ website/mahabharat-skit/stream/
 website/mahabharat-skit/live-config.json
 firebase-debug.log
 firebase-debug.*.log
+.firebase/
