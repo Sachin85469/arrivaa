@@ -24,6 +24,7 @@
   var playerShell = null;
   var blackoutEl = null;
   var isPseudoFullscreen = false;
+  var fsTransitioning = false;
   var sessionTag = createSessionTag();
 
   function createSessionTag() {
@@ -350,6 +351,9 @@
     playerShell.setAttribute('tabindex', '0');
     playerShell.setAttribute('aria-label', 'Mahabharat Skit protected video player');
 
+    var videoStage = document.createElement('div');
+    videoStage.className = 'skit-video-stage';
+
     videoEl = document.createElement('video');
     videoEl.className = 'skit-video';
     videoEl.playsInline = true;
@@ -380,14 +384,14 @@
     var centerWatermark = document.createElement('div');
     centerWatermark.className = 'skit-center-watermark cwm-pos-0';
     centerWatermark.setAttribute('aria-hidden', 'true');
-    centerWatermark.textContent = 'ARRIVA PRIVATE SCREENING \u00B7 ' + sessionTag + ' \u00B7 15:45\u201316:30 IST';
+    centerWatermark.textContent = 'ARRIVA \u00B7 ' + sessionTag + ' \u00B7 15:45\u201316:30 IST';
 
     blackoutEl = document.createElement('div');
     blackoutEl.className = 'skit-blackout';
     blackoutEl.innerHTML =
       '<div class="skit-blackout-inner">' +
       '<p class="skit-blackout-title">Protected Screening Paused</p>' +
-      '<p class="skit-blackout-msg">Screen capture protection active while window is unfocused.</p>' +
+      '<p class="skit-blackout-msg">Screen capture protection active while window is inactive.</p>' +
       '<button type="button" class="btn btn-primary skit-blackout-btn">Resume Playback</button>' +
       '</div>';
 
@@ -445,13 +449,15 @@
     controls.appendChild(muteBtn);
     controls.appendChild(fsBtn);
 
-    playerShell.appendChild(videoEl);
-    playerShell.appendChild(shield);
-    playerShell.appendChild(watermark);
-    playerShell.appendChild(centerWatermark);
-    playerShell.appendChild(centerPlayBtn);
+    videoStage.appendChild(videoEl);
+    videoStage.appendChild(shield);
+    videoStage.appendChild(watermark);
+    videoStage.appendChild(centerWatermark);
+    videoStage.appendChild(centerPlayBtn);
+    videoStage.appendChild(blackoutEl);
+
+    playerShell.appendChild(videoStage);
     playerShell.appendChild(controls);
-    playerShell.appendChild(blackoutEl);
 
     root.appendChild(bar);
     root.appendChild(playerShell);
@@ -469,9 +475,11 @@
       if (controlsHideTimer) {
         clearTimeout(controlsHideTimer);
       }
-      if (videoEl && !videoEl.paused) {
+      var inFullscreen = !!(document.fullscreenElement || document.webkitFullscreenElement || isPseudoFullscreen);
+      if (inFullscreen && videoEl && !videoEl.paused) {
         controlsHideTimer = setTimeout(function () {
-          if (playerShell && videoEl && !videoEl.paused) {
+          var stillFs = !!(document.fullscreenElement || document.webkitFullscreenElement || isPseudoFullscreen);
+          if (playerShell && videoEl && !videoEl.paused && stillFs) {
             playerShell.classList.add('controls-hidden');
           }
         }, 3200);
@@ -512,6 +520,13 @@
       muteBtn.setAttribute('aria-label', videoEl.muted ? 'Unmute' : 'Mute');
     }
 
+    function markFsTransition() {
+      fsTransitioning = true;
+      setTimeout(function () {
+        fsTransitioning = false;
+      }, 700);
+    }
+
     function enterPseudoFullscreen() {
       if (!playerShell) return;
       playerShell.classList.add('is-pseudo-fullscreen');
@@ -522,6 +537,7 @@
 
     function toggleFullscreen() {
       if (!playerShell) return;
+      markFsTransition();
       scheduleControlsAutoHide();
       if (document.fullscreenElement || document.webkitFullscreenElement || isPseudoFullscreen) {
         exitAllFullscreen();
@@ -816,7 +832,11 @@
 
     window.addEventListener('blur', function () {
       if (currentState === 'live' && videoEl && !videoEl.paused) {
-        activateBlackout('Playback paused while window is inactive (Capture Protection).');
+        setTimeout(function () {
+          if (currentState === 'live' && videoEl && !videoEl.paused && document.hasFocus && !document.hasFocus() && !fsTransitioning && !document.fullscreenElement && !isPseudoFullscreen) {
+            activateBlackout('Playback paused while window is inactive (Capture Protection).');
+          }
+        }, 180);
       }
     });
 
