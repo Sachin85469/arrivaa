@@ -97,7 +97,6 @@ def main():
         '/orvix/privacy/',
         '/privacy/',
         '/contact/',
-        '/mahabharat-skit/',
         '/privacy.html',
         '/404.html',
         # Non-trailing slash checks
@@ -109,8 +108,7 @@ def main():
         '/orvix',
         '/orvix/privacy',
         '/privacy',
-        '/contact',
-        '/mahabharat-skit'
+        '/contact'
     ]
 
     print("\n--- 1. Testing Route Resolution ---")
@@ -153,7 +151,6 @@ def main():
         ('orvix-privacy', 'website/orvix/privacy/index.html'),
         ('studio-privacy', 'website/privacy/index.html'),
         ('contact', 'website/contact/index.html'),
-        ('mahabharat-skit', 'website/mahabharat-skit/index.html'),
         ('404', 'website/404.html')
     ]
 

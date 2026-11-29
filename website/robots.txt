@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /mahabharat-skit/
 
 Sitemap: https://arrivaa.tech/sitemap.xml

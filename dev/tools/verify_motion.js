@@ -75,7 +75,6 @@ async function runVerification() {
     { name: 'orvix-privacy', path: '/orvix/privacy/' },
     { name: 'privacy', path: '/privacy/' },
     { name: 'contact', path: '/contact/' },
-    { name: 'mahabharat-skit', path: '/mahabharat-skit/' },
     { name: '404', path: '/404.html' }
   ];
 

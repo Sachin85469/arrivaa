@@ -87,7 +87,7 @@ ARRIVAA/
 - **Motion & Interaction Tokens:** Tasteful animations governed by --ease: cubic-bezier(0.22, 0.7, 0.2, 1) and durations 160ms, 320ms, 600ms. Includes FLIP route sorting, interactive tablist with self-drawing SVG routes, pointer parallax tilt, scroll reveals, and sticky reading progress.
 - **Responsiveness & Accessibility:** Tested across 360px, 768px, and 1280px with 0 horizontal overflow. Perfect WCAG AA contrast, >= 44px touch targets, full keyboard accessibility (focus traps, Escape handlers, arrow navigation), and complete graceful degradation when JavaScript is disabled.
 - **Motion Reduction:** Full @media (prefers-reduced-motion: reduce) support with immediate state display.
-- **Security:** Strict Content Security Policy (`default-src 'self'; script-src 'self'; style-src 'self'; media-src 'self' blob:`), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy` configured in `firebase.json` (zero inline scripts and zero inline `style=""` attributes across all pages).
+- **Security:** Strict Content Security Policy (`default-src 'self'; script-src 'self'; style-src 'self'`), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy` configured in `firebase.json` (zero inline scripts and zero inline `style=""` attributes across all pages).
 
 ---
 

@@ -107,7 +107,6 @@ async function run() {
     '/orvix/privacy/',
     '/privacy/',
     '/contact/',
-    '/mahabharat-skit/',
     '/privacy.html',
     '/404.html',
     // Non-trailing slash (should redirect to trailing slash)
@@ -119,8 +118,7 @@ async function run() {
     '/orvix',
     '/orvix/privacy',
     '/privacy',
-    '/contact',
-    '/mahabharat-skit'
+    '/contact'
   ];
 
   let routeFailures = 0;
@@ -187,12 +185,7 @@ async function run() {
     }
     if (msg.method === 'Log.entryAdded') {
       if (msg.params.entry && msg.params.entry.level === 'error') {
-        const entryUrl = msg.params.entry.url || '';
-        const txt = msg.params.entry.text || '';
-        const isUnstagedLiveConfig = entryUrl.includes('live-config.json') && txt.includes('404');
-        if (!isUnstagedLiveConfig) {
-          consoleErrors.push(txt + (entryUrl ? ' (' + entryUrl + ')' : ''));
-        }
+        consoleErrors.push(msg.params.entry.text);
       }
     }
   };
@@ -219,8 +212,7 @@ async function run() {
     { name: 'orvix', url: `http://localhost:${httpPort}/orvix/` },
     { name: 'orvix-privacy', url: `http://localhost:${httpPort}/orvix/privacy/` },
     { name: 'studio-privacy', url: `http://localhost:${httpPort}/privacy/` },
-    { name: 'contact', url: `http://localhost:${httpPort}/contact/` },
-    { name: 'mahabharat-skit', url: `http://localhost:${httpPort}/mahabharat-skit/` }
+    { name: 'contact', url: `http://localhost:${httpPort}/contact/` }
   ];
 
   const viewports = [
