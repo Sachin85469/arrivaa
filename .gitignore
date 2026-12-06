@@ -16,3 +16,6 @@ Mahabharat_Skit_Edited.mp4
 firebase-debug.log
 firebase-debug.*.log
 .firebase/
+
+# Local source folder imported into website/srushti-birthday
+open_in_vscode/

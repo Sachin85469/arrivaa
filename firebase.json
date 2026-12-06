@@ -59,6 +59,15 @@
             "value": "public, max-age=3600, must-revalidate"
           }
         ]
+      },
+      {
+        "source": "/srushti-birthday/**",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow, noarchive"
+          }
+        ]
       }
     ]
   }
