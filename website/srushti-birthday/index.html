@@ -20,22 +20,24 @@
         <div class="content">
             <div class="left">
                 <div class="title">
-                    <h1 class="happy">
-                        <span>H</span>
-                        <span>a</span>
-                        <span>p</span>
-                        <span>p</span>
-                        <span>y</span>
-                    </h1>
-                    <h1 class="birthday">
-                        <span>B</span>
-                        <span>i</span>
-                        <span>r</span>
-                        <span>t</span>
-                        <span>h</span>
-                        <span>d</span>
-                        <span>a</span>
-                        <span>y</span>
+                    <h1 class="title-heading">
+                        <span class="happy">
+                            <span>H</span>
+                            <span>a</span>
+                            <span>p</span>
+                            <span>p</span>
+                            <span>y</span>
+                        </span>
+                        <span class="birthday">
+                            <span>B</span>
+                            <span>i</span>
+                            <span>r</span>
+                            <span>t</span>
+                            <span>h</span>
+                            <span>d</span>
+                            <span>a</span>
+                            <span>y</span>
+                        </span>
                     </h1>
                     <div class="hat">
                         <img src="./images/hat.png" alt="" width="130">
@@ -45,7 +47,7 @@
                     <span></span>
                 </div>
                 <div class="btn">
-                    <button id="btn__letter" type="button">
+                    <button id="btn__letter" type="button" aria-expanded="false" aria-controls="birthday-card-dialog">
                         <span class="mail">
                             Click Here Srushti
                             <svg class="fa-envelope" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true">
@@ -121,19 +123,19 @@
             <img src="./images/smiley_icon.png" alt="" width="100">
         </div>
 
-        <div class="boxMail" role="dialog" aria-modal="true" aria-label="Birthday card for Srushti">
+        <div class="boxMail" id="birthday-card-dialog" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Birthday card for Srushti">
             <button type="button" class="close-mail fa-xmark" aria-label="Close card">
                 <svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true">
                     <path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/>
                 </svg>
             </button>
-            <div class="boxMail-container" tabindex="0" role="button" aria-label="Open birthday card">
+            <div class="boxMail-container" tabindex="0" role="button" aria-expanded="false" aria-label="Open birthday card">
                 <div class="card1">
                     <div class="userImg">
                         <img src="./images/unnamed.png" alt="Srushti">
                     </div>
-                    <h4 class="username">To: Srushti 💖<span class="underline"></span></h4>
-                    <h3>Happy Birthday</h3>
+                    <p class="username">To: Srushti 💖<span class="underline"></span></p>
+                    <h2 class="card-cover-title">Happy Birthday</h2>
                     <div class="imageCute">
                         <img src="./images/love.png" alt="">
                     </div>
@@ -141,14 +143,14 @@
                 </div>
                 <div class="card2">
                     <div class="card2-content">
-                        <h3>To You!</h3>
-                        <h2>Happy birthday 🥳🎂🥳 Srushti the day you come into my life I was not really much attached to
+                        <h2 class="card-greeting">To You!</h2>
+                        <p class="card-message">Happy birthday 🥳🎂🥳 Srushti the day you come into my life I was not really much attached to
                             you but day by day you became close to my heart . And now you are truly like my sister. I
                             wish I could remove some of the pain from your life which you are bearing alone. But you're
                             always welcome 🤗 you can talk anytime you want to talk specially those which you can't say
                             to others. And this year your all dreams come true . wishing you happy birthday
                             🎈🎂🎈 Joya . be happy 😌
-                        </h2>
+                        </p>
                         <div class="imageCute2">
                             <img src="./images/mewmew.gif" alt="">
                         </div>

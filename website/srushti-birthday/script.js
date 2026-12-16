@@ -22,19 +22,27 @@
         return svg;
     }
 
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     if (dateOfBirthBox && dateSpan) {
-        setTimeout(function () {
-            const timeDatetxt = setInterval(function () {
-                if (currentIndex < charArrDate.length) {
-                    dateSpan.textContent += charArrDate[currentIndex];
-                    currentIndex++;
-                } else {
-                    dateOfBirthBox.prepend(createStarIcon());
-                    dateOfBirthBox.appendChild(createStarIcon());
-                    clearInterval(timeDatetxt);
-                }
-            }, 100);
-        }, 12000);
+        if (reducedMotion) {
+            dateSpan.textContent = datetxt;
+            dateOfBirthBox.prepend(createStarIcon());
+            dateOfBirthBox.appendChild(createStarIcon());
+        } else {
+            setTimeout(function () {
+                const timeDatetxt = setInterval(function () {
+                    if (currentIndex < charArrDate.length) {
+                        dateSpan.textContent += charArrDate[currentIndex];
+                        currentIndex++;
+                    } else {
+                        dateOfBirthBox.prepend(createStarIcon());
+                        dateOfBirthBox.appendChild(createStarIcon());
+                        clearInterval(timeDatetxt);
+                    }
+                }, 100);
+            }, 12000);
+        }
     }
 
     const btnLetter = document.getElementById("btn__letter");
@@ -45,13 +53,42 @@
 
     function openCardModal() {
         if (mailBox) mailBox.classList.add("active");
-        if (boxMail) boxMail.classList.add("active");
+        if (boxMail) {
+            boxMail.classList.add("active");
+            boxMail.setAttribute("aria-hidden", "false");
+            void boxMail.offsetHeight;
+        }
+        if (btnLetter) btnLetter.setAttribute("aria-expanded", "true");
+        if (boxMailContainer) {
+            boxMailContainer.focus();
+            requestAnimationFrame(function () {
+                if (boxMail && boxMail.classList.contains("active") && document.activeElement !== boxMailContainer) {
+                    boxMailContainer.focus();
+                }
+            });
+        }
     }
 
     function closeCardModal() {
         if (mailBox) mailBox.classList.remove("active");
-        if (boxMail) boxMail.classList.remove("active");
-        if (boxMailContainer) boxMailContainer.classList.remove("is-open");
+        if (boxMail) {
+            boxMail.classList.remove("active");
+            boxMail.setAttribute("aria-hidden", "true");
+        }
+        if (boxMailContainer) {
+            boxMailContainer.classList.remove("is-open");
+            boxMailContainer.setAttribute("aria-expanded", "false");
+        }
+        if (btnLetter) {
+            btnLetter.setAttribute("aria-expanded", "false");
+            btnLetter.focus();
+        }
+    }
+
+    function toggleCardOpen() {
+        if (!boxMailContainer) return;
+        const isOpen = boxMailContainer.classList.toggle("is-open");
+        boxMailContainer.setAttribute("aria-expanded", String(isOpen));
     }
 
     if (btnLetter) {
@@ -59,13 +96,11 @@
     }
 
     if (boxMailContainer) {
-        boxMailContainer.addEventListener("click", function () {
-            boxMailContainer.classList.toggle("is-open");
-        });
+        boxMailContainer.addEventListener("click", toggleCardOpen);
         boxMailContainer.addEventListener("keydown", function (e) {
             if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
-                boxMailContainer.classList.toggle("is-open");
+                toggleCardOpen();
             }
         });
     }
@@ -83,8 +118,27 @@
     }
 
     document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && boxMail && boxMail.classList.contains("active")) {
+        if (!boxMail || !boxMail.classList.contains("active")) return;
+        if (e.key === "Escape") {
             closeCardModal();
+            return;
+        }
+        if (e.key === "Tab") {
+            const focusables = [closeBtn, boxMailContainer].filter(Boolean);
+            if (focusables.length === 0) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (e.shiftKey) {
+                if (document.activeElement === first || focusables.indexOf(document.activeElement) === -1) {
+                    e.preventDefault();
+                    last.focus();
+                }
+            } else {
+                if (document.activeElement === last || focusables.indexOf(document.activeElement) === -1) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
         }
     });
 })();

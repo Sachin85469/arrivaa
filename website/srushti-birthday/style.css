@@ -160,6 +160,14 @@ body {
     perspective: 1000px;
 }
 
+.title .title-heading {
+    margin: 0;
+    font-size: 2em;
+    font-weight: inherit;
+    display: flex;
+    flex-direction: column;
+}
+
 .title .happy,
 .title .birthday {
     position: relative;
@@ -213,6 +221,7 @@ body {
 }
 
 .title .hat {
+    --hat-top: -30px;
     position: absolute;
     right: 45px;
     top: -350px;
@@ -223,12 +232,12 @@ body {
 
 @keyframes topHat {
     20%, 30% {
-        top: -30px;
+        top: var(--hat-top);
         transform-origin: left;
         transform: rotate(-40deg);
     }
     35%, 100% {
-        top: -30px;
+        top: var(--hat-top);
         transform: rotate(0deg);
     }
 }
@@ -386,10 +395,13 @@ body {
 .text__cricle span {
     top: 0%;
     left: 50%;
+    width: 14px;
+    margin-left: -7px;
+    text-align: center;
     position: absolute;
     color: var(--color-black);
     transform: rotate(calc(var(--i) * 24deg));
-    transform-origin: 0 45px;
+    transform-origin: 7px 45px;
     font-family: "Sriracha", cursive;
     text-transform: uppercase;
     font-size: 0.7rem;
@@ -594,13 +606,15 @@ body {
     align-items: center;
     transform: scale(0.3);
     visibility: hidden;
-    transition: all 0.5s;
+    pointer-events: none;
+    transition: opacity 0.5s, transform 0.5s;
     z-index: 100000000;
 }
 
 .boxMail.active {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
     transform: scale(1);
 }
 
@@ -613,7 +627,7 @@ body {
     transform: scale(0.9);
     -webkit-perspective: 2000px;
     perspective: 2000px;
-    transition: all 0.5s;
+    transition: transform 0.5s, filter 0.5s;
     cursor: pointer;
     outline: none;
 }
@@ -660,7 +674,7 @@ body {
 
 .boxMail .boxMail-container .card1 .userImg,
 .boxMail .boxMail-container .card1 .username,
-.boxMail .boxMail-container .card1 h3,
+.boxMail .boxMail-container .card1 .card-cover-title,
 .boxMail .boxMail-container .card1 .imageCute,
 .boxMail .boxMail-container .card1 .tap-hint {
     -webkit-backface-visibility: hidden;
@@ -693,7 +707,7 @@ body {
     position: relative;
 }
 
-.boxMail .boxMail-container .card1 h3 {
+.boxMail .boxMail-container .card1 .card-cover-title {
     font-family: 'Dancing Script', cursive;
     font-size: 40px;
     text-transform: uppercase;
@@ -753,7 +767,7 @@ body {
     box-shadow: -1px -1px 5px rgba(0, 0, 0, 0.4);
 }
 
-.boxMail .boxMail-container .card2 h3 {
+.boxMail .boxMail-container .card2 .card-greeting {
     font-family: 'Dancing Script', cursive;
     padding: 20px 0px 10px 80px;
     opacity: 0;
@@ -762,8 +776,8 @@ body {
     text-shadow: 0 0 8px #FF7882;
 }
 
-.boxMail .boxMail-container:hover .card2 h3,
-.boxMail .boxMail-container.is-open .card2 h3 {
+.boxMail .boxMail-container:hover .card2 .card-greeting,
+.boxMail .boxMail-container.is-open .card2 .card-greeting {
     animation: texth3 1.4s forwards;
     animation-delay: 0.6s;
 }
@@ -781,7 +795,7 @@ body {
     }
 }
 
-.boxMail .boxMail-container .card2 h2 {
+.boxMail .boxMail-container .card2 .card-message {
     font-family: 'Dancing Script', cursive;
     padding: 0px 20px;
     text-indent: 20px;
@@ -791,8 +805,8 @@ body {
     opacity: 0;
 }
 
-.boxMail .boxMail-container:hover .card2 h2,
-.boxMail .boxMail-container.is-open .card2 h2 {
+.boxMail .boxMail-container:hover .card2 .card-message,
+.boxMail .boxMail-container.is-open .card2 .card-message {
     animation: texth2 1.2s forwards;
     animation-delay: 1.1s;
 }
@@ -881,6 +895,31 @@ body {
 }
 
 @media screen and (max-width: 1024px) {
+    body {
+        height: auto;
+        min-height: 100%;
+    }
+
+    #wrapper {
+        height: auto;
+        min-height: 100vh;
+        overflow-x: clip;
+        overflow-y: visible;
+    }
+
+    .right .box__account {
+        transform: translateY(48px);
+        opacity: 0;
+        animation: topBoxImageMobile 1.5s 7s forwards ease-out;
+    }
+
+    @keyframes topBoxImageMobile {
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+
     .flag__birthday .flag__left {
         width: 240px;
         height: auto;
@@ -909,8 +948,8 @@ body {
     }
 
     .title .hat {
+        --hat-top: -40px;
         right: 18%;
-        top: -40px !important;
     }
 
     .content .right .image {
@@ -976,7 +1015,7 @@ body {
         transform: none;
     }
 
-    .boxMail .boxMail-container .card2 h3 {
+    .boxMail .boxMail-container .card2 .card-greeting {
         padding: 18px 16px 8px 96px;
         font-size: 24px;
     }
@@ -994,7 +1033,7 @@ body {
         }
     }
 
-    .boxMail .boxMail-container .card2 h2 {
+    .boxMail .boxMail-container .card2 .card-message {
         font-size: 19px;
         padding: 0 18px;
     }
@@ -1036,8 +1075,8 @@ body {
     }
 
     .title .hat {
+        --hat-top: -51px;
         right: 36px;
-        top: -51px !important;
     }
 
     .title .hat img {
@@ -1081,7 +1120,7 @@ body {
     }
 
     .text__cricle span {
-        transform-origin: 0 37px;
+        transform-origin: 7px 37px;
         font-size: 0.6rem;
     }
 
@@ -1121,5 +1160,68 @@ body {
     .smiley__icon img,
     .decorate_bottom img {
         width: 70px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+    }
+
+    .flag__birthday {
+        transform: translateY(-10px);
+    }
+
+    .title .happy span,
+    .title .birthday span {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .title .hat {
+        top: var(--hat-top, -30px);
+        transform: rotate(0deg);
+    }
+
+    .date__of__birth {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+        width: 300px;
+        height: 50px;
+    }
+
+    .left .btn,
+    .cricle,
+    .decorate_star,
+    .decorate_flower--one,
+    .decorate_flower--two,
+    .decorate_flower--three,
+    .smiley__icon {
+        transform: scale(1);
+    }
+
+    .right .box__account {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    .boxMail {
+        transition: none !important;
+    }
+
+    .boxMail .boxMail-container:hover .card2 .card-greeting,
+    .boxMail .boxMail-container.is-open .card2 .card-greeting,
+    .boxMail .boxMail-container:hover .card2 .card-message,
+    .boxMail .boxMail-container.is-open .card2 .card-message,
+    .boxMail .boxMail-container:hover .card2 .card2-content .imageCute2,
+    .boxMail .boxMail-container.is-open .card2 .card2-content .imageCute2 {
+        opacity: 1;
+        visibility: visible;
     }
 }

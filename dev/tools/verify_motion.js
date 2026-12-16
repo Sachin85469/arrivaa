@@ -4,7 +4,8 @@ const fs = require('fs');
 const { chromium } = require('playwright');
 
 const websiteDir = path.resolve(__dirname, '..', '..', 'website');
-const reportsDir = path.resolve(__dirname, '..', '..', 'dev', 'tools');
+const firebaseCfg = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', '..', 'firebase.json'), 'utf8'));
+const cspHeader = firebaseCfg.hosting.headers[0].headers.find(h => h.key === 'Content-Security-Policy').value;
 const screenshotsDir = path.resolve(__dirname, '..', '..', 'screenshots');
 const httpPort = 8092;
 
@@ -19,15 +20,30 @@ function createStaticServer(rootDir, port) {
     '.js': 'application/javascript; charset=utf-8',
     '.svg': 'image/svg+xml',
     '.png': 'image/png',
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.webp': 'image/webp',
+    '.gif': 'image/gif',
     '.woff2': 'font/woff2',
     '.txt': 'text/plain; charset=utf-8',
     '.xml': 'application/xml; charset=utf-8'
   };
 
+  const resolvedRoot = path.resolve(rootDir);
   const server = http.createServer((req, res) => {
-    let reqPath = decodeURI(req.url.split('?')[0]);
+    let reqPath;
+    try {
+      reqPath = decodeURI(req.url.split('?')[0]);
+    } catch (e) {
+      res.writeHead(400, { 'Content-Security-Policy': cspHeader });
+      return res.end('Bad Request');
+    }
     let relativePath = reqPath.replace(/^\/+/, '');
-    let filePath = path.join(rootDir, relativePath);
+    let filePath = path.resolve(resolvedRoot, relativePath);
+    if (filePath !== resolvedRoot && !filePath.startsWith(resolvedRoot + path.sep)) {
+      res.writeHead(403, { 'Content-Security-Policy': cspHeader });
+      return res.end('Forbidden');
+    }
 
     if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
       if (!reqPath.endsWith('/')) {
@@ -40,10 +56,10 @@ function createStaticServer(rootDir, port) {
     if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
       const notFoundPath = path.join(rootDir, '404.html');
       if (fs.existsSync(notFoundPath)) {
-        res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+        res.writeHead(404, { 'Content-Security-Policy': cspHeader, 'Content-Type': 'text/html; charset=utf-8' });
         fs.createReadStream(notFoundPath).pipe(res);
       } else {
-        res.writeHead(404);
+        res.writeHead(404, { 'Content-Security-Policy': cspHeader });
         res.end('Not Found');
       }
       return;
@@ -51,7 +67,7 @@ function createStaticServer(rootDir, port) {
 
     const ext = path.extname(filePath);
     const contentType = mimeTypes[ext] || 'application/octet-stream';
-    res.writeHead(200, { 'Content-Type': contentType });
+    res.writeHead(200, { 'Content-Security-Policy': cspHeader, 'Content-Type': contentType });
     fs.createReadStream(filePath).pipe(res);
   });
 

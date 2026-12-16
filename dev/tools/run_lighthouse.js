@@ -1,4 +1,4 @@
-const { spawn, execSync } = require('child_process');
+const { execSync } = require('child_process');
 const http = require('http');
 const path = require('path');
 const fs = require('fs');
@@ -16,15 +16,30 @@ function createStaticServer(rootDir, port) {
     '.js': 'application/javascript; charset=utf-8',
     '.svg': 'image/svg+xml',
     '.png': 'image/png',
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.webp': 'image/webp',
+    '.gif': 'image/gif',
     '.woff2': 'font/woff2',
     '.txt': 'text/plain; charset=utf-8',
     '.xml': 'application/xml; charset=utf-8'
   };
 
+  const resolvedRoot = path.resolve(rootDir);
   const server = http.createServer((req, res) => {
-    let reqPath = decodeURI(req.url.split('?')[0]);
+    let reqPath;
+    try {
+      reqPath = decodeURI(req.url.split('?')[0]);
+    } catch (e) {
+      res.writeHead(400);
+      return res.end('Bad Request');
+    }
     let relativePath = reqPath.replace(/^\/+/, '');
-    let filePath = path.join(rootDir, relativePath);
+    let filePath = path.resolve(resolvedRoot, relativePath);
+    if (filePath !== resolvedRoot && !filePath.startsWith(resolvedRoot + path.sep)) {
+      res.writeHead(403);
+      return res.end('Forbidden');
+    }
 
     if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
       if (!reqPath.endsWith('/')) {

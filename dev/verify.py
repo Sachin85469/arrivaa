@@ -25,7 +25,11 @@ class StaticHandler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         url_parts = urllib.parse.urlparse(self.path)
         req_path = url_parts.path
-        local_path = os.path.join(ROOT_DIR, req_path.lstrip('/'))
+        local_path = os.path.abspath(os.path.join(ROOT_DIR, req_path.lstrip('/')))
+        root_abs = os.path.abspath(ROOT_DIR)
+        if local_path != root_abs and not local_path.startswith(root_abs + os.sep):
+            self.send_error(403, 'Forbidden')
+            return
 
         if os.path.isdir(local_path):
             if not req_path.endswith('/'):
@@ -179,7 +183,7 @@ def main():
         # Check alt text on all img tags
         for img in driver.find_elements(By.TAG_NAME, 'img'):
             alt = img.get_attribute('alt')
-            if not alt:
+            if alt is None:
                 accessibility_issues.append(f"{name}: img tag missing alt")
 
         for w, h, label in viewports:

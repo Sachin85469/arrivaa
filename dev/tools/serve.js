@@ -19,6 +19,10 @@ const mime = {
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.gif': 'image/gif',
   '.woff2': 'font/woff2',
   '.txt': 'text/plain; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8',
@@ -28,8 +32,19 @@ const mime = {
 };
 
 const server = http.createServer((req, res) => {
-  const reqPath = decodeURI(req.url.split('?')[0]);
-  let filePath = path.join(root, reqPath.replace(/^\/+/, ''));
+  const baseHeaders = cspHeader ? { 'Content-Security-Policy': cspHeader } : {};
+  let reqPath;
+  try {
+    reqPath = decodeURI(req.url.split('?')[0]);
+  } catch (e) {
+    res.writeHead(400, baseHeaders);
+    return res.end('Bad Request');
+  }
+  let filePath = path.resolve(root, reqPath.replace(/^\/+/, ''));
+  if (filePath !== root && !filePath.startsWith(root + path.sep)) {
+    res.writeHead(403, baseHeaders);
+    return res.end('Forbidden');
+  }
 
   if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
     if (!reqPath.endsWith('/')) {
@@ -38,8 +53,6 @@ const server = http.createServer((req, res) => {
     }
     filePath = path.join(filePath, 'index.html');
   }
-
-  const baseHeaders = cspHeader ? { 'Content-Security-Policy': cspHeader } : {};
 
   if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
     const notFoundPath = path.join(root, '404.html');
