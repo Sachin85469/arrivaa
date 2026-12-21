@@ -709,11 +709,8 @@ img {
   .desktop-screens-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-}
-
-@media (min-width: 1040px) {
-  .desktop-screens-grid {
-    grid-template-columns: repeat(3, 1fr);
+  .desktop-frame-featured {
+    grid-column: 1 / -1;
   }
 }
 
