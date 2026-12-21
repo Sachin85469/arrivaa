@@ -232,25 +232,29 @@
   function bindSpringTilt(el, opts) {
     var baseRx = opts.baseRx || 0;
     var baseRy = opts.baseRy || 0;
+    var baseZ = opts.baseZ || 0;
+    var hoverZ = opts.hoverZ || 0;
     var curX = baseRy, curY = baseRx, tgtX = baseRy, tgtY = baseRx;
+    var curZ = baseZ, tgtZ = baseZ;
     var curLift = 0, tgtLift = 0;
     var curScale = 1, tgtScale = 1;
     var hoverBlend = 0, raf = 0;
     var maxRx = opts.maxRx;
     var maxRy = opts.maxRy;
     var liftZ = opts.liftZ || 0;
-    var baseZ = opts.baseZ || 0;
     var perspective = opts.perspective || 0;
     var targetScale = opts.scale || 1;
+    var easeIn = opts.easeIn || 0.105;
+    var easeOut = opts.easeOut || 0.045;
     var host = opts.host || el;
     var idleFloat = Boolean(opts.idleFloat);
     var phase = opts.phase || 0;
     var hovering = false;
 
     function frame(now) {
-      var ease = hovering ? 0.11 : 0.068;
+      var ease = hovering ? easeIn : easeOut;
       var blendTarget = hovering ? 1 : 0;
-      hoverBlend += (blendTarget - hoverBlend) * (hovering ? 0.1 : 0.06);
+      hoverBlend += (blendTarget - hoverBlend) * (hovering ? 0.095 : 0.04);
 
       var idleX = 0, idleY = 0, idleLift = 0;
       if (idleFloat) {
@@ -263,6 +267,7 @@
 
       curX += (tgtX - curX) * ease;
       curY += (tgtY - curY) * ease;
+      curZ += (tgtZ - curZ) * ease;
       curLift += (tgtLift - curLift) * ease;
       curScale += (tgtScale - curScale) * ease;
 
@@ -270,6 +275,7 @@
         && !hovering
         && Math.abs(curX - baseRy) < 0.02
         && Math.abs(curY - baseRx) < 0.02
+        && Math.abs(curZ - baseZ) < 0.05
         && Math.abs(curLift) < 0.03
         && Math.abs(curScale - 1) < 0.0005;
 
@@ -287,7 +293,7 @@
       if (perspective) parts.push('perspective(' + perspective + 'px)');
       parts.push('rotateX(' + rx.toFixed(2) + 'deg)');
       parts.push('rotateY(' + ry.toFixed(2) + 'deg)');
-      if (baseZ) parts.push('translateZ(' + baseZ + 'px)');
+      if (Math.abs(curZ) > 0.05) parts.push('translateZ(' + curZ.toFixed(2) + 'px)');
       if (Math.abs(ly) > 0.01) parts.push('translateY(' + (-ly).toFixed(2) + 'px)');
       if (Math.abs(curScale - 1) > 0.0004) parts.push('scale(' + curScale.toFixed(4) + ')');
       el.style.transform = parts.join(' ');
@@ -303,6 +309,7 @@
     host.addEventListener('pointerenter', function () {
       if (opts.skipWhen && opts.skipWhen()) return;
       hovering = true;
+      tgtZ = baseZ + hoverZ;
       tgtLift = liftZ;
       tgtScale = targetScale;
       el.classList.add('is-tilting');
@@ -314,6 +321,7 @@
         hovering = false;
         tgtX = baseRy;
         tgtY = baseRx;
+        tgtZ = baseZ;
         tgtLift = 0;
         tgtScale = 1;
         kick();
@@ -327,6 +335,7 @@
       el.classList.add('is-tilting');
       tgtX = baseRy + (px - 0.5) * 2 * maxRy;
       tgtY = baseRx - (py - 0.5) * 2 * maxRx;
+      tgtZ = baseZ + hoverZ;
       tgtLift = liftZ;
       tgtScale = targetScale;
       el.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
@@ -338,6 +347,7 @@
       hovering = false;
       tgtX = baseRy;
       tgtY = baseRx;
+      tgtZ = baseZ;
       tgtLift = 0;
       tgtScale = 1;
       el.classList.remove('is-tilting');
@@ -357,11 +367,14 @@
         perspective: 0,
         baseRx: isErr ? 4 : 0,
         baseRy: isErr ? -6 : 0,
-        maxRx: isMainStage ? 4.5 : 5.5,
-        maxRy: isMainStage ? 6 : 7,
-        baseZ: isMainStage ? 36 : 0,
+        maxRx: isMainStage ? 5 : 6,
+        maxRy: isMainStage ? 6.5 : 7.5,
+        baseZ: isMainStage ? 28 : 0,
+        hoverZ: isMainStage ? 54 : 46,
         liftZ: 0,
-        scale: 1,
+        scale: 1.03,
+        easeIn: 0.10,
+        easeOut: 0.042,
         idleFloat: true,
         phase: idx * 1.3
       });
@@ -390,15 +403,18 @@
       el.classList.add('tilt-3d');
 
       var isAccordion = el.classList.contains('accordion-item');
-      var isToc = el.classList.contains('toc');
       var isCompact = el.classList.contains('arch-step') || el.classList.contains('tg-mini-tile') || el.classList.contains('profile-plate-well');
 
       bindSpringTilt(el, {
         perspective: 950,
-        maxRx: isToc ? 2.5 : (isCompact ? 8 : 5.5),
-        maxRy: isToc ? 2.5 : (isCompact ? 9 : 6.5),
-        liftZ: isToc ? 1 : 3,
-        scale: isToc ? 1 : 1.008,
+        maxRx: isCompact ? 8 : 5.5,
+        maxRy: isCompact ? 9 : 6.5,
+        baseZ: 0,
+        hoverZ: isCompact ? 16 : 12,
+        liftZ: 4,
+        scale: isCompact ? 1.02 : 1.012,
+        easeIn: 0.105,
+        easeOut: 0.048,
         skipWhen: function () {
           if (isAccordion && el.hasAttribute('open')) return true;
           return el.getBoundingClientRect().height > 540;

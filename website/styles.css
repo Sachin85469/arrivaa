@@ -892,7 +892,7 @@ code, kbd, .mono {
   align-items: center;
   justify-content: center;
   transform-style: preserve-3d;
-  transform: translateZ(36px);
+  transform: translateZ(28px);
   will-change: transform;
 }
 

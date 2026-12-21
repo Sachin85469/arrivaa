@@ -305,7 +305,7 @@ async function run() {
     expression: `(() => { const r = document.querySelector('[data-tilt-stage]').getBoundingClientRect(); return { x: r.left + r.width * 0.8, y: r.top + r.height * 0.25 }; })()`
   })).result.value;
   await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: stageRect.x, y: stageRect.y });
-  await wait(220);
+  await wait(320);
   const stageTiltCheck = (await send('Runtime.evaluate', {
     returnByValue: true,
     expression: `document.getElementById('stage-rig').style.transform`
@@ -314,13 +314,18 @@ async function run() {
     functionalIssues.push(`Home 3D stage tilt did not activate: "${stageTiltCheck}"`);
   }
   await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 40, y: 40 });
-  await wait(90);
+  await wait(140);
   const stageReturnCheck = (await send('Runtime.evaluate', {
     returnByValue: true,
     expression: `document.getElementById('stage-rig').style.transform`
   })).result.value;
   if (!stageReturnCheck || !stageReturnCheck.includes('rotateY(')) {
     functionalIssues.push(`Home 3D stage snapped back instead of easing out: "${stageReturnCheck}"`);
+  }
+  const zHover = parseFloat((stageTiltCheck.match(/translateZ\(([\d.]+)px\)/) || [])[1] || '0');
+  const zReturn = parseFloat((stageReturnCheck.match(/translateZ\(([\d.]+)px\)/) || [])[1] || '0');
+  if (!(zHover > 34 && zReturn < zHover && zReturn > 28)) {
+    functionalIssues.push(`Expected smooth Z approach & slow retreat, got hover=${zHover}px return=${zReturn}px`);
   }
   console.log(`  Stage tilt hover:  ${stageTiltCheck}`);
   console.log(`  Stage tilt return: ${stageReturnCheck}`);
