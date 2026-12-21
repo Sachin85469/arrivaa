@@ -7,13 +7,13 @@
   <meta name="description" content="Android travel companion for Maharashtra with curated destinations, offline contour maps, route planning, and on-device translation.">
   <link rel="canonical" href="https://arrivaa.tech/tourist-guide/">
   <meta property="og:title" content="Tourist Guide — ARRIVA">
-  <meta property="og:description" content="Android travel companion for Maharashtra with curated destinations, offline contour maps, route planning, and on-device translation.">
+  <meta property="og:description" content="Android travel companion for Maharashtra with offline contour maps, route planning, and on-device translation.">
   <meta property="og:url" content="https://arrivaa.tech/tourist-guide/">
   <meta property="og:image" content="https://arrivaa.tech/assets/og-image.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Tourist Guide — ARRIVA">
-  <meta name="twitter:description" content="Android travel companion for Maharashtra with curated destinations, offline contour maps, route planning, and on-device translation.">
+  <meta name="twitter:description" content="Android travel companion for Maharashtra with offline contour maps and on-device translation.">
   <meta name="twitter:image" content="https://arrivaa.tech/assets/og-image.png">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/fonts/fonts.css">
@@ -22,272 +22,279 @@
 <body>
   <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
   <header class="site-header">
+    <div class="scroll-gauge" id="scroll-gauge" aria-hidden="true"></div>
     <div class="container header-inner">
-      <a href="/" class="wordmark">ARRIVA</a>
+      <a href="/" class="wordmark"><span>ARRIVA</span><span class="wordmark-dot" aria-hidden="true"></span></a>
       <nav class="main-nav" id="main-nav" aria-label="Main Navigation">
-        <a href="/#products">What we make</a>
-        <a href="/#spotlight">Tourist Guide</a>
-        <a href="/#about">About</a>
-        <a href="/contact/">Contact</a>
+        <div class="drawer-header">
+          <span class="wordmark"><span>ARRIVA</span><span class="wordmark-dot" aria-hidden="true"></span></span>
+          <button type="button" class="drawer-close" id="drawer-close" aria-label="Close menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <a href="/products/">Products</a>
+        <a href="/releases/">Releases</a>
+        <a href="/about/">About</a>
+        <a href="/support/">Support</a>
+        <a href="/contact/" class="drawer-only-link">Contact</a>
+        <a href="/products/" class="drawer-only-link drawer-cta">Explore Projects</a>
       </nav>
-      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="3" y1="6" x2="21" y2="6"/>
-          <line x1="3" y1="12" x2="21" y2="12"/>
-          <line x1="3" y1="18" x2="21" y2="18"/>
-        </svg>
-      </button>
+      <div class="header-actions">
+        <a href="/products/" class="btn btn-primary header-cta">Explore Projects</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
-  <main>
-    <section class="hero">
-      <div class="container">
-        <span class="status-label status-testing">In testing &middot; Preparing for closed test</span>
-        <h1 class="mt-3 mb-4">Tourist Guide</h1>
-        <p class="hero-sub">A focused travel companion built natively for Android, designed for travelers exploring Maharashtra's historic forts, mountain trails, and cultural landmarks.</p>
-        <div class="btn-group">
-          <a href="https://github.com/Sachin85469/Tourist_Guide_App" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View repository on GitHub</a>
-          <a href="/tourist-guide/privacy/" class="btn btn-secondary">Privacy Policy</a>
-        </div>
-      </div>
-    </section>
 
-    <section class="section reveal">
-      <div class="container">
-        <h2 class="mb-5">Interface overview</h2>
-        <div class="screens-scroll-wrap">
-          <div class="screens-row">
-            <div class="phone-frame screen-card">
-              <img src="/assets/screens/tourist-guide-1.svg" alt="Tourist Guide place discovery interface preview" loading="lazy">
+  <main>
+    <section class="hero-pad">
+      <div class="container hero-grid hero-grid-even">
+        <div class="hero-col">
+          <span class="status-pill"><span class="status-dot dot-testing" aria-hidden="true"></span>In testing &middot; Preparing for Google Play closed test</span>
+          <h1>Tourist Guide</h1>
+          <p class="hero-sub">An offline-capable Android travel companion built natively in Kotlin for Maharashtra's historic hill forts, temples, and Sahyadri trails. Plan itineraries in Room SQLite, navigate with osmdroid contour maps, and translate phrases on-device with Google ML Kit.</p>
+          <div class="btn-group mt-2">
+            <a href="https://github.com/Sachin85469/Tourist_Guide_App" target="_blank" rel="noopener noreferrer" class="btn btn-primary">GitHub Repository</a>
+            <a href="/tourist-guide/privacy/" class="btn btn-secondary">Privacy Policy</a>
+            <a href="/tourist-guide/delete-account/" class="btn btn-text">Account Deletion</a>
+          </div>
+        </div>
+
+        <div class="stack-2">
+          <div class="stage-3d" data-tilt-stage>
+            <span class="stage-reg stage-reg-tl" aria-hidden="true">+</span>
+            <span class="stage-reg stage-reg-tr" aria-hidden="true">+</span>
+            <span class="stage-reg stage-reg-bl" aria-hidden="true">+</span>
+            <span class="stage-reg stage-reg-br" aria-hidden="true">+</span>
+            <span class="stage-label" aria-hidden="true">Illustrative Preview &middot; Android</span>
+
+            <div class="tg-rig" id="tg-rig" data-focus="map" data-tilt-target>
+              <button type="button" class="device-plate tg-phone tg-plan device-frame-phone" data-tg-pick="plan" aria-label="Show Trip Plan phone preview">
+                <div class="device-screen-light tg-phone-body">
+                  <div class="tg-screen-head"><span>Trip Plan</span><span class="mono text-xs text-muted">Room</span></div>
+                  <div class="tg-screen-box"><strong>Shaniwar Wada</strong><br><span class="mono text-xs text-muted">09:00 AM &middot; Saved</span></div>
+                  <div class="tg-screen-box"><strong>Sinhagad Fort</strong><br><span class="mono text-xs text-muted">Offline Ready</span></div>
+                </div>
+              </button>
+
+              <button type="button" class="device-plate tg-phone tg-map device-frame-phone" data-tg-pick="map" aria-label="Show Offline Map phone preview">
+                <div class="device-screen-light tg-phone-body">
+                  <div class="tg-screen-head"><span>Offline Map</span><span class="status-dot dot-available" aria-hidden="true"></span></div>
+                  <div class="tg-screen-map">
+                    <span>osmdroid &middot; Pune</span>
+                    <span>20m Contour Tiles</span>
+                  </div>
+                  <div class="tg-screen-btn">Navigate Offline</div>
+                </div>
+              </button>
+
+              <button type="button" class="device-plate tg-phone tg-phrasebook device-frame-phone" data-tg-pick="phrasebook" aria-label="Show Phrasebook phone preview">
+                <div class="device-screen-light tg-phone-body">
+                  <div class="tg-screen-head"><span>Phrasebook</span><span class="mono text-xs text-muted">ML Kit</span></div>
+                  <div class="tg-screen-box"><span class="text-xs text-muted">English &rarr; Marathi</span><br><strong>Kiti wajle?</strong></div>
+                  <div class="tg-screen-box"><span class="mono text-xs text-muted">On-device translation</span></div>
+                </div>
+              </button>
             </div>
-            <div class="phone-frame screen-card">
-              <img src="/assets/screens/tourist-guide-2.svg" alt="Tourist Guide route optimiser interface preview" loading="lazy">
-            </div>
-            <div class="phone-frame screen-card">
-              <img src="/assets/screens/tourist-guide-3.svg" alt="Tourist Guide offline contour maps preview" loading="lazy">
+          </div>
+
+          <div class="center-text">
+            <div class="stage-switcher" role="group" aria-label="Spotlight Tourist Guide preview">
+              <button type="button" class="stage-pill" data-tg-pick="plan" aria-pressed="false">Plan</button>
+              <button type="button" class="stage-pill" data-tg-pick="map" aria-pressed="true">Map</button>
+              <button type="button" class="stage-pill" data-tg-pick="phrasebook" aria-pressed="false">Phrasebook</button>
             </div>
           </div>
         </div>
-        <p class="phone-caption">Illustrative preview</p>
       </div>
     </section>
 
-    <section class="content-section reveal">
+    <section class="band">
       <div class="container">
-        <h2>What it does</h2>
-        <p>Tourist Guide helps travelers explore destinations across Maharashtra with confidence. Each destination profile provides curated historical background, operating hours, entry charges, traveler notes, and estimated visit durations.</p>
-        <p class="mt-4">The trip planning module organizes multiple stops into sensible day itineraries based on travel group style (solo, friends, or family) and pacing preferences. A Kotlin route planner sequences stops to reduce backtracking across city roads.</p>
-        <p class="mt-4">To assist travelers across linguistic regions, on-device translation enables instant speech and text translation between English, Hindi, and Marathi. Translation models execute locally through Google ML Kit without uploading text to external servers. A phrasebook with native pronunciation covers common transport, food, and safety phrases.</p>
-        <p class="mt-4">In urgent situations, an emergency SOS button launches the system phone dialer pre-populated with emergency dispatch (112) or opens the SMS client with pre-filled GPS coordinates. Actions rely on Android Intent resolution, so nothing is transmitted without your explicit physical tap.</p>
+        <div class="section-head">
+          <h2>What it does</h2>
+        </div>
+        <div class="grid-3">
+          <article class="card-3d tilt-card stack-2 reveal">
+            <h3>Offline itinerary planner</h3>
+            <p>Organize multi-stop day trips by pacing and group style (solo, friends, family) with a Kotlin route planner cached locally in Room SQLite.</p>
+          </article>
+          <article class="card-3d tilt-card stack-2 reveal">
+            <h3>osmdroid contour maps</h3>
+            <p>Combines Google Maps SDK for urban search with osmdroid 20m topographic contour maps for remote Sahyadri trails without cellular reception.</p>
+          </article>
+          <article class="card-3d tilt-card stack-2 reveal">
+            <h3>On-device ML Kit translation</h3>
+            <p>Speech and text translation between English, Hindi, and Marathi runs locally on the phone with zero text uploaded to servers.</p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="content-section reveal">
-      <div class="container">
-        <h2>How it works</h2>
-        <p>Destination information is synchronized from a cloud database hosted on Supabase and cached locally in an on-device Room SQLite database. Once downloaded, place profiles and itineraries remain accessible even without network reception.</p>
-        <p class="mt-4">Mapping utilizes a dual approach: Google Maps SDK delivers urban place searches and street-level views, while osmdroid renders offline vector contour maps for mountain trails and fort treks where cellular networks drop.</p>
-        <p class="mt-4">An optional travel chat connects through a lightweight proxy server on Render to Anthropic's Claude API. API credentials reside securely on the backend, authenticated via a private token exchange.</p>
-      </div>
-    </section>
-
-    <section class="content-section reveal">
-      <div class="container">
-        <h2>Under the hood</h2>
-        <p>Tourist Guide is engineered natively in Kotlin and Java, targeting Android 14 (API level 34) with compatibility back to Android 7.0 (API level 24).</p>
-        
+    <section class="section-pad">
+      <div class="container container-narrow">
+        <div class="section-head">
+          <h2>Under the hood</h2>
+          <p>Engineered natively in Kotlin and Java, targeting Android 14 (API 34) with compatibility back to Android 7.0 (API 24).</p>
+        </div>
         <div class="accordion-group">
           <details class="accordion-item" open>
             <summary class="accordion-summary">
               <span>Native Android Architecture</span>
-              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
+              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </summary>
             <div class="accordion-content">
-              <p>Built with AndroidX, Material Design components, ConstraintLayout, Room SQLite database, and Retrofit2 for fast offline-first caching and fluid UI transitions.</p>
+              <p>Built with AndroidX, Material Design components, ConstraintLayout, Room SQLite caching, and Retrofit2 for offline-first browsing.</p>
             </div>
           </details>
-
           <details class="accordion-item">
             <summary class="accordion-summary">
-              <span>On-Device Machine Learning</span>
-              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
+              <span>Intent-Based Emergency Safety</span>
+              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </summary>
             <div class="accordion-content">
-              <p>Google ML Kit translation models for Marathi, Hindi, and English download locally to your phone. Translation inference executes entirely on-device with zero server uploads.</p>
+              <p>Emergency SOS opens the native Android dialer (112) or SMS app pre-filled with GPS coordinates via Intent resolution (<code class="inline-code">ACTION_DIAL</code> / <code class="inline-code">ACTION_SENDTO</code>), so nothing is sent without your explicit tap.</p>
             </div>
           </details>
-
           <details class="accordion-item">
             <summary class="accordion-summary">
-              <span>Dual Mapping Engine</span>
-              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
+              <span>Data Storage, Cloud Proxy &amp; Licensing</span>
+              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </summary>
             <div class="accordion-content">
-              <p>Combines Google Play Services Maps for urban destinations with osmdroid vector tiles for 20m topographic contour navigation in Sahyadri mountain terrain.</p>
-            </div>
-          </details>
-
-          <details class="accordion-item">
-            <summary class="accordion-summary">
-              <span>Data Storage &amp; Security</span>
-              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </summary>
-            <div class="accordion-content">
-              <p>Supabase authentication and PostgreSQL Row-Level Security policies restrict cloud access, paired with encrypted local preferences on the client device.</p>
-            </div>
-          </details>
-
-          <details class="accordion-item">
-            <summary class="accordion-summary">
-              <span>Open-Source Licensing</span>
-              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </summary>
-            <div class="accordion-content">
-              <p>All client application code is published openly under the permissive MIT license on GitHub.</p>
+              <p>Optional accounts and destination sync use Supabase with Row-Level Security. Optional AI travel chat proxies through Render to Anthropic's Claude API so keys remain server-side. Client code is MIT licensed on GitHub.</p>
             </div>
           </details>
         </div>
       </div>
     </section>
 
-    <section class="content-section reveal" id="contributors">
+    <section class="band" id="contributors">
       <div class="container">
-        <h2>Contributors</h2>
-        <p>Tourist Guide is designed, developed, and curated collaboratively by independent developers, designers, and researchers in Pune, India:</p>
-        <div class="contributors-grid">
-          <div class="contributor-card">
-            <div>
-              <h3 class="contributor-name">Sachin Bableshwar</h3>
-              <p class="contributor-role">Android Architecture &amp; Room Database</p>
-              <p class="contributor-desc">Lead developer. Native Android architecture, Room SQLite local caching layer, Retrofit API client, intent-based safety actions, and system design.</p>
-            </div>
-            <div class="contributor-links">
-              <a href="https://github.com/Sachin85469" target="_blank" rel="noopener noreferrer" class="contributor-link">GitHub &rarr;</a>
-              <a href="https://www.linkedin.com/in/sachin-bableshwar-657853392/" target="_blank" rel="noopener noreferrer" class="contributor-link">LinkedIn &rarr;</a>
-            </div>
-          </div>
-          <div class="contributor-card">
-            <div>
-              <h3 class="contributor-name">Srushti Bagad</h3>
-              <p class="contributor-role">UI/UX Design, Route Algorithm &amp; Translation Models</p>
-              <p class="contributor-desc">User interface architecture, multi-stop day trip route planning flows, on-device Google ML Kit translation integration, and phrasebook design.</p>
-            </div>
-            <div class="contributor-links">
-              <a href="https://github.com/bagadsrushti" target="_blank" rel="noopener noreferrer" class="contributor-link">GitHub &rarr;</a>
-              <a href="https://www.linkedin.com/in/srushti-bagad/" target="_blank" rel="noopener noreferrer" class="contributor-link">LinkedIn &rarr;</a>
-            </div>
-          </div>
-          <div class="contributor-card">
-            <div>
-              <h3 class="contributor-name">Atharva Surange</h3>
-              <p class="contributor-role">Offline Topographic Maps &amp; osmdroid</p>
-              <p class="contributor-desc">osmdroid mapping integration, 20m topographic contour line trail rendering, offline vector tile caching, and mountain trail navigation resilience.</p>
-            </div>
-            <div class="contributor-links">
-              <a href="https://github.com/atharvasur-hub" target="_blank" rel="noopener noreferrer" class="contributor-link">GitHub &rarr;</a>
-            </div>
-          </div>
-          <div class="contributor-card">
-            <div>
-              <h3 class="contributor-name">Atharva Jaju</h3>
-              <p class="contributor-role">Destination Research &amp; Marathi Curation</p>
-              <p class="contributor-desc">Field research on historic Sahyadri forts, temple heritage documentation, regional destination catalog metadata, and authentic Marathi localization.</p>
-            </div>
-            <div class="contributor-links">
-              <a href="https://www.linkedin.com/search/results/all/?keywords=Atharva%20Jaju" target="_blank" rel="noopener noreferrer" class="contributor-link">LinkedIn &rarr;</a>
-            </div>
-          </div>
-          <div class="contributor-card">
-            <div>
-              <h3 class="contributor-name">Atharva Bodke</h3>
-              <p class="contributor-role">QA Testing &amp; Closed Beta Coordination</p>
-              <p class="contributor-desc">Quality assurance verification across diverse Android devices, test matrix execution, regression checking, and closed testing feedback coordination.</p>
-            </div>
-            <div class="contributor-links">
-              <span class="contributor-meta">Pune, Maharashtra, India</span>
-            </div>
-          </div>
+        <div class="section-head">
+          <h2>Contributors</h2>
+          <p>Built collaboratively with independent developers, designers, and researchers in Pune, India.</p>
         </div>
-      </div>
-    </section>
+        <div class="grid-3">
+          <article class="card-3d tilt-card product-card reveal">
+            <div class="stack-2">
+              <h3>Sachin Bableshwar</h3>
+              <p class="text-xs text-muted">Android Architecture &amp; Room Database</p>
+              <p class="text-sm">Lead developer. Native Android architecture, Room SQLite caching, Retrofit API client, and intent-based safety actions.</p>
+            </div>
+            <div class="row-wrap">
+              <a href="https://github.com/Sachin85469" target="_blank" rel="noopener noreferrer" class="btn btn-text btn-sm">GitHub &rarr;</a>
+              <a href="https://www.linkedin.com/in/sachin-bableshwar-657853392/" target="_blank" rel="noopener noreferrer" class="btn btn-text btn-sm">LinkedIn &rarr;</a>
+            </div>
+          </article>
+          <article class="card-3d tilt-card product-card reveal">
+            <div class="stack-2">
+              <h3>Srushti Bagad</h3>
+              <p class="text-xs text-muted">UI/UX, Route Algorithm &amp; Translation Models</p>
+              <p class="text-sm">UI flows, multi-stop day trip routing, on-device Google ML Kit translation, and phrasebook design.</p>
+            </div>
+            <div class="row-wrap">
+              <a href="https://github.com/bagadsrushti" target="_blank" rel="noopener noreferrer" class="btn btn-text btn-sm">GitHub &rarr;</a>
+              <a href="https://www.linkedin.com/in/srushti-bagad/" target="_blank" rel="noopener noreferrer" class="btn btn-text btn-sm">LinkedIn &rarr;</a>
+            </div>
+          </article>
+          <article class="card-3d tilt-card product-card reveal">
+            <div class="stack-2">
+              <h3>Atharva Surange</h3>
+              <p class="text-xs text-muted">Offline Topographic Maps &amp; osmdroid</p>
+              <p class="text-sm">osmdroid mapping integration, 20m contour trail rendering, and offline vector tile caching.</p>
+            </div>
+            <div class="row-wrap">
+              <a href="https://github.com/atharvasur-hub" target="_blank" rel="noopener noreferrer" class="btn btn-text btn-sm">GitHub &rarr;</a>
+            </div>
+          </article>
+          <article class="card-3d tilt-card product-card reveal">
+            <div class="stack-2">
+              <h3>Atharva Jaju</h3>
+              <p class="text-xs text-muted">Destination Research &amp; Marathi Curation</p>
+              <p class="text-sm">Field research on Sahyadri forts, heritage documentation, destination metadata, and Marathi localization.</p>
+            </div>
+            <div class="row-wrap">
+              <a href="https://www.linkedin.com/search/results/all/?keywords=Atharva%20Jaju" target="_blank" rel="noopener noreferrer" class="btn btn-text btn-sm">LinkedIn &rarr;</a>
+            </div>
+          </article>
+          <article class="card-3d tilt-card product-card reveal">
+            <div class="stack-2">
+              <h3>Atharva Bodke</h3>
+              <p class="text-xs text-muted">QA Testing &amp; Closed Beta Coordination</p>
+              <p class="text-sm">Cross-device Android verification, regression checking, and closed testing feedback coordination.</p>
+            </div>
+            <span class="text-xs text-muted">Pune, Maharashtra, India</span>
+          </article>
+        </div>
 
-    <section class="content-section reveal">
-      <div class="container">
-        <div class="privacy-data-block">
-          <h2>Privacy and your data</h2>
-          <p>Tourist Guide requests location, microphone, and notification permissions only when you actively trigger the corresponding feature. The application collects no advertising identifiers, device fingerprints, or contact address books.</p>
-          <p class="mt-4">
-            <a href="/tourist-guide/privacy/">Read the Tourist Guide Privacy Policy</a> &middot;
-            <a href="/tourist-guide/delete-account/">Account &amp; data deletion guide</a> &middot;
-            <a href="/contact/">Contact our developer</a>
-          </p>
-          <p class="last-updated">Last updated: November 2026</p>
+        <div class="recessed release-strip mt-6">
+          <div class="stack-2">
+            <h3>Privacy &amp; Google Play Data Safety</h3>
+            <p class="text-sm">No advertising identifiers, device fingerprints, or contact address books collected.</p>
+          </div>
+          <div class="btn-group">
+            <a href="/tourist-guide/privacy/" class="btn btn-secondary">Privacy Policy</a>
+            <a href="/tourist-guide/delete-account/" class="btn btn-secondary">Delete Account Guide</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
+
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-col footer-brand">
-        <a href="/" class="wordmark">ARRIVA</a>
-        <p>Independent software studio in Pune, India. Building thoughtful, offline-capable digital tools.</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="wordmark"><span>ARRIVA</span><span class="wordmark-dot" aria-hidden="true"></span></a>
+          <p>Independent software &amp; ML studio in Pune, India. Focused tools built to work locally and respect your privacy.</p>
+          <span class="footer-pill">Zero tracking cookies &middot; No ads scripts</span>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Products</p>
+          <ul>
+            <li><a href="/products/">All Products</a></li>
+            <li><a href="/voxa/">Voxa</a></li>
+            <li><a href="/tourist-guide/">Tourist Guide</a></li>
+            <li><a href="/nexus/">NEXUS</a></li>
+            <li><a href="/orvix/">ORVIX</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Resources</p>
+          <ul>
+            <li><a href="/releases/">Releases</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/support/">Support &amp; FAQ</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="https://github.com/Sachin85469" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Legal</p>
+          <ul>
+            <li><a href="/privacy/">Website Privacy</a></li>
+            <li><a href="/terms/">Terms &amp; Refunds</a></li>
+            <li><a href="/voxa/privacy/">Voxa Privacy</a></li>
+            <li><a href="/tourist-guide/privacy/">Tourist Guide Privacy</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-col">
-        <p class="footer-heading">Tourist Guide</p>
-        <ul>
-          <li><a href="/tourist-guide/">Product Overview</a></li>
-          <li><a href="/tourist-guide/privacy/">Privacy Policy</a></li>
-          <li><a href="/tourist-guide/delete-account/">Account Deletion</a></li>
-        </ul>
+      <div class="footer-bottom">
+        <p>&copy; 2026 ARRIVA &middot; Sachin Bableshwar &middot; Pune, India</p>
+        <p class="mono">https://arrivaa.tech</p>
       </div>
-      <div class="footer-col">
-        <p class="footer-heading">Voxa</p>
-        <ul>
-          <li><a href="/voxa/">Product Overview</a></li>
-          <li><a href="/voxa/privacy/">Privacy Notice</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <p class="footer-heading">NEXUS</p>
-        <ul>
-          <li><a href="/nexus/">Product Overview</a></li>
-          <li><a href="/nexus/privacy/">Privacy Notice</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <p class="footer-heading">ORVIX</p>
-        <ul>
-          <li><a href="/orvix/">Product Overview</a></li>
-          <li><a href="/orvix/privacy/">Privacy Notice</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <p class="footer-heading">Studio</p>
-        <ul>
-          <li><a href="/privacy/">Website Privacy</a></li>
-          <li><a href="https://github.com/Sachin85469" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          <li><a href="/contact/">Contact</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <p>&copy; 2026 ARRIVA. Independent software studio, Pune, Maharashtra, India. No tracking cookies or advertising scripts.</p>
     </div>
   </footer>
+
   <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <polyline points="18 15 12 9 6 15"></polyline>
-    </svg>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
   </button>
   <script src="/main.js"></script>
 </body>

@@ -92,6 +92,10 @@ def main():
 
     routes = [
         '/',
+        '/products/',
+        '/releases/',
+        '/about/',
+        '/support/',
         '/tourist-guide/',
         '/tourist-guide/privacy/',
         '/tourist-guide/delete-account/',
@@ -102,10 +106,16 @@ def main():
         '/orvix/',
         '/orvix/privacy/',
         '/privacy/',
+        '/terms/',
         '/contact/',
         '/privacy.html',
         '/404.html',
         # Non-trailing slash checks
+        '/products',
+        '/releases',
+        '/about',
+        '/support',
+        '/terms',
         '/tourist-guide',
         '/tourist-guide/privacy',
         '/tourist-guide/delete-account',
@@ -150,6 +160,10 @@ def main():
 
     pages = [
         ('home', 'website/index.html'),
+        ('products', 'website/products/index.html'),
+        ('releases', 'website/releases/index.html'),
+        ('about', 'website/about/index.html'),
+        ('support', 'website/support/index.html'),
         ('tourist-guide', 'website/tourist-guide/index.html'),
         ('tourist-guide-privacy', 'website/tourist-guide/privacy/index.html'),
         ('tourist-guide-delete', 'website/tourist-guide/delete-account/index.html'),
@@ -160,6 +174,7 @@ def main():
         ('orvix', 'website/orvix/index.html'),
         ('orvix-privacy', 'website/orvix/privacy/index.html'),
         ('studio-privacy', 'website/privacy/index.html'),
+        ('terms', 'website/terms/index.html'),
         ('contact', 'website/contact/index.html'),
         ('404', 'website/404.html')
     ]

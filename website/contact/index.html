@@ -4,16 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact — ARRIVA</title>
-  <meta name="description" content="Get in touch with ARRIVA. Contact Sachin Bableshwar for project inquiries, feedback, or data privacy requests.">
+  <meta name="description" content="Get in touch with ARRIVA. Contact Sachin Bableshwar for beta feedback, bug reports, privacy requests, or collaboration.">
   <link rel="canonical" href="https://arrivaa.tech/contact/">
   <meta property="og:title" content="Contact — ARRIVA">
-  <meta property="og:description" content="Get in touch with ARRIVA. Contact Sachin Bableshwar for project inquiries, feedback, or data privacy requests.">
+  <meta property="og:description" content="Contact Sachin Bableshwar for beta feedback, bug reports, privacy requests, or collaboration.">
   <meta property="og:url" content="https://arrivaa.tech/contact/">
   <meta property="og:image" content="https://arrivaa.tech/assets/og-image.png">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Contact — ARRIVA">
-  <meta name="twitter:description" content="Get in touch with ARRIVA. Contact Sachin Bableshwar for project inquiries, feedback, or data privacy requests.">
+  <meta name="twitter:description" content="Contact Sachin Bableshwar for beta feedback, bug reports, privacy requests, or collaboration.">
   <meta name="twitter:image" content="https://arrivaa.tech/assets/og-image.png">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/fonts/fonts.css">
@@ -22,127 +22,150 @@
 <body>
   <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
   <header class="site-header">
+    <div class="scroll-gauge" id="scroll-gauge" aria-hidden="true"></div>
     <div class="container header-inner">
-      <a href="/" class="wordmark">ARRIVA</a>
+      <a href="/" class="wordmark"><span>ARRIVA</span><span class="wordmark-dot" aria-hidden="true"></span></a>
       <nav class="main-nav" id="main-nav" aria-label="Main Navigation">
-        <a href="/#products">What we make</a>
-        <a href="/#spotlight">Tourist Guide</a>
-        <a href="/#about">About</a>
-        <a href="/contact/" aria-current="page">Contact</a>
+        <div class="drawer-header">
+          <span class="wordmark"><span>ARRIVA</span><span class="wordmark-dot" aria-hidden="true"></span></span>
+          <button type="button" class="drawer-close" id="drawer-close" aria-label="Close menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <a href="/products/">Products</a>
+        <a href="/releases/">Releases</a>
+        <a href="/about/">About</a>
+        <a href="/support/">Support</a>
+        <a href="/contact/" class="drawer-only-link" aria-current="page">Contact</a>
+        <a href="/products/" class="drawer-only-link drawer-cta">Explore Projects</a>
       </nav>
-      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="3" y1="6" x2="21" y2="6"/>
-          <line x1="3" y1="12" x2="21" y2="12"/>
-          <line x1="3" y1="18" x2="21" y2="18"/>
-        </svg>
-      </button>
+      <div class="header-actions">
+        <a href="/products/" class="btn btn-primary header-cta">Explore Projects</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
-  <main>
-    <section class="section">
-      <div class="container prose-wrap">
-        <h1 class="mb-4">Contact</h1>
-        <p class="lead-copy mb-6">
-          Whether you have a question regarding Tourist Guide, closed testing participation, feedback on our work, a technical issue, or a privacy request, we welcome your message.
-        </p>
 
-        <div class="sand-panel mb-6">
-          <h2 class="panel-heading-sm">Direct Email</h2>
-          <p class="muted-copy mb-4">
-            For development questions, account deletion requests, or general studio inquiries:
-          </p>
-          <div class="email-copy-wrap">
-            <a href="mailto:sachinbableshwar1828@gmail.com" class="contact-link-lg">sachinbableshwar1828@gmail.com</a>
-            <button type="button" class="btn-copy" id="copy-email-btn" data-email="sachinbableshwar1828@gmail.com" aria-label="Copy email address to clipboard">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-              <span>Copy</span>
-            </button>
-            <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+  <main class="section-pad">
+    <div class="container stack-6">
+      <div class="stack-3">
+        <h1>Contact</h1>
+        <p class="hero-sub">Questions about Voxa, Tourist Guide closed testing, bug reports, privacy requests, or collaboration ideas &mdash; write directly.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="stack-4">
+          <article class="card-3d tilt-card stack-4">
+            <h3>Direct Studio Email</h3>
+            <p id="studio-email" class="recessed copy-tray copy-value">sachinbableshwar1828@gmail.com</p>
+            <div class="row-wrap">
+              <button type="button" id="copy-email-btn" class="btn btn-primary" data-copy-target="studio-email" data-status-target="copy-status">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span data-copy-label>Copy Email</span>
+              </button>
+              <span id="copy-status" class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+          </article>
+
+          <article class="card-3d tilt-card row-between">
+            <div class="stack-2">
+              <h3>GitHub</h3>
+              <p class="text-sm">Public repositories &amp; release trackers</p>
+            </div>
+            <a href="https://github.com/Sachin85469" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Open &rarr;</a>
+          </article>
+
+          <article class="card-3d tilt-card row-between">
+            <div class="stack-2">
+              <div class="row-wrap">
+                <span class="status-dot dot-available" aria-hidden="true"></span>
+                <h3>Pune, India</h3>
+              </div>
+              <p class="mono text-xs text-muted">IST &middot; UTC+05:30</p>
+            </div>
+            <span class="text-xs text-muted">Independent Studio</span>
+          </article>
+        </div>
+
+        <div class="recessed dot-grid copy-tray stack-5">
+          <div class="stack-2">
+            <h2 class="heading-md">Prepare your email subject</h2>
+            <p class="text-sm">Pick a topic below to pre-fill your mail app &mdash; zero backend form submission or tracking.</p>
+          </div>
+
+          <div class="topic-grid" role="group" aria-label="Email topic">
+            <button type="button" class="topic-btn" data-topic="Beta Feedback" aria-pressed="true">Beta Feedback</button>
+            <button type="button" class="topic-btn" data-topic="Bug Report" aria-pressed="false">Bug Report</button>
+            <button type="button" class="topic-btn" data-topic="Account Deletion Request" aria-pressed="false">Privacy / Account Deletion</button>
+            <button type="button" class="topic-btn" data-topic="Collaboration" aria-pressed="false">Collaboration</button>
+          </div>
+
+          <div class="stack-2">
+            <span class="text-xs text-muted">Subject preview</span>
+            <div id="subject-preview" class="card-3d mono text-sm">ARRIVA: Beta Feedback</div>
+          </div>
+
+          <div>
+            <a id="mailto-btn" href="mailto:sachinbableshwar1828@gmail.com?subject=ARRIVA%3A%20Beta%20Feedback" class="btn btn-primary">Open Email App</a>
           </div>
         </div>
-
-        <div class="sand-panel mb-6">
-          <h2 class="panel-heading-sm">Open Source &amp; Code</h2>
-          <p class="muted-copy mb-4">
-            Follow development progress, report software defects, or explore code repositories:
-          </p>
-          <p>
-            <a href="https://github.com/Sachin85469" target="_blank" rel="noopener noreferrer" class="contact-link-ext">
-              github.com/Sachin85469
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                <polyline points="15 3 21 3 21 9"/>
-                <line x1="10" y1="14" x2="21" y2="3"/>
-              </svg>
-            </a>
-          </p>
-        </div>
-
-        <div class="sand-panel">
-          <h2 class="panel-heading-sm">Studio Location</h2>
-          <p class="muted-copy mb-0">
-            Pune, Maharashtra, India. An independent studio operating on Indian Standard Time (UTC+05:30).
-          </p>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-col footer-brand">
-        <a href="/" class="wordmark">ARRIVA</a>
-        <p>Independent software studio in Pune, India. Building thoughtful, offline-capable digital tools.</p>
-      </div>
-      <div class="footer-col">
-        <p class="footer-heading">Tourist Guide</p>
-        <ul>
-          <li><a href="/tourist-guide/">Product Overview</a></li>
-          <li><a href="/tourist-guide/privacy/">Privacy Policy</a></li>
-          <li><a href="/tourist-guide/delete-account/">Account Deletion</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <p class="footer-heading">Voxa</p>
-        <ul>
-          <li><a href="/voxa/">Product Overview</a></li>
-          <li><a href="/voxa/privacy/">Privacy Notice</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <p class="footer-heading">NEXUS</p>
-        <ul>
-          <li><a href="/nexus/">Product Overview</a></li>
-          <li><a href="/nexus/privacy/">Privacy Notice</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <p class="footer-heading">ORVIX</p>
-        <ul>
-          <li><a href="/orvix/">Product Overview</a></li>
-          <li><a href="/orvix/privacy/">Privacy Notice</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <p class="footer-heading">Studio</p>
-        <ul>
-          <li><a href="/privacy/">Website Privacy</a></li>
-          <li><a href="https://github.com/Sachin85469" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          <li><a href="/contact/">Contact</a></li>
-        </ul>
       </div>
     </div>
-    <div class="container footer-bottom">
-      <p>&copy; 2026 ARRIVA. Independent software studio, Pune, Maharashtra, India. No tracking cookies or advertising scripts.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="wordmark"><span>ARRIVA</span><span class="wordmark-dot" aria-hidden="true"></span></a>
+          <p>Independent software &amp; ML studio in Pune, India. Focused tools built to work locally and respect your privacy.</p>
+          <span class="footer-pill">Zero tracking cookies &middot; No ads scripts</span>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Products</p>
+          <ul>
+            <li><a href="/products/">All Products</a></li>
+            <li><a href="/voxa/">Voxa</a></li>
+            <li><a href="/tourist-guide/">Tourist Guide</a></li>
+            <li><a href="/nexus/">NEXUS</a></li>
+            <li><a href="/orvix/">ORVIX</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Resources</p>
+          <ul>
+            <li><a href="/releases/">Releases</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/support/">Support &amp; FAQ</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="https://github.com/Sachin85469" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Legal</p>
+          <ul>
+            <li><a href="/privacy/">Website Privacy</a></li>
+            <li><a href="/terms/">Terms &amp; Refunds</a></li>
+            <li><a href="/voxa/privacy/">Voxa Privacy</a></li>
+            <li><a href="/tourist-guide/privacy/">Tourist Guide Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 ARRIVA &middot; Sachin Bableshwar &middot; Pune, India</p>
+        <p class="mono">https://arrivaa.tech</p>
+      </div>
     </div>
   </footer>
+
   <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <polyline points="18 15 12 9 6 15"></polyline>
-    </svg>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
   </button>
   <script src="/main.js"></script>
 </body>

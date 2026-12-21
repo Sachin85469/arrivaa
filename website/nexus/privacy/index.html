@@ -4,17 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Notice — NEXUS — ARRIVA</title>
-  <meta name="description" content="Privacy notice and architectural principles for ARRIVA NEXUS messaging application. Currently in active development.">
+  <meta name="description" content="Privacy notice and architectural principles for ARRIVA NEXUS messaging concept.">
   <link rel="canonical" href="https://arrivaa.tech/nexus/privacy/">
   <meta property="og:title" content="Privacy Notice — NEXUS — ARRIVA">
-  <meta property="og:description" content="Privacy notice and architectural principles for ARRIVA NEXUS messaging application. Currently in active development.">
+  <meta property="og:description" content="Privacy notice for ARRIVA NEXUS messaging concept.">
   <meta property="og:url" content="https://arrivaa.tech/nexus/privacy/">
   <meta property="og:image" content="https://arrivaa.tech/assets/og-image.png">
   <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Privacy Notice — NEXUS — ARRIVA">
-  <meta name="twitter:description" content="Privacy notice and architectural principles for ARRIVA NEXUS messaging application. Currently in active development.">
-  <meta name="twitter:image" content="https://arrivaa.tech/assets/og-image.png">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/fonts/fonts.css">
   <link rel="stylesheet" href="/styles.css">
@@ -22,102 +18,112 @@
 <body>
   <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
   <header class="site-header">
+    <div class="scroll-gauge" id="scroll-gauge" aria-hidden="true"></div>
     <div class="container header-inner">
-      <a href="/" class="wordmark">ARRIVA</a>
+      <a href="/" class="wordmark"><span>ARRIVA</span><span class="wordmark-dot" aria-hidden="true"></span></a>
       <nav class="main-nav" id="main-nav" aria-label="Main Navigation">
-        <a href="/#products">What we make</a>
-        <a href="/#spotlight">Tourist Guide</a>
-        <a href="/#about">About</a>
-        <a href="/contact/">Contact</a>
+        <div class="drawer-header">
+          <span class="wordmark"><span>ARRIVA</span><span class="wordmark-dot" aria-hidden="true"></span></span>
+          <button type="button" class="drawer-close" id="drawer-close" aria-label="Close menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <a href="/products/">Products</a>
+        <a href="/releases/">Releases</a>
+        <a href="/about/">About</a>
+        <a href="/support/">Support</a>
+        <a href="/contact/" class="drawer-only-link">Contact</a>
+        <a href="/products/" class="drawer-only-link drawer-cta">Explore Projects</a>
       </nav>
-      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="3" y1="6" x2="21" y2="6"/>
-          <line x1="3" y1="12" x2="21" y2="12"/>
-          <line x1="3" y1="18" x2="21" y2="18"/>
-        </svg>
-      </button>
+      <div class="header-actions">
+        <a href="/products/" class="btn btn-primary header-cta">Explore Projects</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
-  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
-  <main class="privacy-layout">
-    <h1>Privacy Notice</h1>
-    <p class="privacy-subtitle">ARRIVA NEXUS &middot; Android Application</p>
-    <p class="effective-date">Effective date: November 3, 2026</p>
 
-    <div class="sand-panel">
-      <span class="status-label status-development">In development</span>
-      <p class="mt-3">NEXUS is currently in software development and has not been published to app marketplaces or open beta distribution. This document outlines the architectural commitments that will govern the application when released.</p>
+  <main class="section-pad">
+    <div class="container container-narrow">
+      <div class="legal-header">
+        <span class="status-pill"><span class="status-dot dot-dev" aria-hidden="true"></span>In development &middot; Concept</span>
+        <h1>Privacy Notice</h1>
+        <p class="text-sm text-muted">ARRIVA NEXUS &middot; Android Application &middot; Effective date: November 3, 2026</p>
+      </div>
+
+      <div class="legal-body">
+        <div class="card-3d">
+          <p>NEXUS is currently in software development and has not been published to app marketplaces or open beta distribution. This document outlines the architectural commitments that will govern the application when released.</p>
+        </div>
+
+        <section class="legal-section">
+          <h2 class="heading-md">Architectural Privacy Commitments</h2>
+          <ul>
+            <li><strong>Local-first storage:</strong> Direct conversations and topic channels will be persisted in an on-device SQLite database within the app's protected sandbox.</li>
+            <li><strong>No advertising trackers:</strong> Zero third-party advertising SDKs, demographic profiling beacons, or behavioral tracking libraries.</li>
+            <li><strong>Chronological order:</strong> Message streams follow chronological sequencing without engagement ranking algorithms.</li>
+            <li><strong>Full data deletion:</strong> Users control wiping conversation histories and purging local caches directly within the app.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2 class="heading-md">Full Policy Publication</h2>
+          <p>A comprehensive privacy policy detailing cryptographic implementations, network protocols, and data safety points will be published here before the first public test build.</p>
+          <p><a href="/nexus/">&larr; Return to NEXUS Overview</a></p>
+        </section>
+      </div>
     </div>
-
-    <section class="privacy-section">
-      <h2>Architectural Privacy Commitments</h2>
-      <ul>
-        <li><strong>Local-first storage:</strong> Direct conversations and topic channels will be persisted in an on-device SQLite database within the app's protected sandbox.</li>
-        <li><strong>No advertising trackers:</strong> The codebase will contain zero third-party advertising SDKs, demographic profiling beacons, or behavioral tracking libraries.</li>
-        <li><strong>Chronological order:</strong> Message streams will follow strict chronological sequencing without engagement ranking algorithms.</li>
-        <li><strong>Full data deletion:</strong> Users will have complete control to wipe conversation histories and purge local caches directly within the app interface.</li>
-      </ul>
-    </section>
-
-    <section class="privacy-section">
-      <h2>Full Policy Publication</h2>
-      <p>A comprehensive, production-grade privacy policy detailing cryptographic implementations, network protocols, and data safety points will be published on this page before the first public test build is released.</p>
-      <p class="mt-4"><a href="/nexus/">&larr; Return to NEXUS Overview</a></p>
-    </section>
   </main>
+
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-col footer-brand">
-        <a href="/" class="wordmark">ARRIVA</a>
-        <p>Independent software studio in Pune, India. Building thoughtful, offline-capable digital tools.</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="wordmark"><span>ARRIVA</span><span class="wordmark-dot" aria-hidden="true"></span></a>
+          <p>Independent software &amp; ML studio in Pune, India. Focused tools built to work locally and respect your privacy.</p>
+          <span class="footer-pill">Zero tracking cookies &middot; No ads scripts</span>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Products</p>
+          <ul>
+            <li><a href="/products/">All Products</a></li>
+            <li><a href="/voxa/">Voxa</a></li>
+            <li><a href="/tourist-guide/">Tourist Guide</a></li>
+            <li><a href="/nexus/">NEXUS</a></li>
+            <li><a href="/orvix/">ORVIX</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Resources</p>
+          <ul>
+            <li><a href="/releases/">Releases</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/support/">Support &amp; FAQ</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="https://github.com/Sachin85469" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Legal</p>
+          <ul>
+            <li><a href="/privacy/">Website Privacy</a></li>
+            <li><a href="/terms/">Terms &amp; Refunds</a></li>
+            <li><a href="/voxa/privacy/">Voxa Privacy</a></li>
+            <li><a href="/tourist-guide/privacy/">Tourist Guide Privacy</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-col">
-        <p class="footer-heading">Tourist Guide</p>
-        <ul>
-          <li><a href="/tourist-guide/">Product Overview</a></li>
-          <li><a href="/tourist-guide/privacy/">Privacy Policy</a></li>
-          <li><a href="/tourist-guide/delete-account/">Account Deletion</a></li>
-        </ul>
+      <div class="footer-bottom">
+        <p>&copy; 2026 ARRIVA &middot; Sachin Bableshwar &middot; Pune, India</p>
+        <p class="mono">https://arrivaa.tech</p>
       </div>
-      <div class="footer-col">
-        <p class="footer-heading">Voxa</p>
-        <ul>
-          <li><a href="/voxa/">Product Overview</a></li>
-          <li><a href="/voxa/privacy/">Privacy Notice</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <p class="footer-heading">NEXUS</p>
-        <ul>
-          <li><a href="/nexus/">Product Overview</a></li>
-          <li><a href="/nexus/privacy/">Privacy Notice</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <p class="footer-heading">ORVIX</p>
-        <ul>
-          <li><a href="/orvix/">Product Overview</a></li>
-          <li><a href="/orvix/privacy/">Privacy Notice</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <p class="footer-heading">Studio</p>
-        <ul>
-          <li><a href="/privacy/">Website Privacy</a></li>
-          <li><a href="https://github.com/Sachin85469" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          <li><a href="/contact/">Contact</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <p>&copy; 2026 ARRIVA. Independent software studio, Pune, Maharashtra, India. No tracking cookies or advertising scripts.</p>
     </div>
   </footer>
   <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <polyline points="18 15 12 9 6 15"></polyline>
-    </svg>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
   </button>
   <script src="/main.js"></script>
 </body>

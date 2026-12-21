@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support &amp; FAQ — ARRIVA</title>
+  <meta name="description" content="Troubleshooting and frequently asked questions for Voxa, Tourist Guide, and ARRIVA studio software.">
+  <link rel="canonical" href="https://arrivaa.tech/support/">
+  <meta property="og:title" content="Support &amp; FAQ — ARRIVA">
+  <meta property="og:description" content="Troubleshooting and answers on SmartScreen, local Ollama models, permissions, and data deletion.">
+  <meta property="og:url" content="https://arrivaa.tech/support/">
+  <meta property="og:image" content="https://arrivaa.tech/assets/og-image.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Support &amp; FAQ — ARRIVA">
+  <meta name="twitter:description" content="Troubleshooting and answers on SmartScreen, local models, permissions, and data deletion.">
+  <meta name="twitter:image" content="https://arrivaa.tech/assets/og-image.png">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="scroll-gauge" id="scroll-gauge" aria-hidden="true"></div>
+    <div class="container header-inner">
+      <a href="/" class="wordmark"><span>ARRIVA</span><span class="wordmark-dot" aria-hidden="true"></span></a>
+      <nav class="main-nav" id="main-nav" aria-label="Main Navigation">
+        <div class="drawer-header">
+          <span class="wordmark"><span>ARRIVA</span><span class="wordmark-dot" aria-hidden="true"></span></span>
+          <button type="button" class="drawer-close" id="drawer-close" aria-label="Close menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <a href="/products/">Products</a>
+        <a href="/releases/">Releases</a>
+        <a href="/about/">About</a>
+        <a href="/support/" aria-current="page">Support</a>
+        <a href="/contact/" class="drawer-only-link">Contact</a>
+        <a href="/products/" class="drawer-only-link drawer-cta">Explore Projects</a>
+      </nav>
+      <div class="header-actions">
+        <a href="/products/" class="btn btn-primary header-cta">Explore Projects</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section-pad">
+    <div class="container container-narrow stack-6">
+      <div class="stack-3">
+        <span class="status-pill"><span class="status-dot dot-accent" aria-hidden="true"></span>Studio Knowledge Base &middot; Direct Developer Support</span>
+        <h1>Support &amp; FAQ</h1>
+        <p class="hero-sub">Practical answers on Windows SmartScreen, local models, permissions, and data deletion.</p>
+      </div>
+
+      <section class="recessed dot-grid filter-bar" aria-label="Filter FAQ">
+        <div class="filter-pills" role="tablist" aria-label="Product FAQ categories">
+          <button type="button" class="filter-pill" role="tab" data-faq-tab="voxa" aria-selected="true">Voxa</button>
+          <button type="button" class="filter-pill" role="tab" data-faq-tab="tourist" aria-selected="false">Tourist Guide</button>
+          <button type="button" class="filter-pill" role="tab" data-faq-tab="general" aria-selected="false">General</button>
+        </div>
+        <div class="search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="faq-search" class="input-tactile" type="search" placeholder="Search questions..." aria-label="Search FAQ">
+        </div>
+      </section>
+
+      <section class="accordion-group" id="faq-list">
+        <details class="accordion-item" data-cat="voxa" open>
+          <summary class="accordion-summary">
+            <span>Why does Windows SmartScreen show a warning on Voxa?</span>
+            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="accordion-content">
+            <p>Voxa v1.0.0 is an independent free beta release without a paid Windows code-signing certificate yet. Click <strong>More info &rarr; Run anyway</strong> after verifying the SHA-256 checksum on the <a href="/releases/">Releases page</a>.</p>
+          </div>
+        </details>
+
+        <details class="accordion-item" data-cat="voxa">
+          <summary class="accordion-summary">
+            <span>How does Voxa handle microphone permissions and audio?</span>
+            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="accordion-content">
+            <p>Audio is captured only when you trigger a configured hotkey (default <code class="inline-code">Left Ctrl</code> hold, <code class="inline-code">Ctrl+Alt+Space</code>, or <code class="inline-code">Ctrl+Shift+Space</code>) or press Speak Command. By default it is transcribed locally by <code class="inline-code">faster-whisper</code>. Make sure desktop apps are allowed under <strong>Windows Settings &rarr; Privacy &amp; security &rarr; Microphone</strong>.</p>
+          </div>
+        </details>
+
+        <details class="accordion-item" data-cat="voxa">
+          <summary class="accordion-summary">
+            <span>Local Ollama vs. optional API keys &mdash; which should I use?</span>
+            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="accordion-content">
+            <p>Use local Ollama (<code class="inline-code">qwen3.5:9b</code>) for offline privacy. If you have lower VRAM or want sharper screenshot clicking precision, you can optionally paste your own Gemini, Groq, or OpenAI key inside <strong>AI &amp; Voice</strong>. Keys are stored only locally in <code class="inline-code">%APPDATA%\Voxa\</code>.</p>
+          </div>
+        </details>
+
+        <details class="accordion-item" data-cat="voxa">
+          <summary class="accordion-summary">
+            <span>Why is Kokoro-82M neural CPU TTS slower than instant Windows speech?</span>
+            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="accordion-content">
+            <p>Kokoro-82M runs neural synthesis on your CPU via ONNX Runtime, taking roughly 1&ndash;3 s on first synthesis (repeated phrases are cached in memory for instant playback). Switch to <strong>Windows Built-in (Instant)</strong> under <strong>Voice Lab</strong> for sub-100 ms replies.</p>
+          </div>
+        </details>
+
+        <details class="accordion-item" data-cat="voxa">
+          <summary class="accordion-summary">
+            <span>Why can't Voxa click inside Administrator windows or IntelliJ IDEA?</span>
+            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="accordion-content">
+            <p>Windows UIPI blocks non-elevated apps from sending input to elevated (Administrator) windows. IntelliJ IDEA uses a Swing UI with a sparse accessibility tree, so Voxa favors keyboard shortcuts (<code class="inline-code">Ctrl+Shift+A</code>, <code class="inline-code">Alt+F</code>) and vision fallback.</p>
+          </div>
+        </details>
+
+        <details class="accordion-item" data-cat="tourist" hidden>
+          <summary class="accordion-summary">
+            <span>How do I join the Google Play closed test for Tourist Guide?</span>
+            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="accordion-content">
+            <p>Tourist Guide is in closed-test preparation. Reach out via the <a href="/contact/">Contact page</a> with your Google Play email if you would like to participate in testing.</p>
+          </div>
+        </details>
+
+        <details class="accordion-item" data-cat="tourist" hidden>
+          <summary class="accordion-summary">
+            <span>How do I delete my Tourist Guide account and local data?</span>
+            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="accordion-content">
+            <p>Delete your account directly inside the app or follow our email request guide on the <a href="/tourist-guide/delete-account/">Account &amp; Data Deletion page</a>.</p>
+          </div>
+        </details>
+
+        <details class="accordion-item" data-cat="general" hidden>
+          <summary class="accordion-summary">
+            <span>Does arrivaa.tech collect cookies or tracking data?</span>
+            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="accordion-content">
+            <p>No. This site sets zero cookies, embeds zero ad/analytics scripts, and self-hosts all fonts and assets. Read the <a href="/privacy/">Studio Website Privacy Policy</a>.</p>
+          </div>
+        </details>
+
+        <details class="accordion-item" data-cat="general" hidden>
+          <summary class="accordion-summary">
+            <span>How do I report a bug or request a refund on future paid releases?</span>
+            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </summary>
+          <div class="accordion-content">
+            <p>Email <a href="mailto:sachinbableshwar1828@gmail.com">sachinbableshwar1828@gmail.com</a> directly via the <a href="/contact/">Contact page</a>. See <a href="/terms/">Terms, Licensing &amp; Refunds</a> for policy details.</p>
+          </div>
+        </details>
+      </section>
+
+      <p id="faq-empty" class="center-text text-muted" hidden>No matching questions found. Try another keyword or reach out directly.</p>
+
+      <div class="recessed dot-grid release-strip">
+        <div class="stack-2">
+          <h3>Still stuck?</h3>
+          <p class="text-sm">Email the developer directly &mdash; no ticket bots.</p>
+        </div>
+        <a href="/contact/" class="btn btn-primary">Contact ARRIVA</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="wordmark"><span>ARRIVA</span><span class="wordmark-dot" aria-hidden="true"></span></a>
+          <p>Independent software &amp; ML studio in Pune, India. Focused tools built to work locally and respect your privacy.</p>
+          <span class="footer-pill">Zero tracking cookies &middot; No ads scripts</span>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Products</p>
+          <ul>
+            <li><a href="/products/">All Products</a></li>
+            <li><a href="/voxa/">Voxa</a></li>
+            <li><a href="/tourist-guide/">Tourist Guide</a></li>
+            <li><a href="/nexus/">NEXUS</a></li>
+            <li><a href="/orvix/">ORVIX</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Resources</p>
+          <ul>
+            <li><a href="/releases/">Releases</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/support/">Support &amp; FAQ</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="https://github.com/Sachin85469" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Legal</p>
+          <ul>
+            <li><a href="/privacy/">Website Privacy</a></li>
+            <li><a href="/terms/">Terms &amp; Refunds</a></li>
+            <li><a href="/voxa/privacy/">Voxa Privacy</a></li>
+            <li><a href="/tourist-guide/privacy/">Tourist Guide Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 ARRIVA &middot; Sachin Bableshwar &middot; Pune, India</p>
+        <p class="mono">https://arrivaa.tech</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+  <script src="/main.js"></script>
+</body>
+</html>

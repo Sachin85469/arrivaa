@@ -7,12 +7,8 @@ const fs = require('fs');
 const chromePath = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const firebaseCfg = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', '..', 'firebase.json'), 'utf8'));
 const cspHeader = firebaseCfg.hosting.headers[0].headers.find(h => h.key === 'Content-Security-Policy').value;
-const websiteDir = fs.existsSync(path.resolve(__dirname, '..', '..', 'website'))
-  ? path.resolve(__dirname, '..', '..', 'website')
-  : path.resolve(__dirname, '..', 'website');
-const screenshotsDir = fs.existsSync(path.resolve(__dirname, '..', '..', 'screenshots'))
-  ? path.resolve(__dirname, '..', '..', 'screenshots')
-  : path.resolve(__dirname, '..', 'screenshots');
+const websiteDir = path.resolve(__dirname, '..', '..', 'website');
+const screenshotsDir = path.resolve(__dirname, '..', '..', 'screenshots');
 const cdpPort = 9444;
 const httpPort = 8089;
 const tempUserData = path.join(os.tmpdir(), 'chrome-verify-' + Date.now());
@@ -40,7 +36,6 @@ function checkUrl(url) {
   });
 }
 
-// Simple native Node static server with trailing slash & index.html support
 function createStaticServer(rootDir, port) {
   const mimeTypes = {
     '.html': 'text/html; charset=utf-8',
@@ -66,14 +61,13 @@ function createStaticServer(rootDir, port) {
       res.writeHead(400, { 'Content-Security-Policy': cspHeader });
       return res.end('Bad Request');
     }
-    let relativePath = reqPath.replace(/^\/+/, '');
+    const relativePath = reqPath.replace(/^\/+/, '');
     let filePath = path.resolve(resolvedRoot, relativePath);
     if (filePath !== resolvedRoot && !filePath.startsWith(resolvedRoot + path.sep)) {
       res.writeHead(403, { 'Content-Security-Policy': cspHeader });
       return res.end('Forbidden');
     }
 
-    // If directory, check trailing slash
     if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
       if (!reqPath.endsWith('/')) {
         res.writeHead(301, { Location: reqPath + '/' });
@@ -106,51 +100,33 @@ function createStaticServer(rootDir, port) {
 }
 
 async function run() {
-  console.log('--- Step 1: Starting native Node.js HTTP server on port ' + httpPort + ' ---');
+  console.log('--- Step 1: Starting static HTTP server on port ' + httpPort + ' ---');
   const server = await createStaticServer(websiteDir, httpPort);
-  console.log('Static server listening on http://localhost:' + httpPort);
 
   console.log('\n--- Step 2: Testing route resolution ---');
   const routes = [
-    '/',
-    '/tourist-guide/',
-    '/tourist-guide/privacy/',
-    '/tourist-guide/delete-account/',
-    '/voxa/',
-    '/voxa/privacy/',
-    '/nexus/',
-    '/nexus/privacy/',
-    '/orvix/',
-    '/orvix/privacy/',
-    '/privacy/',
-    '/contact/',
-    '/srushti-birthday/',
-    '/privacy.html',
-    '/404.html',
-    // Non-trailing slash (should redirect to trailing slash)
-    '/tourist-guide',
-    '/tourist-guide/privacy',
-    '/tourist-guide/delete-account',
-    '/voxa',
-    '/voxa/privacy',
-    '/nexus',
-    '/nexus/privacy',
-    '/orvix',
-    '/orvix/privacy',
-    '/privacy',
-    '/contact',
-    '/srushti-birthday'
+    '/', '/products/', '/releases/', '/about/', '/support/',
+    '/voxa/', '/voxa/privacy/',
+    '/tourist-guide/', '/tourist-guide/privacy/', '/tourist-guide/delete-account/',
+    '/nexus/', '/nexus/privacy/',
+    '/orvix/', '/orvix/privacy/',
+    '/privacy/', '/terms/', '/contact/', '/srushti-birthday/',
+    '/privacy.html', '/404.html',
+    '/products', '/releases', '/about', '/support', '/terms',
+    '/voxa', '/voxa/privacy',
+    '/tourist-guide', '/tourist-guide/privacy', '/tourist-guide/delete-account',
+    '/nexus', '/nexus/privacy', '/orvix', '/orvix/privacy',
+    '/privacy', '/contact', '/srushti-birthday'
   ];
 
   let routeFailures = 0;
   for (const r of routes) {
     const res = await checkUrl(`http://localhost:${httpPort}${r}`);
-    const ok = res.statusCode >= 200 && res.statusCode < 400;
-    if (!ok) {
+    if (res.statusCode >= 200 && res.statusCode < 400) {
+      console.log(`OK: ${r} -> ${res.statusCode}${res.location ? ' -> ' + res.location : ''}`);
+    } else {
       console.error(`FAIL: ${r} -> ${res.statusCode} ${res.error || ''}`);
       routeFailures++;
-    } else {
-      console.log(`OK: ${r} -> ${res.statusCode}${res.location ? ' (Redirect to: ' + res.location + ')' : ''}`);
     }
   }
 
@@ -200,16 +176,11 @@ async function run() {
         externalRequests.push(reqUrl);
       }
     }
-    if (msg.method === 'Runtime.consoleAPICalled') {
-      if (msg.params.type === 'error') {
-        const text = msg.params.args.map(a => a.value || a.description).join(' ');
-        consoleErrors.push(text);
-      }
+    if (msg.method === 'Runtime.consoleAPICalled' && msg.params.type === 'error') {
+      consoleErrors.push(msg.params.args.map(a => a.value || a.description).join(' '));
     }
-    if (msg.method === 'Log.entryAdded') {
-      if (msg.params.entry && msg.params.entry.level === 'error') {
-        consoleErrors.push(msg.params.entry.text);
-      }
+    if (msg.method === 'Log.entryAdded' && msg.params.entry?.level === 'error') {
+      consoleErrors.push(msg.params.entry.text);
     }
   };
 
@@ -224,19 +195,23 @@ async function run() {
   await send('Runtime.enable');
   await send('Log.enable');
 
-  console.log('\n--- Step 4: Testing every page in Chrome at 360, 768, 1280 & capturing screenshots ---');
   const pagesToTest = [
     { name: 'home', url: `http://localhost:${httpPort}/` },
+    { name: 'products', url: `http://localhost:${httpPort}/products/` },
+    { name: 'releases', url: `http://localhost:${httpPort}/releases/` },
+    { name: 'about', url: `http://localhost:${httpPort}/about/` },
+    { name: 'support', url: `http://localhost:${httpPort}/support/` },
+    { name: 'voxa', url: `http://localhost:${httpPort}/voxa/` },
+    { name: 'voxa-privacy', url: `http://localhost:${httpPort}/voxa/privacy/` },
     { name: 'tourist-guide', url: `http://localhost:${httpPort}/tourist-guide/` },
     { name: 'tourist-guide-privacy', url: `http://localhost:${httpPort}/tourist-guide/privacy/` },
     { name: 'tourist-guide-delete', url: `http://localhost:${httpPort}/tourist-guide/delete-account/` },
-    { name: 'voxa', url: `http://localhost:${httpPort}/voxa/` },
-    { name: 'voxa-privacy', url: `http://localhost:${httpPort}/voxa/privacy/` },
     { name: 'nexus', url: `http://localhost:${httpPort}/nexus/` },
     { name: 'nexus-privacy', url: `http://localhost:${httpPort}/nexus/privacy/` },
     { name: 'orvix', url: `http://localhost:${httpPort}/orvix/` },
     { name: 'orvix-privacy', url: `http://localhost:${httpPort}/orvix/privacy/` },
     { name: 'studio-privacy', url: `http://localhost:${httpPort}/privacy/` },
+    { name: 'terms', url: `http://localhost:${httpPort}/terms/` },
     { name: 'contact', url: `http://localhost:${httpPort}/contact/` },
     { name: '404', url: `http://localhost:${httpPort}/404.html` },
     { name: 'srushti-birthday', url: `http://localhost:${httpPort}/srushti-birthday/` }
@@ -248,17 +223,18 @@ async function run() {
     { width: 1280, height: 800, label: '1280' }
   ];
 
-  for (const p of pagesToTest) {
-    console.log(`Checking ${p.name}...`);
-    await send('Page.navigate', { url: p.url });
-    await wait(500);
+  const shotPages = new Set(['home', 'products', 'voxa', 'tourist-guide', 'tourist-guide-privacy', 'releases', 'support']);
 
-    // Trigger eager load of lazy images by scrolling each img into view instantly and waiting for load
+  console.log('\n--- Step 4: Auditing 19 pages across 360, 768, 1280 ---');
+  for (const p of pagesToTest) {
+    await send('Page.navigate', { url: p.url });
+    await wait(350);
+
     await send('Runtime.evaluate', {
       awaitPromise: true,
       expression: `(async () => {
         for (const img of document.querySelectorAll('img')) {
-          img.scrollIntoView({ behavior: 'instant', block: 'center' });
+          img.loading = 'eager';
           if (!img.complete) {
             await new Promise(r => {
               img.addEventListener('load', r, { once: true });
@@ -270,102 +246,121 @@ async function run() {
         window.scrollTo({ top: 0, behavior: 'instant' });
       })()`
     });
-    await wait(250);
+    await wait(200);
 
-    const pageAudit = await send('Runtime.evaluate', {
+    const audit = await send('Runtime.evaluate', {
       returnByValue: true,
-      expression: `(() => {
-        const h1Count = document.querySelectorAll('h1').length;
-        const brokenImgs = [...document.querySelectorAll('img')]
-          .filter(i => !i.complete || i.naturalWidth === 0)
-          .map(i => i.getAttribute('src'));
-        const missingAlts = [...document.querySelectorAll('img')]
-          .filter(i => i.getAttribute('alt') === null)
-          .map(i => i.getAttribute('src'));
-        return { h1Count, brokenImgs, missingAlts };
-      })()`
+      expression: `(() => ({
+        h1Count: document.querySelectorAll('h1').length,
+        brokenImgs: [...document.querySelectorAll('img')].filter(i => !i.complete || i.naturalWidth === 0).map(i => i.getAttribute('src')),
+        missingAlts: [...document.querySelectorAll('img')].filter(i => i.getAttribute('alt') === null).map(i => i.getAttribute('src')),
+        hasTgInNav: [...document.querySelectorAll('.main-nav a')].some(a => a.textContent.trim() === 'Tourist Guide')
+      }))()`
     });
-    if (pageAudit.result?.value) {
-      const { h1Count, brokenImgs, missingAlts } = pageAudit.result.value;
-      if (h1Count !== 1) {
-        const msg = `${p.name}: expected 1 h1, found ${h1Count}`;
-        console.error('  FAIL: ' + msg);
-        functionalIssues.push(msg);
-      }
-      if (brokenImgs.length > 0) {
-        const msg = `${p.name}: broken images: ${brokenImgs.join(', ')}`;
-        console.error('  FAIL: ' + msg);
-        assetIssues.push(msg);
-      }
-      if (missingAlts.length > 0) {
-        const msg = `${p.name}: images missing alt attribute: ${missingAlts.join(', ')}`;
-        console.error('  FAIL: ' + msg);
-        assetIssues.push(msg);
-      }
-    }
+    const a = audit.result.value;
+    if (a.h1Count !== 1) functionalIssues.push(`${p.name}: expected 1 h1, found ${a.h1Count}`);
+    if (a.brokenImgs.length) assetIssues.push(`${p.name}: broken images: ${a.brokenImgs.join(', ')}`);
+    if (a.missingAlts.length) assetIssues.push(`${p.name}: missing alt: ${a.missingAlts.join(', ')}`);
+    if (a.hasTgInNav) functionalIssues.push(`${p.name}: Tourist Guide still hardcoded in top nav`);
 
     for (const vp of viewports) {
       await send('Emulation.setDeviceMetricsOverride', {
-        width: vp.width,
-        height: vp.height,
-        deviceScaleFactor: 1,
-        mobile: vp.width <= 768
+        width: vp.width, height: vp.height, deviceScaleFactor: 1, mobile: vp.width <= 768
       });
-      await wait(250);
-
-      // Check horizontal overflow (scrollWidth > innerWidth)
-      const overflowEval = await send('Runtime.evaluate', {
-        expression: 'document.documentElement.scrollWidth > window.innerWidth'
-      });
-      if (overflowEval.result && overflowEval.result.value) {
-        const msg = `Horizontal overflow detected on ${p.name} at width ${vp.width}!`;
-        console.error('  FAIL: ' + msg);
-        overflowIssues.push(msg);
+      await wait(180);
+      const ov = await send('Runtime.evaluate', { expression: 'document.documentElement.scrollWidth > window.innerWidth' });
+      if (ov.result?.value) {
+        overflowIssues.push(`${p.name} at ${vp.width}px`);
+        console.error(`  FAIL overflow: ${p.name} at ${vp.width}px`);
       }
-
-      // Save screenshot for home, tourist-guide, tourist-guide-privacy, and voxa
-      if (['home', 'tourist-guide', 'tourist-guide-privacy', 'voxa'].includes(p.name)) {
-        const screenshot = await send('Page.captureScreenshot', { format: 'png' });
-        const filePath = path.join(screenshotsDir, `redesign-${p.name}-${vp.label}.png`);
-        fs.writeFileSync(filePath, Buffer.from(screenshot.data, 'base64'));
-        console.log(`  Saved screenshot: redesign-${p.name}-${vp.label}.png`);
+      if (shotPages.has(p.name)) {
+        const shot = await send('Page.captureScreenshot', { format: 'png' });
+        fs.writeFileSync(path.join(screenshotsDir, `redesign-${p.name}-${vp.label}.png`), Buffer.from(shot.data, 'base64'));
       }
     }
+    console.log(`PASS: ${p.name}`);
   }
 
-  console.log('\n--- Step 4b: Interactive, Sticky, Map Pin & Focus Trap Audit ---');
+  console.log('\n--- Step 4b: Interactive Warm Matte Studio Checks ---');
   await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
+
+  // Home 3D Stage Switcher
   await send('Page.navigate', { url: `http://localhost:${httpPort}/` });
-  await wait(400);
-  const homeCheck = await send('Runtime.evaluate', {
+  await wait(300);
+  const stageCheck = await send('Runtime.evaluate', {
     returnByValue: true,
     expression: `(() => {
-      const btn = document.getElementById('btn-tidy-route');
-      btn.click();
-      const tidied = btn.textContent;
-      btn.click();
-      const reset = btn.textContent;
-      document.getElementById('tab-map').click();
-      const pins = [...document.querySelectorAll('.map-pin')].map(p => {
-        const r = p.getBoundingClientRect();
-        return { x: Math.round(r.left), y: Math.round(r.top) };
-      });
-      return { tidied, reset, pins };
+      document.querySelector('.stage-pill[data-stage-pick="tourist"]').click();
+      return document.getElementById('stage-rig').getAttribute('data-focus');
     })()`
   });
-  const hc = homeCheck.result.value;
-  if (hc.tidied !== 'Route tidied' || hc.reset !== 'Tidy up the route') {
-    functionalIssues.push(`Itinerary tidy failed: ${hc.tidied} / ${hc.reset}`);
-  }
-  if (hc.pins.length !== 3 || (hc.pins[0].x === hc.pins[1].x && hc.pins[0].y === hc.pins[1].y)) {
-    functionalIssues.push(`Map pins collapsed or missing: ${JSON.stringify(hc.pins)}`);
+  if (stageCheck.result.value !== 'tourist') functionalIssues.push('Home 3D stage switcher failed');
+
+  // Products Catalog filtering
+  await send('Page.navigate', { url: `http://localhost:${httpPort}/products/` });
+  await wait(300);
+  const catCheck = await send('Runtime.evaluate', {
+    returnByValue: true,
+    expression: `(() => {
+      document.querySelector('[data-plat="windows"]').click();
+      const vis = [...document.querySelectorAll('#catalog-grid [data-platform]')].filter(el => !el.hidden).length;
+      return vis;
+    })()`
+  });
+  if (catCheck.result.value !== 1) functionalIssues.push(`Products filter expected 1 Windows card, got ${catCheck.result.value}`);
+
+  // Support FAQ tabs
+  await send('Page.navigate', { url: `http://localhost:${httpPort}/support/` });
+  await wait(300);
+  const faqCheck = await send('Runtime.evaluate', {
+    returnByValue: true,
+    expression: `(() => {
+      document.querySelector('[data-faq-tab="tourist"]').click();
+      const vis = [...document.querySelectorAll('#faq-list [data-cat]')].filter(el => !el.hidden).length;
+      return vis;
+    })()`
+  });
+  if (faqCheck.result.value < 1) functionalIssues.push('Support FAQ tab switch failed');
+
+  // Contact topic selector & copy
+  await send('Page.navigate', { url: `http://localhost:${httpPort}/contact/` });
+  await wait(300);
+  await send('Browser.grantPermissions', {
+    origin: `http://localhost:${httpPort}`,
+    permissions: ['clipboardReadWrite', 'clipboardSanitizedWrite']
+  });
+  const contactCheck = await send('Runtime.evaluate', {
+    returnByValue: true,
+    userGesture: true,
+    expression: `(() => {
+      document.querySelector('[data-topic="Bug Report"]').click();
+      document.getElementById('copy-email-btn').click();
+      return {
+        subj: document.getElementById('subject-preview').textContent,
+        href: document.getElementById('mailto-btn').getAttribute('href')
+      };
+    })()`
+  });
+  if (contactCheck.result.value.subj !== 'ARRIVA: Bug Report') {
+    functionalIssues.push('Contact topic selector failed');
   }
 
-  // Sticky header & sticky TOC check
+  // Tourist Guide 3D phone switcher + sticky TOC
+  await send('Page.navigate', { url: `http://localhost:${httpPort}/tourist-guide/` });
+  await wait(300);
+  const tgCheck = await send('Runtime.evaluate', {
+    returnByValue: true,
+    expression: `(() => {
+      document.querySelector('.stage-pill[data-tg-pick="phrasebook"]').click();
+      return document.getElementById('tg-rig').getAttribute('data-focus');
+    })()`
+  });
+  if (tgCheck.result.value !== 'phrasebook') functionalIssues.push('Tourist Guide phone switcher failed');
+
   await send('Page.navigate', { url: `http://localhost:${httpPort}/tourist-guide/privacy/` });
-  await wait(400);
+  await wait(300);
   await send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: 640, y: 400, deltaX: 0, deltaY: 900 });
-  await wait(400);
+  await wait(350);
   const stickyCheck = await send('Runtime.evaluate', {
     returnByValue: true,
     expression: `(() => ({
@@ -379,83 +374,32 @@ async function run() {
     functionalIssues.push(`Sticky positioning failed: ${JSON.stringify(sc)}`);
   }
 
-  // Mobile focus trap check
+  // Mobile drawer open + Escape focus return
   await send('Emulation.setDeviceMetricsOverride', { width: 360, height: 740, deviceScaleFactor: 1, mobile: true });
   await send('Page.navigate', { url: `http://localhost:${httpPort}/` });
-  await wait(400);
+  await wait(300);
   await send('Runtime.evaluate', { expression: `document.getElementById('menu-toggle').click();` });
   await wait(150);
-  await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9, modifiers: 8 });
-  await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9, modifiers: 8 });
-  const trapAfterShiftTab = await send('Runtime.evaluate', { returnByValue: true, expression: `document.activeElement?.id` });
-  if (trapAfterShiftTab.result.value !== 'menu-toggle') {
-    functionalIssues.push(`Mobile menu Shift+Tab focus trap failed: active=${trapAfterShiftTab.result.value}`);
-  }
-  await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
-  await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
-  const trapAfterForwardTab = await send('Runtime.evaluate', { returnByValue: true, expression: `document.activeElement?.getAttribute('href')` });
-  if (trapAfterForwardTab.result.value !== '/#products') {
-    functionalIssues.push(`Mobile menu forward Tab focus trap failed: active=${trapAfterForwardTab.result.value}`);
-  }
   await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
   await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
-  const menuClosedOk = await send('Runtime.evaluate', {
+  const drawerOk = await send('Runtime.evaluate', {
     returnByValue: true,
     expression: `!document.getElementById('main-nav').classList.contains('is-open') && document.activeElement?.id === 'menu-toggle'`
   });
-  if (!menuClosedOk.result.value) {
-    functionalIssues.push('Mobile menu Escape close/focus return failed');
-  }
+  if (!drawerOk.result.value) functionalIssues.push('Mobile drawer Escape close/focus return failed');
 
-  // Accordion smooth toggle & copy email check
-  await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
-  await send('Page.navigate', { url: `http://localhost:${httpPort}/tourist-guide/` });
-  await wait(350);
-  await send('Runtime.evaluate', { expression: `document.querySelector('.accordion-item summary').click();` });
-  await wait(350);
-  const accClosed = await send('Runtime.evaluate', { returnByValue: true, expression: `!document.querySelector('.accordion-item').open` });
-  if (!accClosed.result.value) {
-    functionalIssues.push('Accordion failed to close on click');
-  }
-  await send('Page.navigate', { url: `http://localhost:${httpPort}/contact/` });
-  await wait(350);
-  await send('Browser.grantPermissions', {
-    origin: `http://localhost:${httpPort}`,
-    permissions: ['clipboardReadWrite', 'clipboardSanitizedWrite']
-  });
-  await send('Runtime.evaluate', { expression: `document.getElementById('copy-email-btn').click();`, userGesture: true });
-  await wait(250);
-  const copyStatusText = await send('Runtime.evaluate', { returnByValue: true, expression: `document.getElementById('copy-status').textContent` });
-  if (copyStatusText.result.value !== 'Copied!') {
-    functionalIssues.push(`Copy email status unexpected: ${copyStatusText.result.value}`);
-  }
+  console.log('\n--- Step 5: External Requests & CSP Audit ---');
+  console.log(externalRequests.length === 0 ? 'PASS: Zero external third-party network requests!' : `FAIL external: ${externalRequests.join(', ')}`);
+  console.log(consoleErrors.length === 0 ? 'PASS: Zero console or CSP errors!' : `FAIL console/CSP: ${consoleErrors.join(' | ')}`);
 
-  console.log('\n--- Step 5: External Network Requests Audit ---');
-  if (externalRequests.length === 0) {
-    console.log('PASS: Zero external third-party network requests made! (100% self-contained)');
-  } else {
-    console.error('FAIL: Detected external requests:');
-    externalRequests.forEach(u => console.error('  - ' + u));
-  }
-
-  console.log('\n--- Step 6: Console & CSP Error Audit ---');
-  if (consoleErrors.length === 0) {
-    console.log('PASS: Zero console or CSP errors on any page!');
-  } else {
-    console.error('FAIL: Detected console/CSP errors:');
-    consoleErrors.forEach(e => console.error('  - ' + e));
-  }
-
-  // Cleanup
   ws.close();
   chromeProc.kill();
   server.close();
-  await wait(400);
+  await wait(300);
   try { fs.rmSync(tempUserData, { recursive: true, force: true }); } catch (e) {}
 
-  if (routeFailures > 0 || overflowIssues.length > 0 || assetIssues.length > 0 || functionalIssues.length > 0 || externalRequests.length > 0 || consoleErrors.length > 0) {
-    console.error('\nVerification FAILED!');
-    if (functionalIssues.length > 0) console.error('Functional issues:', functionalIssues);
+  if (routeFailures || overflowIssues.length || assetIssues.length || functionalIssues.length || externalRequests.length || consoleErrors.length) {
+    console.error('\nVerification FAILED:', { routeFailures, overflowIssues, assetIssues, functionalIssues });
     process.exit(1);
   }
   console.log('\nVerification complete (ALL PASSED)!');

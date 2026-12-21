@@ -3,18 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Page Not Found — ARRIVA</title>
+  <title>404 — Page Not Found · ARRIVA</title>
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="The page you are looking for does not exist or has been moved.">
-  <meta property="og:title" content="Page Not Found — ARRIVA">
-  <meta property="og:description" content="The page you are looking for does not exist or has been moved.">
+  <meta name="description" content="The page you are looking for is not in the ARRIVA studio index.">
+  <meta property="og:title" content="404 — Page Not Found · ARRIVA">
+  <meta property="og:description" content="The page you are looking for is not in the ARRIVA studio index.">
   <meta property="og:url" content="https://arrivaa.tech/404.html">
   <meta property="og:image" content="https://arrivaa.tech/assets/og-image.png">
   <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Page Not Found — ARRIVA">
-  <meta name="twitter:description" content="The page you are looking for does not exist or has been moved.">
-  <meta name="twitter:image" content="https://arrivaa.tech/assets/og-image.png">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/fonts/fonts.css">
   <link rel="stylesheet" href="/styles.css">
@@ -22,88 +18,125 @@
 <body>
   <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
   <header class="site-header">
+    <div class="scroll-gauge" id="scroll-gauge" aria-hidden="true"></div>
     <div class="container header-inner">
-      <a href="/" class="wordmark">ARRIVA</a>
+      <a href="/" class="wordmark"><span>ARRIVA</span><span class="wordmark-dot" aria-hidden="true"></span></a>
       <nav class="main-nav" id="main-nav" aria-label="Main Navigation">
-        <a href="/#products">What we make</a>
-        <a href="/#spotlight">Tourist Guide</a>
-        <a href="/#about">About</a>
-        <a href="/contact/">Contact</a>
+        <div class="drawer-header">
+          <span class="wordmark"><span>ARRIVA</span><span class="wordmark-dot" aria-hidden="true"></span></span>
+          <button type="button" class="drawer-close" id="drawer-close" aria-label="Close menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <a href="/products/">Products</a>
+        <a href="/releases/">Releases</a>
+        <a href="/about/">About</a>
+        <a href="/support/">Support</a>
+        <a href="/contact/" class="drawer-only-link">Contact</a>
+        <a href="/products/" class="drawer-only-link drawer-cta">Explore Projects</a>
       </nav>
-      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="3" y1="6" x2="21" y2="6"/>
-          <line x1="3" y1="12" x2="21" y2="12"/>
-          <line x1="3" y1="18" x2="21" y2="18"/>
-        </svg>
-      </button>
+      <div class="header-actions">
+        <a href="/products/" class="btn btn-primary header-cta">Explore Projects</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
-  <main class="error-page">
-    <h1>404</h1>
-    <h2 class="error-subtitle">Page not found</h2>
-    <div class="lost-route-wrap" aria-hidden="true">
-      <svg class="lost-route-svg" viewBox="0 0 200 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path class="lost-route-path" d="M 10 40 C 40 10, 60 70, 90 40 C 120 10, 140 70, 170 40 L 190 40" stroke="#6D28D9" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="10" cy="40" r="4" fill="#6D28D9"/>
-        <circle cx="190" cy="40" r="5" fill="#10B981"/>
-      </svg>
+
+  <main>
+    <div class="container container-narrow error-wrap">
+      <div class="stage-3d err-stage" data-tilt-stage>
+        <span class="stage-reg stage-reg-tl" aria-hidden="true">+</span>
+        <span class="stage-reg stage-reg-tr" aria-hidden="true">+</span>
+        <span class="stage-reg stage-reg-bl" aria-hidden="true">+</span>
+        <span class="stage-reg stage-reg-br" aria-hidden="true">+</span>
+        <div class="device-frame-light err-hw" data-tilt-target>
+          <div class="device-screen-dark err-readout">
+            <span class="status-dot dot-testing" aria-hidden="true"></span>
+            <span>ERR 404</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack-3 center-text">
+        <h1>Route not found.</h1>
+        <p class="hero-sub">That page isn't in the ARRIVA studio index. It may have moved, or the URL might have a typo.</p>
+      </div>
+
+      <div class="btn-group">
+        <a href="/" class="btn btn-primary">Back to Studio Home</a>
+        <a href="/products/" class="btn btn-secondary">Browse All Products</a>
+      </div>
+
+      <div class="grid-3 mt-4">
+        <a href="/voxa/" class="card-3d tilt-card stack-2">
+          <h3>Voxa v1.0.0</h3>
+          <p class="text-sm">Windows voice &amp; desktop agent</p>
+        </a>
+        <a href="/releases/" class="card-3d tilt-card stack-2">
+          <h3>Releases</h3>
+          <p class="text-sm">Changelogs &amp; SHA-256 hashes</p>
+        </a>
+        <a href="/support/" class="card-3d tilt-card stack-2">
+          <h3>Support &amp; FAQ</h3>
+          <p class="text-sm">Troubleshooting &amp; privacy docs</p>
+        </a>
+      </div>
     </div>
-    <p>This trail has no waypoint. The page may have moved or been updated during our studio redesign.</p>
-    <a href="/" class="btn btn-primary">Return to home page</a>
   </main>
+
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-col footer-brand">
-        <a href="/" class="wordmark">ARRIVA</a>
-        <p>Independent software studio in Pune, India. Building thoughtful, offline-capable digital tools.</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="wordmark"><span>ARRIVA</span><span class="wordmark-dot" aria-hidden="true"></span></a>
+          <p>Independent software &amp; ML studio in Pune, India. Focused tools built to work locally and respect your privacy.</p>
+          <span class="footer-pill">Zero tracking cookies &middot; No ads scripts</span>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Products</p>
+          <ul>
+            <li><a href="/products/">All Products</a></li>
+            <li><a href="/voxa/">Voxa</a></li>
+            <li><a href="/tourist-guide/">Tourist Guide</a></li>
+            <li><a href="/nexus/">NEXUS</a></li>
+            <li><a href="/orvix/">ORVIX</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Resources</p>
+          <ul>
+            <li><a href="/releases/">Releases</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/support/">Support &amp; FAQ</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="https://github.com/Sachin85469" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Legal</p>
+          <ul>
+            <li><a href="/privacy/">Website Privacy</a></li>
+            <li><a href="/terms/">Terms &amp; Refunds</a></li>
+            <li><a href="/voxa/privacy/">Voxa Privacy</a></li>
+            <li><a href="/tourist-guide/privacy/">Tourist Guide Privacy</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-col">
-        <p class="footer-heading">Tourist Guide</p>
-        <ul>
-          <li><a href="/tourist-guide/">Product Overview</a></li>
-          <li><a href="/tourist-guide/privacy/">Privacy Policy</a></li>
-          <li><a href="/tourist-guide/delete-account/">Account Deletion</a></li>
-        </ul>
+      <div class="footer-bottom">
+        <p>&copy; 2026 ARRIVA &middot; Sachin Bableshwar &middot; Pune, India</p>
+        <p class="mono">https://arrivaa.tech</p>
       </div>
-      <div class="footer-col">
-        <p class="footer-heading">Voxa</p>
-        <ul>
-          <li><a href="/voxa/">Product Overview</a></li>
-          <li><a href="/voxa/privacy/">Privacy Notice</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <p class="footer-heading">NEXUS</p>
-        <ul>
-          <li><a href="/nexus/">Product Overview</a></li>
-          <li><a href="/nexus/privacy/">Privacy Notice</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <p class="footer-heading">ORVIX</p>
-        <ul>
-          <li><a href="/orvix/">Product Overview</a></li>
-          <li><a href="/orvix/privacy/">Privacy Notice</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <p class="footer-heading">Studio</p>
-        <ul>
-          <li><a href="/privacy/">Website Privacy</a></li>
-          <li><a href="https://github.com/Sachin85469" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          <li><a href="/contact/">Contact</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <p>&copy; 2026 ARRIVA. Independent software studio, Pune, Maharashtra, India. No tracking cookies or advertising scripts.</p>
     </div>
   </footer>
+
   <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <polyline points="18 15 12 9 6 15"></polyline>
-    </svg>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
   </button>
   <script src="/main.js"></script>
 </body>

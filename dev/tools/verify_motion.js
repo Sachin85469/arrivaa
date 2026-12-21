@@ -82,6 +82,10 @@ async function runVerification() {
 
   const pagesToTest = [
     { name: 'home', path: '/' },
+    { name: 'products', path: '/products/' },
+    { name: 'releases', path: '/releases/' },
+    { name: 'about', path: '/about/' },
+    { name: 'support', path: '/support/' },
     { name: 'tourist-guide', path: '/tourist-guide/' },
     { name: 'tourist-guide-privacy', path: '/tourist-guide/privacy/' },
     { name: 'tourist-guide-delete', path: '/tourist-guide/delete-account/' },
@@ -92,6 +96,7 @@ async function runVerification() {
     { name: 'orvix', path: '/orvix/' },
     { name: 'orvix-privacy', path: '/orvix/privacy/' },
     { name: 'privacy', path: '/privacy/' },
+    { name: 'terms', path: '/terms/' },
     { name: 'contact', path: '/contact/' },
     { name: '404', path: '/404.html' }
   ];

@@ -4,17 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Studio Privacy Policy — ARRIVA</title>
-  <meta name="description" content="Privacy policy for the ARRIVA website (arrivaa.tech). Covers website data practices: zero tracking, no cookies, no analytics scripts.">
+  <meta name="description" content="Privacy policy for the ARRIVA website (arrivaa.tech). Zero tracking, no cookies, no analytics scripts, and links to all product privacy notices.">
   <link rel="canonical" href="https://arrivaa.tech/privacy/">
   <meta property="og:title" content="Studio Privacy Policy — ARRIVA">
-  <meta property="og:description" content="Privacy policy for the ARRIVA website (arrivaa.tech). Covers website data practices: zero tracking, no cookies, no analytics scripts.">
+  <meta property="og:description" content="Privacy policy for the ARRIVA website (arrivaa.tech). Zero tracking, no cookies, no analytics scripts.">
   <meta property="og:url" content="https://arrivaa.tech/privacy/">
   <meta property="og:image" content="https://arrivaa.tech/assets/og-image.png">
   <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Studio Privacy Policy — ARRIVA">
-  <meta name="twitter:description" content="Privacy policy for the ARRIVA website (arrivaa.tech). Covers website data practices: zero tracking, no cookies, no analytics scripts.">
-  <meta name="twitter:image" content="https://arrivaa.tech/assets/og-image.png">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/fonts/fonts.css">
   <link rel="stylesheet" href="/styles.css">
@@ -22,122 +18,134 @@
 <body>
   <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
   <header class="site-header">
+    <div class="scroll-gauge" id="scroll-gauge" aria-hidden="true"></div>
     <div class="container header-inner">
-      <a href="/" class="wordmark">ARRIVA</a>
+      <a href="/" class="wordmark"><span>ARRIVA</span><span class="wordmark-dot" aria-hidden="true"></span></a>
       <nav class="main-nav" id="main-nav" aria-label="Main Navigation">
-        <a href="/#products">What we make</a>
-        <a href="/#spotlight">Tourist Guide</a>
-        <a href="/#about">About</a>
-        <a href="/contact/">Contact</a>
+        <div class="drawer-header">
+          <span class="wordmark"><span>ARRIVA</span><span class="wordmark-dot" aria-hidden="true"></span></span>
+          <button type="button" class="drawer-close" id="drawer-close" aria-label="Close menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <a href="/products/">Products</a>
+        <a href="/releases/">Releases</a>
+        <a href="/about/">About</a>
+        <a href="/support/">Support</a>
+        <a href="/contact/" class="drawer-only-link">Contact</a>
+        <a href="/products/" class="drawer-only-link drawer-cta">Explore Projects</a>
       </nav>
-      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="3" y1="6" x2="21" y2="6"/>
-          <line x1="3" y1="12" x2="21" y2="12"/>
-          <line x1="3" y1="18" x2="21" y2="18"/>
-        </svg>
-      </button>
+      <div class="header-actions">
+        <a href="/products/" class="btn btn-primary header-cta">Explore Projects</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
-  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
-  <main class="privacy-layout">
-    <h1>Studio Privacy Policy</h1>
-    <p class="privacy-subtitle">Website Privacy Disclosure &middot; arrivaa.tech</p>
-    <p class="effective-date">Effective date: November 3, 2026</p>
 
-    <div class="sand-panel">
-      <p>This privacy policy applies exclusively to the ARRIVA studio website located at <a href="https://arrivaa.tech">arrivaa.tech</a>. It describes our data practices for visitors browsing our public web pages.</p>
-      <p class="mt-3">Our software products operate under distinct, product-specific privacy policies:</p>
-      <ul class="policy-list">
-        <li><a href="/tourist-guide/privacy/">Tourist Guide Privacy Policy &rarr;</a></li>
-        <li><a href="/voxa/privacy/">Voxa Privacy Notice &rarr;</a></li>
-        <li><a href="/nexus/privacy/">NEXUS Privacy Notice &rarr;</a></li>
-        <li><a href="/orvix/privacy/">ORVIX Privacy Notice &rarr;</a></li>
-      </ul>
+  <main class="section-pad">
+    <div class="container container-narrow">
+      <div class="legal-header">
+        <span class="status-pill"><span class="status-dot dot-available" aria-hidden="true"></span>arrivaa.tech &middot; Zero Cookies</span>
+        <h1>Studio Privacy Policy</h1>
+        <p class="text-sm text-muted">Website Privacy Disclosure &middot; Effective date: December 21, 2026</p>
+      </div>
+
+      <div class="legal-body">
+        <div class="card-3d">
+          <p>This privacy policy applies exclusively to the ARRIVA studio website at <a href="https://arrivaa.tech">arrivaa.tech</a>. Each software product maintains its own dedicated privacy notice below:</p>
+        </div>
+
+        <div class="grid-2">
+          <a href="/voxa/privacy/" class="card-3d tilt-card stack-2">
+            <h3>Voxa Privacy Notice</h3>
+            <p class="text-sm">Local-first Windows desktop agent &rarr;</p>
+          </a>
+          <a href="/tourist-guide/privacy/" class="card-3d tilt-card stack-2">
+            <h3>Tourist Guide Privacy Policy</h3>
+            <p class="text-sm">Android app &amp; Play Data Safety &rarr;</p>
+          </a>
+          <a href="/nexus/privacy/" class="card-3d tilt-card stack-2">
+            <h3>NEXUS Privacy Notice</h3>
+            <p class="text-sm">Concept messaging app &rarr;</p>
+          </a>
+          <a href="/orvix/privacy/" class="card-3d tilt-card stack-2">
+            <h3>ORVIX Privacy Notice</h3>
+            <p class="text-sm">Concept local Ollama utility &rarr;</p>
+          </a>
+        </div>
+
+        <section class="legal-section">
+          <h2 class="heading-md">What this website collects</h2>
+          <ul>
+            <li><strong>No cookies:</strong> We do not set or read tracking cookies, session identifiers, or advertising tokens.</li>
+            <li><strong>No analytics trackers:</strong> Zero Google Analytics, Meta Pixel, or third-party behavioral scripts.</li>
+            <li><strong>No third-party CDN requests:</strong> All typography (Fraunces, Inter, JetBrains Mono) and assets are self-hosted locally on this domain.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section">
+          <h2 class="heading-md">Hosting infrastructure</h2>
+          <p>Hosted on Google Firebase Hosting. Standard server access logs (IP address, user-agent, requested URL) may be recorded for security and reliability under Google's cloud infrastructure policies.</p>
+        </section>
+
+        <section class="legal-section">
+          <h2 class="heading-md">Contact</h2>
+          <p>Sachin Bableshwar<br>Lead Developer, ARRIVA &middot; Pune, Maharashtra, India<br>Email: <a href="mailto:sachinbableshwar1828@gmail.com">sachinbableshwar1828@gmail.com</a></p>
+        </section>
+      </div>
     </div>
-
-    <section class="privacy-section">
-      <h2>What this website collects</h2>
-      <p>The ARRIVA website is a static informational site built with pure HTML and CSS. We collect no personal data from visitors:</p>
-      <ul>
-        <li><strong>No cookies:</strong> We do not set or read tracking cookies, session identifiers, or advertising tokens.</li>
-        <li><strong>No analytics trackers:</strong> We do not embed Google Analytics, Meta Pixel, or third-party behavioral scripts.</li>
-        <li><strong>No third-party CDN requests:</strong> All typography (Fraunces, Inter) and icons are self-hosted locally on this domain. Browsing this site triggers zero requests to third-party CDNs.</li>
-      </ul>
-    </section>
-
-    <section class="privacy-section">
-      <h2>Hosting infrastructure</h2>
-      <p>This website is hosted on Google Firebase Hosting. As part of standard web server operations, Firebase Hosting may record routine server access logs (such as IP address, user-agent string, and requested URL) for security monitoring and operational stability in accordance with Google's cloud infrastructure policies.</p>
-    </section>
-
-    <section class="privacy-section">
-      <h2>Contact information</h2>
-      <p>If you contact us via email, your email address and message content are used solely to reply to your inquiry. We do not subscribe your email to marketing lists or transfer it to third parties.</p>
-    </section>
-
-    <section class="privacy-section">
-      <h2>Contact</h2>
-      <p>
-        Sachin Bableshwar<br>
-        Lead Developer, ARRIVA<br>
-        Pune, Maharashtra, India<br>
-        Email: <a href="mailto:sachinbableshwar1828@gmail.com">sachinbableshwar1828@gmail.com</a>
-      </p>
-    </section>
   </main>
+
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-col footer-brand">
-        <a href="/" class="wordmark">ARRIVA</a>
-        <p>Independent software studio in Pune, India. Building thoughtful, offline-capable digital tools.</p>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="wordmark"><span>ARRIVA</span><span class="wordmark-dot" aria-hidden="true"></span></a>
+          <p>Independent software &amp; ML studio in Pune, India. Focused tools built to work locally and respect your privacy.</p>
+          <span class="footer-pill">Zero tracking cookies &middot; No ads scripts</span>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Products</p>
+          <ul>
+            <li><a href="/products/">All Products</a></li>
+            <li><a href="/voxa/">Voxa</a></li>
+            <li><a href="/tourist-guide/">Tourist Guide</a></li>
+            <li><a href="/nexus/">NEXUS</a></li>
+            <li><a href="/orvix/">ORVIX</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Resources</p>
+          <ul>
+            <li><a href="/releases/">Releases</a></li>
+            <li><a href="/about/">About</a></li>
+            <li><a href="/support/">Support &amp; FAQ</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="https://github.com/Sachin85469" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Legal</p>
+          <ul>
+            <li><a href="/privacy/">Website Privacy</a></li>
+            <li><a href="/terms/">Terms &amp; Refunds</a></li>
+            <li><a href="/voxa/privacy/">Voxa Privacy</a></li>
+            <li><a href="/tourist-guide/privacy/">Tourist Guide Privacy</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="footer-col">
-        <p class="footer-heading">Tourist Guide</p>
-        <ul>
-          <li><a href="/tourist-guide/">Product Overview</a></li>
-          <li><a href="/tourist-guide/privacy/">Privacy Policy</a></li>
-          <li><a href="/tourist-guide/delete-account/">Account Deletion</a></li>
-        </ul>
+      <div class="footer-bottom">
+        <p>&copy; 2026 ARRIVA &middot; Sachin Bableshwar &middot; Pune, India</p>
+        <p class="mono">https://arrivaa.tech</p>
       </div>
-      <div class="footer-col">
-        <p class="footer-heading">Voxa</p>
-        <ul>
-          <li><a href="/voxa/">Product Overview</a></li>
-          <li><a href="/voxa/privacy/">Privacy Notice</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <p class="footer-heading">NEXUS</p>
-        <ul>
-          <li><a href="/nexus/">Product Overview</a></li>
-          <li><a href="/nexus/privacy/">Privacy Notice</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <p class="footer-heading">ORVIX</p>
-        <ul>
-          <li><a href="/orvix/">Product Overview</a></li>
-          <li><a href="/orvix/privacy/">Privacy Notice</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <p class="footer-heading">Studio</p>
-        <ul>
-          <li><a href="/privacy/">Website Privacy</a></li>
-          <li><a href="https://github.com/Sachin85469" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          <li><a href="/contact/">Contact</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <p>&copy; 2026 ARRIVA. Independent software studio, Pune, Maharashtra, India. No tracking cookies or advertising scripts.</p>
     </div>
   </footer>
   <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <polyline points="18 15 12 9 6 15"></polyline>
-    </svg>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
   </button>
   <script src="/main.js"></script>
 </body>

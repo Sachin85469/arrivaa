@@ -40,12 +40,23 @@ ARRIVAA/
 ├── website/                         # Deployed root (Firebase Hosting public directory)
 │   ├── assets/
 │   │   ├── favicon.svg             # Vector brand icon mark
-│   │   ├── fonts/                  # Self-hosted typography (Fraunces serif & Inter sans)
+│   │   ├── fonts/                  # Self-hosted typography (Fraunces, Inter, JetBrains Mono)
 │   │   │   ├── fonts.css
 │   │   │   ├── fraunces-latin.woff2
-│   │   │   └── inter-latin-*.woff2
+│   │   │   ├── inter-latin-*.woff2
+│   │   │   └── jetbrains-mono-latin.woff2
 │   │   ├── og-image.png            # OpenGraph and Twitter card image card
-│   │   └── screens/                # Vector phone interface previews
+│   │   └── screens/                # Real Voxa PNG captures & illustrative app SVGs
+│   ├── products/
+│   │   └── index.html              # Filterable product catalog
+│   ├── releases/
+│   │   └── index.html              # Verified installers, SHA-256 checksums & milestones
+│   ├── about/
+│   │   └── index.html              # Studio principles, Sachin Bableshwar & contributors
+│   ├── support/
+│   │   └── index.html              # Searchable FAQ & troubleshooting accordion
+│   ├── terms/
+│   │   └── index.html              # Terms, licensing & refunds notice
 │   ├── tourist-guide/
 │   │   ├── index.html              # Tourist Guide product showcase
 │   │   ├── privacy/
@@ -91,10 +102,10 @@ ARRIVAA/
 ## Technical Specifications
 
 - **Architecture:** Static HTML5, modern CSS, and lightweight vanilla JavaScript (zero libraries, zero CDNs, zero build tools).
-- **Dependencies:** Completely self-contained. All typography (Fraunces variable serif, Inter sans) is self-hosted in WOFF2 format.
-- **Design System:** Calm editorial aesthetic with warm off-white surfaces (#FAF8F4), sand panels (#EEE8DA), hairline borders (#E2DBCB), deep charcoal body text (#1E1B16), and single accent purple (#6D28D9).
-- **Spacing Scale:** Strict 10-point custom property scale (4, 8, 12, 16, 24, 32, 48, 64, 96, 128 px), fluid typography and section vertical padding via clamp(), and 66ch reading width limits.
-- **Motion & Interaction Tokens:** Tasteful animations governed by --ease: cubic-bezier(0.22, 0.7, 0.2, 1) and durations 160ms, 320ms, 600ms. Includes FLIP route sorting, interactive tablist with self-drawing SVG routes, pointer parallax tilt, scroll reveals, and sticky reading progress.
+- **Dependencies:** Completely self-contained. All typography (Fraunces variable serif, Inter sans, JetBrains Mono variable mono) is self-hosted in WOFF2 format.
+- **Design System:** Warm Matte Studio medium-light tactile 3D aesthetic — stone canvas (`#E4DFD6`), band (`#DCD6CB`), extruded ceramic cards (`#F0ECE4`), recessed dot-grid wells (`#D4CEC2`), lip (`#C8C1B4`), studio violet (`#5D24C7` / `#3C0091` bevel), with obsidian (`#0B0C0E`) and coral (`#FF5A36`) scoped exclusively to Voxa/ORVIX hardware preview screens.
+- **Navigation & Footer:** Product-agnostic header (`Products`, `Releases`, `About`, `Support` + `Explore Projects` CTA, slide-over drawer on mobile) and scalable 4-column studio footer.
+- **Motion & Interaction Tokens:** Subtle physical spring easing (`--ease: cubic-bezier(0.22, 1, 0.36, 1)`) with `90ms` / `240ms` / `380ms` transitions. Includes interactive 3D hardware stage switcher, fanned phone trio, live `Left Ctrl`/`Esc` keycap response on `/voxa/`, catalog platform/status/search filtering, FAQ category tabs/search, `mailto:` topic builder, `[data-copy-target]` clipboard helpers, sticky legal TOC scroll-spy, pointer tilt, and 3D scroll reveals.
 - **Responsiveness & Accessibility:** Tested across 360px, 768px, and 1280px with 0 horizontal overflow. Perfect WCAG AA contrast, >= 44px touch targets, full keyboard accessibility (focus traps, Escape handlers, arrow navigation), and complete graceful degradation when JavaScript is disabled.
 - **Motion Reduction:** Full @media (prefers-reduced-motion: reduce) support with immediate state display.
 - **Security:** Strict Content Security Policy (`default-src 'self'; script-src 'self'; style-src 'self'`), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, and `Permissions-Policy` configured in `firebase.json` (zero inline scripts and zero inline `style=""` attributes across all pages).
