@@ -6,6 +6,40 @@
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 768px)').matches;
 
+  var toastTimer = null;
+  function showToast(message) {
+    var toast = document.getElementById('arriva-toast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'arriva-toast';
+      toast.className = 'arriva-toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      var dot = document.createElement('span');
+      dot.className = 'status-dot dot-available';
+      dot.setAttribute('aria-hidden', 'true');
+      var txt = document.createElement('span');
+      txt.id = 'arriva-toast-text';
+      toast.appendChild(dot);
+      toast.appendChild(txt);
+      document.body.appendChild(toast);
+    }
+    var label = document.getElementById('arriva-toast-text');
+    if (label) label.textContent = message;
+    toast.classList.add('is-visible');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove('is-visible');
+    }, 2200);
+  }
+
+  function triggerBounce(el, cls) {
+    if (!el || reducedMotion) return;
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+  }
+
   function initHeaderAndDrawer() {
     var header = document.querySelector('.site-header');
     var gauge = document.getElementById('scroll-gauge');
@@ -97,13 +131,53 @@
   }
 
   function initReveals() {
-    var items = document.querySelectorAll('.reveal');
-    if (!items.length) return;
-
     if (reducedMotion || !('IntersectionObserver' in window)) {
-      items.forEach(function (el) { el.classList.add('revealed'); });
+      document.querySelectorAll('.reveal').forEach(function (el) {
+        el.classList.add('revealed');
+      });
       return;
     }
+
+    // Auto-tag below-the-fold tactile elements for staggered 3D scroll flip-in
+    var candidateSelectors = [
+      '.section-head',
+      '.section-head-row',
+      '.card-3d',
+      '.hardware-shot',
+      '.arch-step',
+      '.timeline-item',
+      '.accordion-item',
+      '.steps-list li',
+      '.dashed-slot',
+      '.release-strip',
+      '.chip-list',
+      '.footer-col'
+    ].join(', ');
+
+    var firstMainBlock = document.querySelector('main > :first-child');
+    var groupCounters = new WeakMap();
+
+    document.querySelectorAll(candidateSelectors).forEach(function (el) {
+      if (el.closest('.legal-body')) return;
+      if (el.closest('.site-header')) return;
+      if (firstMainBlock && firstMainBlock.contains(el) && el.getBoundingClientRect().top < window.innerHeight * 0.92) {
+        return;
+      }
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.94) {
+        el.classList.add('revealed');
+        return;
+      }
+      el.classList.add('reveal');
+      var parent = el.parentElement;
+      if (parent) {
+        var idx = groupCounters.get(parent) || 0;
+        groupCounters.set(parent, idx + 1);
+        el.style.setProperty('--reveal-delay', Math.min(idx * 55, 220) + 'ms');
+      }
+    });
+
+    var items = document.querySelectorAll('.reveal');
+    if (!items.length) return;
 
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -112,9 +186,10 @@
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.05, rootMargin: '0px 0px -24px 0px' });
+    }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
 
     items.forEach(function (el) {
+      if (el.classList.contains('revealed')) return;
       if (el.getBoundingClientRect().top < window.innerHeight * 0.96) {
         el.classList.add('revealed');
       } else {
@@ -123,19 +198,241 @@
     });
   }
 
+  function initIdleFloatStages() {
+    if (reducedMotion) return;
+    var targets = document.querySelectorAll('.stage-rig, .tg-rig, .err-hw');
+    targets.forEach(function (el) {
+      el.classList.add('is-idle');
+      if (el.closest('[data-tilt-stage]')) return;
+      el.addEventListener('pointerenter', function () {
+        el.classList.remove('is-idle');
+      });
+      el.addEventListener('pointerleave', function () {
+        el.classList.add('is-idle');
+      });
+      el.addEventListener('focusin', function () {
+        el.classList.remove('is-idle');
+      });
+      el.addEventListener('focusout', function () {
+        el.classList.add('is-idle');
+      });
+    });
+  }
+
+  function initScrollParallax() {
+    if (reducedMotion) return;
+    var stages = Array.prototype.slice.call(document.querySelectorAll('.stage-3d'));
+    if (!stages.length) return;
+    var ticking = false;
+
+    function update() {
+      ticking = false;
+      var vh = window.innerHeight || 800;
+      stages.forEach(function (st) {
+        var r = st.getBoundingClientRect();
+        if (r.bottom < -120 || r.top > vh + 120) return;
+        var norm = ((r.top + r.height * 0.5) / vh) - 0.5;
+        var shift = Math.max(-12, Math.min(12, norm * -18));
+        st.style.setProperty('--grid-shift', shift.toFixed(1) + 'px');
+      });
+    }
+
+    window.addEventListener('scroll', function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    update();
+  }
+
+  function bindSpringTilt(el, opts) {
+    var curX = 0, curY = 0, tgtX = 0, tgtY = 0, raf = 0;
+    var maxRx = opts.maxRx;
+    var maxRy = opts.maxRy;
+    var liftZ = opts.liftZ || 0;
+    var baseZ = opts.baseZ || 0;
+    var perspective = opts.perspective || 950;
+    var scale = opts.scale || 1;
+    var host = opts.host || el;
+    var hovering = false;
+
+    function frame() {
+      curX += (tgtX - curX) * 0.16;
+      curY += (tgtY - curY) * 0.16;
+      var settled = !hovering && Math.abs(curX) < 0.03 && Math.abs(curY) < 0.03;
+      if (settled) {
+        el.style.transform = '';
+        el.classList.remove('is-tilting');
+        if (opts.onSettled) opts.onSettled();
+        raf = 0;
+        return;
+      }
+      var tx = baseZ ? ' translateZ(' + baseZ + 'px)' : '';
+      var ly = hovering && liftZ ? ' translateY(-' + liftZ + 'px)' : '';
+      var sc = hovering && scale !== 1 ? ' scale(' + scale + ')' : '';
+      var p = perspective ? 'perspective(' + perspective + 'px) ' : '';
+      el.style.transform = p + 'rotateX(' + curY.toFixed(2) + 'deg) rotateY(' + curX.toFixed(2) + 'deg)' + tx + ly + sc;
+      raf = window.requestAnimationFrame(frame);
+    }
+
+    function kick() {
+      if (!raf) raf = window.requestAnimationFrame(frame);
+    }
+
+    host.addEventListener('pointerenter', function () {
+      if (opts.skipWhen && opts.skipWhen()) return;
+      hovering = true;
+      el.classList.remove('is-idle');
+      el.classList.add('is-tilting');
+    });
+
+    host.addEventListener('pointermove', function (e) {
+      if (opts.skipWhen && opts.skipWhen()) {
+        hovering = false;
+        tgtX = 0;
+        tgtY = 0;
+        kick();
+        return;
+      }
+      var r = host.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var px = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+      var py = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+      hovering = true;
+      el.classList.add('is-tilting');
+      tgtX = (px - 0.5) * 2 * maxRy;
+      tgtY = -(py - 0.5) * 2 * maxRx;
+      el.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+      el.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+      kick();
+    });
+
+    host.addEventListener('pointerleave', function () {
+      hovering = false;
+      tgtX = 0;
+      tgtY = 0;
+      kick();
+    });
+  }
+
   function initStageTilt() {
     if (reducedMotion || !finePointer) return;
     document.querySelectorAll('[data-tilt-stage]').forEach(function (stage) {
       var target = stage.querySelector('[data-tilt-target]');
       if (!target) return;
-      stage.addEventListener('pointermove', function (e) {
-        var r = stage.getBoundingClientRect();
-        var x = (e.clientX - r.left) / r.width - 0.5;
-        var y = (e.clientY - r.top) / r.height - 0.5;
-        target.style.transform = 'rotateY(' + (x * 10).toFixed(2) + 'deg) rotateX(' + (-y * 7).toFixed(2) + 'deg)';
+      var isMainStage = target.id === 'stage-rig';
+      bindSpringTilt(target, {
+        host: stage,
+        perspective: 0,
+        maxRx: isMainStage ? 6.5 : 8,
+        maxRy: isMainStage ? 8.5 : 10,
+        baseZ: isMainStage ? 96 : 0,
+        liftZ: 0,
+        scale: 1,
+        onSettled: function () {
+          if (!reducedMotion && (target.id === 'stage-rig' || target.id === 'tg-rig' || target.classList.contains('err-hw'))) {
+            target.classList.add('is-idle');
+          }
+        }
       });
-      stage.addEventListener('pointerleave', function () {
-        target.style.transform = '';
+    });
+  }
+
+  function initUniversal3DTilt() {
+    if (reducedMotion || !finePointer) return;
+    var selectors = [
+      '.card-3d',
+      '.hardware-shot',
+      '.arch-step',
+      '.dashed-slot',
+      '.release-strip',
+      '.steps-list li',
+      '.profile-plate-well',
+      '.callout',
+      '.tg-mini-tile',
+      '.accordion-item'
+    ].join(', ');
+
+    document.querySelectorAll(selectors).forEach(function (el) {
+      if (el.closest('[data-tilt-stage]')) return;
+      if (el.closest('.legal-body')) return;
+      if (el.classList.contains('toc')) return;
+      el.classList.add('tilt-3d');
+
+      var isAccordion = el.classList.contains('accordion-item');
+      var isToc = el.classList.contains('toc');
+      var isCompact = el.classList.contains('arch-step') || el.classList.contains('tg-mini-tile') || el.classList.contains('profile-plate-well');
+
+      bindSpringTilt(el, {
+        perspective: 950,
+        maxRx: isToc ? 2.5 : (isCompact ? 8 : 5.5),
+        maxRy: isToc ? 2.5 : (isCompact ? 9 : 6.5),
+        liftZ: isToc ? 1 : 3,
+        scale: isToc ? 1 : 1.008,
+        skipWhen: function () {
+          if (isAccordion && el.hasAttribute('open')) return true;
+          return el.getBoundingClientRect().height > 540;
+        }
+      });
+    });
+  }
+
+  function init3DButtonsAndRipples() {
+    var controls = document.querySelectorAll('.btn, .stage-pill, .filter-pill, .topic-btn, .keycap-3d, .menu-toggle, .drawer-close, .back-to-top');
+    var navLinks = document.querySelectorAll('.main-nav a');
+
+    controls.forEach(function (btn) {
+      if (!reducedMotion && finePointer) {
+        btn.addEventListener('pointermove', function (e) {
+          var r = btn.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          var px = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+          var py = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+          var rx = -(py - 0.5) * 9;
+          var ry = (px - 0.5) * 10;
+          var tx = (px - 0.5) * 3.5;
+          var ty = (py - 0.5) * 2.5 - 2;
+          btn.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+          btn.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+          btn.style.transform = 'perspective(500px) translate3d(' + tx.toFixed(1) + 'px, ' + ty.toFixed(1) + 'px, 0) rotateX(' + rx.toFixed(1) + 'deg) rotateY(' + ry.toFixed(1) + 'deg)';
+        });
+
+        btn.addEventListener('pointerleave', function () {
+          btn.style.transform = '';
+          btn.classList.remove('is-pressing');
+        });
+      }
+
+      btn.addEventListener('pointerdown', function (e) {
+        btn.classList.add('is-pressing');
+        if (reducedMotion) return;
+        var r = btn.getBoundingClientRect();
+        var ring = document.createElement('span');
+        ring.className = 'tap-ring';
+        ring.style.left = (e.clientX - r.left) + 'px';
+        ring.style.top = (e.clientY - r.top) + 'px';
+        btn.appendChild(ring);
+        setTimeout(function () {
+          if (ring.parentNode) ring.parentNode.removeChild(ring);
+        }, 560);
+      });
+
+      ['pointerup', 'pointercancel', 'blur'].forEach(function (evt) {
+        btn.addEventListener(evt, function () {
+          btn.classList.remove('is-pressing');
+        });
+      });
+    });
+
+    navLinks.forEach(function (a) {
+      a.addEventListener('pointerdown', function () {
+        a.classList.add('is-pressing');
+      });
+      ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach(function (evt) {
+        a.addEventListener(evt, function () {
+          a.classList.remove('is-pressing');
+        });
       });
     });
   }
@@ -185,6 +482,8 @@
   function initVoxaKeycaps() {
     var keys = document.querySelectorAll('.keycap-3d[data-key]');
     if (!keys.length) return;
+    var allKeycaps = document.querySelectorAll('.keycap-3d');
+
     document.addEventListener('keydown', function (e) {
       keys.forEach(function (k) {
         if (k.getAttribute('data-key') === e.key) k.classList.add('is-pressed');
@@ -193,6 +492,14 @@
     document.addEventListener('keyup', function (e) {
       keys.forEach(function (k) {
         if (k.getAttribute('data-key') === e.key) k.classList.remove('is-pressed');
+      });
+    });
+
+    allKeycaps.forEach(function (cap) {
+      cap.addEventListener('click', function () {
+        cap.classList.add('is-pressed');
+        setTimeout(function () { cap.classList.remove('is-pressed'); }, 220);
+        showToast('Shortcut: ' + cap.textContent.trim());
       });
     });
   }
@@ -208,7 +515,7 @@
     var emptyMsg = document.getElementById('catalog-empty');
     var activePlat = 'all';
 
-    function apply() {
+    function apply(animate) {
       var st = statusSel ? statusSel.value : 'all';
       var q = searchInp ? searchInp.value.trim().toLowerCase() : '';
       var visible = 0;
@@ -220,7 +527,10 @@
           && (st === 'all' || cst === st)
           && (!q || text.indexOf(q) !== -1);
         card.hidden = !ok;
-        if (ok) visible++;
+        if (ok) {
+          if (animate) triggerBounce(card, 'is-filtering-in');
+          visible++;
+        }
       });
       if (emptyMsg) emptyMsg.hidden = visible > 0;
     }
@@ -231,11 +541,11 @@
         platBtns.forEach(function (b) {
           b.setAttribute('aria-pressed', String(b === btn));
         });
-        apply();
+        apply(true);
       });
     });
-    if (statusSel) statusSel.addEventListener('change', apply);
-    if (searchInp) searchInp.addEventListener('input', apply);
+    if (statusSel) statusSel.addEventListener('change', function () { apply(true); });
+    if (searchInp) searchInp.addEventListener('input', function () { apply(false); });
   }
 
   function initSupportFaq() {
@@ -248,7 +558,7 @@
     var emptyMsg = document.getElementById('faq-empty');
     var activeCat = 'voxa';
 
-    function apply() {
+    function apply(animate) {
       var q = searchInp ? searchInp.value.trim().toLowerCase() : '';
       var visible = 0;
       items.forEach(function (item) {
@@ -257,7 +567,10 @@
         var matchesQuery = !q || item.textContent.toLowerCase().indexOf(q) !== -1;
         var show = matchesCat && matchesQuery;
         item.hidden = !show;
-        if (show) visible++;
+        if (show) {
+          if (animate) triggerBounce(item, 'is-filtering-in');
+          visible++;
+        }
       });
       if (emptyMsg) emptyMsg.hidden = visible > 0;
     }
@@ -269,11 +582,11 @@
           t.setAttribute('aria-selected', String(t === tab));
         });
         if (searchInp && searchInp.value) searchInp.value = '';
-        apply();
+        apply(true);
       });
     });
-    if (searchInp) searchInp.addEventListener('input', apply);
-    apply();
+    if (searchInp) searchInp.addEventListener('input', function () { apply(false); });
+    apply(false);
   }
 
   function initContactTopics() {
@@ -288,6 +601,7 @@
         btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
         var subj = 'ARRIVA: ' + topic;
         preview.textContent = subj;
+        triggerBounce(preview, 'is-bouncing');
         mailto.setAttribute('href', 'mailto:sachinbableshwar1828@gmail.com?subject=' + encodeURIComponent(subj));
       });
     });
@@ -310,6 +624,8 @@
         function feedback(ok) {
           if (statusEl) statusEl.textContent = ok ? 'Copied to clipboard' : 'Copy failed';
           if (labelSpan) labelSpan.textContent = ok ? 'Copied!' : 'Failed';
+          triggerBounce(btn, 'is-bouncing');
+          showToast(ok ? 'Copied to clipboard' : 'Could not copy automatically');
           if (timer) clearTimeout(timer);
           timer = setTimeout(function () {
             if (statusEl) statusEl.textContent = '';
@@ -385,7 +701,11 @@
   ready(function () {
     initHeaderAndDrawer();
     initReveals();
+    initIdleFloatStages();
+    initScrollParallax();
     initStageTilt();
+    initUniversal3DTilt();
+    init3DButtonsAndRipples();
     initHomeStageSwitcher();
     initTouristPhoneSwitcher();
     initVoxaKeycaps();

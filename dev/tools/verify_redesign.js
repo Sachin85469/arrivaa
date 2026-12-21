@@ -254,7 +254,9 @@ async function run() {
         h1Count: document.querySelectorAll('h1').length,
         brokenImgs: [...document.querySelectorAll('img')].filter(i => !i.complete || i.naturalWidth === 0).map(i => i.getAttribute('src')),
         missingAlts: [...document.querySelectorAll('img')].filter(i => i.getAttribute('alt') === null).map(i => i.getAttribute('src')),
-        hasTgInNav: [...document.querySelectorAll('.main-nav a')].some(a => a.textContent.trim() === 'Tourist Guide')
+        hasTgInNav: [...document.querySelectorAll('.main-nav a')].some(a => a.textContent.trim() === 'Tourist Guide'),
+        hasHomeInNav: [...document.querySelectorAll('.main-nav a')].some(a => a.textContent.trim() === 'Home' && a.getAttribute('href') === '/'),
+        homeCurrent: [...document.querySelectorAll('.main-nav a')].some(a => a.textContent.trim() === 'Home' && a.getAttribute('aria-current') === 'page')
       }))()`
     });
     const a = audit.result.value;
@@ -262,6 +264,8 @@ async function run() {
     if (a.brokenImgs.length) assetIssues.push(`${p.name}: broken images: ${a.brokenImgs.join(', ')}`);
     if (a.missingAlts.length) assetIssues.push(`${p.name}: missing alt: ${a.missingAlts.join(', ')}`);
     if (a.hasTgInNav) functionalIssues.push(`${p.name}: Tourist Guide still hardcoded in top nav`);
+    if (p.name !== 'srushti-birthday' && !a.hasHomeInNav) functionalIssues.push(`${p.name}: Home link missing from top nav`);
+    if (p.name === 'home' && !a.homeCurrent) functionalIssues.push('home: Home nav link missing aria-current="page"');
 
     for (const vp of viewports) {
       await send('Emulation.setDeviceMetricsOverride', {
@@ -284,9 +288,9 @@ async function run() {
   console.log('\n--- Step 4b: Interactive Warm Matte Studio Checks ---');
   await send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
 
-  // Home 3D Stage Switcher
+  // Home 3D Stage Switcher + live 3D hover tilt check on button & stage
   await send('Page.navigate', { url: `http://localhost:${httpPort}/` });
-  await wait(300);
+  await wait(350);
   const stageCheck = await send('Runtime.evaluate', {
     returnByValue: true,
     expression: `(() => {
@@ -296,9 +300,50 @@ async function run() {
   });
   if (stageCheck.result.value !== 'tourist') functionalIssues.push('Home 3D stage switcher failed');
 
-  // Products Catalog filtering
+  const stageRect = (await send('Runtime.evaluate', {
+    returnByValue: true,
+    expression: `(() => { const r = document.querySelector('[data-tilt-stage]').getBoundingClientRect(); return { x: r.left + r.width * 0.8, y: r.top + r.height * 0.25 }; })()`
+  })).result.value;
+  await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: stageRect.x, y: stageRect.y });
+  await wait(220);
+  const stageTiltCheck = (await send('Runtime.evaluate', {
+    returnByValue: true,
+    expression: `document.getElementById('stage-rig').style.transform`
+  })).result.value;
+  if (!stageTiltCheck || !stageTiltCheck.includes('rotate')) {
+    functionalIssues.push(`Home 3D stage tilt did not activate: "${stageTiltCheck}"`);
+  }
+
+  const ctaRect = (await send('Runtime.evaluate', {
+    returnByValue: true,
+    expression: `(() => { const r = document.querySelector('.btn-primary').getBoundingClientRect(); return { x: r.left + r.width * 0.78, y: r.top + r.height * 0.3 }; })()`
+  })).result.value;
+  await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: ctaRect.x, y: ctaRect.y });
+  await wait(120);
+  const btnTiltCheck = (await send('Runtime.evaluate', {
+    returnByValue: true,
+    expression: `document.querySelector('.btn-primary').style.transform`
+  })).result.value;
+  if (!btnTiltCheck || !btnTiltCheck.includes('rotate')) {
+    functionalIssues.push(`3D button magnetic lean did not activate: "${btnTiltCheck}"`);
+  }
+
+  // Products Catalog filtering + universal 3D card tilt
   await send('Page.navigate', { url: `http://localhost:${httpPort}/products/` });
-  await wait(300);
+  await wait(350);
+  const cardRect = (await send('Runtime.evaluate', {
+    returnByValue: true,
+    expression: `(() => { const r = document.querySelector('.card-3d').getBoundingClientRect(); return { x: r.left + r.width * 0.75, y: r.top + r.height * 0.3 }; })()`
+  })).result.value;
+  await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: cardRect.x, y: cardRect.y });
+  await wait(220);
+  const cardTiltCheck = (await send('Runtime.evaluate', {
+    returnByValue: true,
+    expression: `(() => { const c = document.querySelector('.card-3d'); return { tilt: c.classList.contains('tilt-3d'), tf: c.style.transform, mx: c.style.getPropertyValue('--mx') }; })()`
+  })).result.value;
+  if (!cardTiltCheck.tilt || !cardTiltCheck.tf.includes('rotate') || !cardTiltCheck.mx) {
+    functionalIssues.push(`Products universal 3D card tilt failed: ${JSON.stringify(cardTiltCheck)}`);
+  }
   const catCheck = await send('Runtime.evaluate', {
     returnByValue: true,
     expression: `(() => {
@@ -308,6 +353,27 @@ async function run() {
     })()`
   });
   if (catCheck.result.value !== 1) functionalIssues.push(`Products filter expected 1 Windows card, got ${catCheck.result.value}`);
+
+  // Releases Copy SHA-256 -> sculpted 3D toast check
+  await send('Page.navigate', { url: `http://localhost:${httpPort}/releases/` });
+  await wait(350);
+  await send('Browser.grantPermissions', {
+    origin: `http://localhost:${httpPort}`,
+    permissions: ['clipboardReadWrite', 'clipboardSanitizedWrite']
+  });
+  const toastCheck = (await send('Runtime.evaluate', {
+    returnByValue: true,
+    userGesture: true,
+    awaitPromise: true,
+    expression: `(async () => {
+      const btn = document.querySelector('[data-copy-target]');
+      if (btn) btn.click();
+      await new Promise(r => setTimeout(r, 150));
+      const toast = document.getElementById('arriva-toast');
+      return !!(toast && toast.classList.contains('is-visible'));
+    })()`
+  })).result.value;
+  if (!toastCheck) functionalIssues.push('Sculpted 3D copy toast did not appear on /releases/');
 
   // Support FAQ tabs
   await send('Page.navigate', { url: `http://localhost:${httpPort}/support/` });
