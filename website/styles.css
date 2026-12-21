@@ -646,7 +646,7 @@ code, kbd, .mono {
   text-decoration: none;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: transform var(--dur-press) ease-out, background-color var(--dur-ui) var(--ease), border-bottom-width var(--dur-press) ease-out, box-shadow var(--dur-ui) var(--ease);
+  transition: transform 320ms var(--ease), background-color var(--dur-ui) var(--ease), border-bottom-width var(--dur-press) ease-out, box-shadow var(--dur-ui) var(--ease);
 }
 
 .btn-primary {
@@ -815,7 +815,7 @@ code, kbd, .mono {
 /* ================= 3D GLASS HARDWARE WORKBENCH STAGE ================= */
 .stage-3d {
   position: relative;
-  perspective: 1300px;
+  perspective: 1500px;
   isolation: isolate;
   border-radius: var(--radius-xl);
   border: 1px solid rgba(255, 255, 255, 0.62);
@@ -892,8 +892,8 @@ code, kbd, .mono {
   align-items: center;
   justify-content: center;
   transform-style: preserve-3d;
-  transform: translateZ(96px);
-  transition: transform 180ms var(--ease);
+  transform: translateZ(36px);
+  will-change: transform;
 }
 
 .stage-shadow {
@@ -914,7 +914,7 @@ code, kbd, .mono {
   position: absolute;
   cursor: pointer;
   transform-style: preserve-3d;
-  transition: transform var(--dur-stage) var(--ease), opacity 280ms ease, box-shadow 280ms ease;
+  transition: transform 480ms var(--ease), opacity 320ms ease, box-shadow 320ms ease;
   border: none;
   text-align: left;
   font: inherit;
@@ -959,7 +959,7 @@ code, kbd, .mono {
 .plate-voxa {
   width: min(100%, 400px);
   z-index: 30;
-  transform: rotateY(-7deg) rotateX(4deg) translateZ(72px);
+  transform: rotateY(-5deg) rotateX(3deg) translateZ(36px);
 }
 
 .plate-tourist {
@@ -967,7 +967,7 @@ code, kbd, .mono {
   right: 4px;
   bottom: 0;
   z-index: 20;
-  transform: rotateY(-12deg) rotateZ(4deg) translateZ(52px);
+  transform: rotateY(-9deg) rotateZ(4deg) translateZ(20px);
 }
 
 .plate-nexus {
@@ -975,7 +975,7 @@ code, kbd, .mono {
   left: 0;
   top: 12px;
   z-index: 10;
-  transform: rotateY(14deg) rotateX(6deg) translateZ(18px);
+  transform: rotateY(10deg) rotateX(4deg) translateZ(6px);
   opacity: 0.9;
 }
 
@@ -984,27 +984,27 @@ code, kbd, .mono {
   right: 0;
   top: 10px;
   z-index: 10;
-  transform: rotateY(-14deg) rotateX(6deg) translateZ(16px);
+  transform: rotateY(-10deg) rotateX(4deg) translateZ(4px);
   opacity: 0.9;
 }
 
-.stage-rig[data-focus="voxa"] .plate-voxa { z-index: 40; transform: rotateY(-6deg) rotateX(3deg) translateZ(84px) scale(1.02); opacity: 1; }
+.stage-rig[data-focus="voxa"] .plate-voxa { z-index: 40; transform: rotateY(-5deg) rotateX(2.5deg) translateZ(40px) scale(1.01); opacity: 1; }
 .stage-rig[data-focus="voxa"] .plate-tourist { z-index: 22; opacity: 0.94; }
 .stage-rig[data-focus="voxa"] .plate-nexus,
-.stage-rig[data-focus="voxa"] .plate-orvix { z-index: 10; opacity: 0.78; }
+.stage-rig[data-focus="voxa"] .plate-orvix { z-index: 10; opacity: 0.8; }
 
-.stage-rig[data-focus="tourist"] .plate-tourist { z-index: 40; right: 50%; bottom: 50%; transform: translate(50%, 50%) rotateY(-4deg) rotateX(2deg) translateZ(92px) scale(1.14); opacity: 1; }
-.stage-rig[data-focus="tourist"] .plate-voxa { z-index: 15; opacity: 0.42; transform: rotateY(8deg) rotateX(4deg) translateX(-48px) translateZ(20px) scale(0.9); }
+.stage-rig[data-focus="tourist"] .plate-tourist { z-index: 40; right: 50%; bottom: 50%; transform: translate(50%, 50%) rotateY(-3deg) rotateX(1.5deg) translateZ(46px) scale(1.06); opacity: 1; }
+.stage-rig[data-focus="tourist"] .plate-voxa { z-index: 15; opacity: 0.42; transform: rotateY(6deg) rotateX(3deg) translateX(-48px) translateZ(6px) scale(0.91); }
 .stage-rig[data-focus="tourist"] .plate-nexus,
 .stage-rig[data-focus="tourist"] .plate-orvix { z-index: 8; opacity: 0.45; }
 
-.stage-rig[data-focus="nexus"] .plate-nexus { z-index: 40; left: 50%; top: 50%; transform: translate(-50%, -50%) rotateY(-4deg) rotateX(2deg) translateZ(92px) scale(1.22); opacity: 1; }
-.stage-rig[data-focus="nexus"] .plate-voxa { z-index: 12; opacity: 0.35; transform: rotateY(-10deg) translateZ(16px) scale(0.88); }
+.stage-rig[data-focus="nexus"] .plate-nexus { z-index: 40; left: 50%; top: 50%; transform: translate(-50%, -50%) rotateY(-3deg) rotateX(1.5deg) translateZ(46px) scale(1.08); opacity: 1; }
+.stage-rig[data-focus="nexus"] .plate-voxa { z-index: 12; opacity: 0.36; transform: rotateY(-7deg) translateZ(4px) scale(0.89); }
 .stage-rig[data-focus="nexus"] .plate-tourist,
 .stage-rig[data-focus="nexus"] .plate-orvix { z-index: 8; opacity: 0.38; }
 
-.stage-rig[data-focus="orvix"] .plate-orvix { z-index: 40; right: 50%; top: 50%; transform: translate(50%, -50%) rotateY(-4deg) rotateX(2deg) translateZ(92px) scale(1.22); opacity: 1; }
-.stage-rig[data-focus="orvix"] .plate-voxa { z-index: 12; opacity: 0.35; transform: rotateY(10deg) translateZ(16px) scale(0.88); }
+.stage-rig[data-focus="orvix"] .plate-orvix { z-index: 40; right: 50%; top: 50%; transform: translate(50%, -50%) rotateY(-3deg) rotateX(1.5deg) translateZ(46px) scale(1.08); opacity: 1; }
+.stage-rig[data-focus="orvix"] .plate-voxa { z-index: 12; opacity: 0.36; transform: rotateY(7deg) translateZ(4px) scale(0.89); }
 .stage-rig[data-focus="orvix"] .plate-tourist,
 .stage-rig[data-focus="orvix"] .plate-nexus { z-index: 8; opacity: 0.38; }
 
@@ -2560,6 +2560,7 @@ html.js .legal-header {
 .drawer-close.is-pressing,
 .back-to-top.is-pressing {
   transform: translateY(3px) scale(0.97) !important;
+  transition: transform 85ms ease-out !important;
   border-bottom-width: 2px;
 }
 
@@ -2578,7 +2579,8 @@ html.js .legal-header {
 .tilt-3d {
   position: relative;
   transform-style: preserve-3d;
-  transition: box-shadow var(--dur-ui) var(--ease), border-color var(--dur-ui) var(--ease);
+  will-change: transform;
+  transition: box-shadow 300ms var(--ease), border-color 300ms var(--ease), background-color 300ms var(--ease);
 }
 
 .tilt-3d::after {

@@ -199,24 +199,7 @@
   }
 
   function initIdleFloatStages() {
-    if (reducedMotion) return;
-    var targets = document.querySelectorAll('.stage-rig, .tg-rig, .err-hw');
-    targets.forEach(function (el) {
-      el.classList.add('is-idle');
-      if (el.closest('[data-tilt-stage]')) return;
-      el.addEventListener('pointerenter', function () {
-        el.classList.remove('is-idle');
-      });
-      el.addEventListener('pointerleave', function () {
-        el.classList.add('is-idle');
-      });
-      el.addEventListener('focusin', function () {
-        el.classList.remove('is-idle');
-      });
-      el.addEventListener('focusout', function () {
-        el.classList.add('is-idle');
-      });
-    });
+    // Handled inside bindSpringTilt() gimbal loop so idle sway & cursor tilt blend smoothly with zero snap
   }
 
   function initScrollParallax() {
@@ -247,32 +230,67 @@
   }
 
   function bindSpringTilt(el, opts) {
-    var curX = 0, curY = 0, tgtX = 0, tgtY = 0, raf = 0;
+    var baseRx = opts.baseRx || 0;
+    var baseRy = opts.baseRy || 0;
+    var curX = baseRy, curY = baseRx, tgtX = baseRy, tgtY = baseRx;
+    var curLift = 0, tgtLift = 0;
+    var curScale = 1, tgtScale = 1;
+    var hoverBlend = 0, raf = 0;
     var maxRx = opts.maxRx;
     var maxRy = opts.maxRy;
     var liftZ = opts.liftZ || 0;
     var baseZ = opts.baseZ || 0;
-    var perspective = opts.perspective || 950;
-    var scale = opts.scale || 1;
+    var perspective = opts.perspective || 0;
+    var targetScale = opts.scale || 1;
     var host = opts.host || el;
+    var idleFloat = Boolean(opts.idleFloat);
+    var phase = opts.phase || 0;
     var hovering = false;
 
-    function frame() {
-      curX += (tgtX - curX) * 0.16;
-      curY += (tgtY - curY) * 0.16;
-      var settled = !hovering && Math.abs(curX) < 0.03 && Math.abs(curY) < 0.03;
+    function frame(now) {
+      var ease = hovering ? 0.11 : 0.068;
+      var blendTarget = hovering ? 1 : 0;
+      hoverBlend += (blendTarget - hoverBlend) * (hovering ? 0.1 : 0.06);
+
+      var idleX = 0, idleY = 0, idleLift = 0;
+      if (idleFloat) {
+        var t = (now || 0) * 0.001 + phase;
+        var w = 1 - hoverBlend;
+        idleLift = Math.sin(t * 1.15) * 3.5 * w;
+        idleX = Math.sin(t * 0.85) * 0.9 * w;
+        idleY = Math.cos(t * 0.95) * 0.8 * w;
+      }
+
+      curX += (tgtX - curX) * ease;
+      curY += (tgtY - curY) * ease;
+      curLift += (tgtLift - curLift) * ease;
+      curScale += (tgtScale - curScale) * ease;
+
+      var settled = !idleFloat
+        && !hovering
+        && Math.abs(curX - baseRy) < 0.02
+        && Math.abs(curY - baseRx) < 0.02
+        && Math.abs(curLift) < 0.03
+        && Math.abs(curScale - 1) < 0.0005;
+
       if (settled) {
         el.style.transform = '';
         el.classList.remove('is-tilting');
-        if (opts.onSettled) opts.onSettled();
         raf = 0;
         return;
       }
-      var tx = baseZ ? ' translateZ(' + baseZ + 'px)' : '';
-      var ly = hovering && liftZ ? ' translateY(-' + liftZ + 'px)' : '';
-      var sc = hovering && scale !== 1 ? ' scale(' + scale + ')' : '';
-      var p = perspective ? 'perspective(' + perspective + 'px) ' : '';
-      el.style.transform = p + 'rotateX(' + curY.toFixed(2) + 'deg) rotateY(' + curX.toFixed(2) + 'deg)' + tx + ly + sc;
+
+      var rx = curY + idleY;
+      var ry = curX + idleX;
+      var ly = curLift + idleLift;
+      var parts = [];
+      if (perspective) parts.push('perspective(' + perspective + 'px)');
+      parts.push('rotateX(' + rx.toFixed(2) + 'deg)');
+      parts.push('rotateY(' + ry.toFixed(2) + 'deg)');
+      if (baseZ) parts.push('translateZ(' + baseZ + 'px)');
+      if (Math.abs(ly) > 0.01) parts.push('translateY(' + (-ly).toFixed(2) + 'px)');
+      if (Math.abs(curScale - 1) > 0.0004) parts.push('scale(' + curScale.toFixed(4) + ')');
+      el.style.transform = parts.join(' ');
       raf = window.requestAnimationFrame(frame);
     }
 
@@ -280,18 +298,24 @@
       if (!raf) raf = window.requestAnimationFrame(frame);
     }
 
+    if (idleFloat) kick();
+
     host.addEventListener('pointerenter', function () {
       if (opts.skipWhen && opts.skipWhen()) return;
       hovering = true;
-      el.classList.remove('is-idle');
+      tgtLift = liftZ;
+      tgtScale = targetScale;
       el.classList.add('is-tilting');
+      kick();
     });
 
     host.addEventListener('pointermove', function (e) {
       if (opts.skipWhen && opts.skipWhen()) {
         hovering = false;
-        tgtX = 0;
-        tgtY = 0;
+        tgtX = baseRy;
+        tgtY = baseRx;
+        tgtLift = 0;
+        tgtScale = 1;
         kick();
         return;
       }
@@ -301,8 +325,10 @@
       var py = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
       hovering = true;
       el.classList.add('is-tilting');
-      tgtX = (px - 0.5) * 2 * maxRy;
-      tgtY = -(py - 0.5) * 2 * maxRx;
+      tgtX = baseRy + (px - 0.5) * 2 * maxRy;
+      tgtY = baseRx - (py - 0.5) * 2 * maxRx;
+      tgtLift = liftZ;
+      tgtScale = targetScale;
       el.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
       el.style.setProperty('--my', (py * 100).toFixed(1) + '%');
       kick();
@@ -310,31 +336,34 @@
 
     host.addEventListener('pointerleave', function () {
       hovering = false;
-      tgtX = 0;
-      tgtY = 0;
+      tgtX = baseRy;
+      tgtY = baseRx;
+      tgtLift = 0;
+      tgtScale = 1;
+      el.classList.remove('is-tilting');
       kick();
     });
   }
 
   function initStageTilt() {
     if (reducedMotion || !finePointer) return;
-    document.querySelectorAll('[data-tilt-stage]').forEach(function (stage) {
+    document.querySelectorAll('[data-tilt-stage]').forEach(function (stage, idx) {
       var target = stage.querySelector('[data-tilt-target]');
       if (!target) return;
       var isMainStage = target.id === 'stage-rig';
+      var isErr = target.classList.contains('err-hw');
       bindSpringTilt(target, {
         host: stage,
         perspective: 0,
-        maxRx: isMainStage ? 6.5 : 8,
-        maxRy: isMainStage ? 8.5 : 10,
-        baseZ: isMainStage ? 96 : 0,
+        baseRx: isErr ? 4 : 0,
+        baseRy: isErr ? -6 : 0,
+        maxRx: isMainStage ? 4.5 : 5.5,
+        maxRy: isMainStage ? 6 : 7,
+        baseZ: isMainStage ? 36 : 0,
         liftZ: 0,
         scale: 1,
-        onSettled: function () {
-          if (!reducedMotion && (target.id === 'stage-rig' || target.id === 'tg-rig' || target.classList.contains('err-hw'))) {
-            target.classList.add('is-idle');
-          }
-        }
+        idleFloat: true,
+        phase: idx * 1.3
       });
     });
   }
@@ -384,21 +413,25 @@
 
     controls.forEach(function (btn) {
       if (!reducedMotion && finePointer) {
+        btn.addEventListener('pointerenter', function () {
+          btn.style.transition = 'transform 120ms ease-out, background-color 240ms ease, border-bottom-width 90ms ease-out, box-shadow 240ms ease';
+        });
         btn.addEventListener('pointermove', function (e) {
           var r = btn.getBoundingClientRect();
           if (!r.width || !r.height) return;
           var px = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
           var py = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
-          var rx = -(py - 0.5) * 9;
-          var ry = (px - 0.5) * 10;
-          var tx = (px - 0.5) * 3.5;
-          var ty = (py - 0.5) * 2.5 - 2;
+          var rx = -(py - 0.5) * 7;
+          var ry = (px - 0.5) * 8;
+          var tx = (px - 0.5) * 2.8;
+          var ty = (py - 0.5) * 2 - 1.8;
           btn.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
           btn.style.setProperty('--my', (py * 100).toFixed(1) + '%');
           btn.style.transform = 'perspective(500px) translate3d(' + tx.toFixed(1) + 'px, ' + ty.toFixed(1) + 'px, 0) rotateX(' + rx.toFixed(1) + 'deg) rotateY(' + ry.toFixed(1) + 'deg)';
         });
 
         btn.addEventListener('pointerleave', function () {
+          btn.style.transition = 'transform 360ms cubic-bezier(0.22, 1, 0.36, 1), background-color 240ms ease, border-bottom-width 140ms ease-out, box-shadow 240ms ease';
           btn.style.transform = '';
           btn.classList.remove('is-pressing');
         });

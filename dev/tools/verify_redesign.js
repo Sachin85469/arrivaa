@@ -313,6 +313,17 @@ async function run() {
   if (!stageTiltCheck || !stageTiltCheck.includes('rotate')) {
     functionalIssues.push(`Home 3D stage tilt did not activate: "${stageTiltCheck}"`);
   }
+  await send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 40, y: 40 });
+  await wait(90);
+  const stageReturnCheck = (await send('Runtime.evaluate', {
+    returnByValue: true,
+    expression: `document.getElementById('stage-rig').style.transform`
+  })).result.value;
+  if (!stageReturnCheck || !stageReturnCheck.includes('rotateY(')) {
+    functionalIssues.push(`Home 3D stage snapped back instead of easing out: "${stageReturnCheck}"`);
+  }
+  console.log(`  Stage tilt hover:  ${stageTiltCheck}`);
+  console.log(`  Stage tilt return: ${stageReturnCheck}`);
 
   const ctaRect = (await send('Runtime.evaluate', {
     returnByValue: true,
