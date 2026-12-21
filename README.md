@@ -17,11 +17,16 @@ Independent software engineering studio based in Pune, Maharashtra, India, run b
 - **Privacy Policy:** [https://arrivaa.tech/tourist-guide/privacy/](https://arrivaa.tech/tourist-guide/privacy/)
 - **Account Deletion:** [https://arrivaa.tech/tourist-guide/delete-account/](https://arrivaa.tech/tourist-guide/delete-account/)
 
-### 2. NEXUS (Private Messaging)
+### 2. Voxa (Windows Desktop Voice Agent)
+- **Status:** In Testing (Windows v1.0.0 build, active development)
+- **Description:** A local-first, GPL-free Windows desktop voice agent built with Python and PySide6. Combines `faster-whisper` speech-to-text, a pure-Python CMUdict G2P + ONNX Runtime Kokoro-82M neural voice engine (plus instant Windows Speech or optional OpenAI TTS), Windows UI Automation with screenshot vision fallback, smart dictation, exact Chrome profile control, WhatsApp automation with send countdowns, and a built-in Prompt Studio.
+- **Privacy Notice:** [https://arrivaa.tech/voxa/privacy/](https://arrivaa.tech/voxa/privacy/)
+
+### 3. NEXUS (Private Messaging)
 - **Status:** In Development
 - **Description:** An early-stage project exploring lightweight, private messaging with local SQLite message storage, direct chats, topic channels, and zero algorithmic tracking feeds.
 
-### 3. ORVIX (Local AI Bridge)
+### 4. ORVIX (Local AI Bridge)
 - **Status:** In Development
 - **Description:** A native developer interface for interacting with and inspecting local Ollama instances on your own hardware without routing prompts through external cloud telemetry.
 
@@ -46,6 +51,10 @@ ARRIVAA/
 │   │   │   └── index.html          # Google Play Console Privacy Policy
 │   │   └── delete-account/
 │   │       └── index.html          # Account and data deletion instructions
+│   ├── voxa/
+│   │   ├── index.html              # Voxa product page
+│   │   └── privacy/
+│   │       └── index.html          # Voxa privacy notice
 │   ├── nexus/
 │   │   ├── index.html              # NEXUS product page
 │   │   └── privacy/

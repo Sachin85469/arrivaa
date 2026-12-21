@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voxa — ARRIVA</title>
+  <meta name="description" content="Local-first Windows desktop voice agent built with Python and PySide6. Combines Whisper STT, pure-Python neural TTS, desktop UI automation, smart dictation, and Prompt Studio.">
+  <link rel="canonical" href="https://arrivaa.tech/voxa/">
+  <meta property="og:title" content="Voxa — ARRIVA">
+  <meta property="og:description" content="Local-first Windows desktop voice agent with Whisper STT, pure-Python ONNX neural voice, desktop UI automation, smart dictation, and Prompt Studio.">
+  <meta property="og:url" content="https://arrivaa.tech/voxa/">
+  <meta property="og:image" content="https://arrivaa.tech/assets/og-image.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Voxa — ARRIVA">
+  <meta name="twitter:description" content="Local-first Windows desktop voice agent with Whisper STT, pure-Python ONNX neural voice, desktop UI automation, smart dictation, and Prompt Studio.">
+  <meta name="twitter:image" content="https://arrivaa.tech/assets/og-image.png">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="wordmark">ARRIVA</a>
+      <nav class="main-nav" id="main-nav" aria-label="Main Navigation">
+        <a href="/#products">What we make</a>
+        <a href="/#spotlight">Tourist Guide</a>
+        <a href="/#about">About</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="status-label status-testing">In testing &middot; Windows v1.0.0 build</span>
+        <h1 class="mt-3 mb-4">Voxa</h1>
+        <p class="hero-sub">A local-first Windows desktop voice agent built with Python and PySide6. Hold a key to speak, let it see and operate your apps, clean up dictation right at your cursor, and turn rough ideas into structured prompts.</p>
+        <div class="btn-group">
+          <a href="#how-it-works" class="btn btn-primary">See how it works</a>
+          <a href="/voxa/privacy/" class="btn btn-secondary">Privacy Notice</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal">
+      <div class="container">
+        <h2 class="mb-5">Interface overview</h2>
+        <div class="desktop-screens-grid">
+          <div class="desktop-frame">
+            <img src="/assets/screens/voxa-1.svg" alt="Voxa Command Center showing Voice Core orb, waveform, and See-Think-Act loop trace" loading="lazy">
+          </div>
+          <div class="desktop-frame">
+            <img src="/assets/screens/voxa-2.svg" alt="Voxa Prompt Studio transforming a rough spoken request into a structured prompt" loading="lazy">
+          </div>
+          <div class="desktop-frame">
+            <img src="/assets/screens/voxa-3.svg" alt="Voxa AI, Voice Lab, and Safety Guardrails configuration preview" loading="lazy">
+          </div>
+        </div>
+        <p class="phone-caption">Illustrative preview</p>
+      </div>
+    </section>
+
+    <section class="content-section reveal">
+      <div class="container">
+        <h2>What it does</h2>
+        <p>Voxa is a two-way voice agent built for real desktop workflows on Windows. Instead of copying commands back and forth between chat tabs, you speak a goal once and Voxa plans, acts, and replies out loud.</p>
+        <p class="mt-4">When a request is ambiguous—such as asking it to open an unnamed project folder—Voxa asks a clarifying question out loud and automatically listens for your follow-up answer.</p>
+        <ul class="spotlight-features">
+          <li><strong>Two-way voice loop:</strong> Speaks responses using its own pure-Python CMUdict G2P and ONNX neural voice runtime (Kokoro-82M weights), instant Windows built-in speech, or optional OpenAI TTS.</li>
+          <li><strong>Desktop control (See &rarr; Think &rarr; Act):</strong> Combines Windows UI Automation with screenshot vision fallback to launch apps, locate project folders, click menus or dropdowns, and run multi-step workflows.</li>
+          <li><strong>Built-in Prompt Studio:</strong> Turns rough spoken or typed ideas into structured prompts with Role, Goal, Constraints, and Output Format—plus 1-click Copy, Send to ChatGPT, Send to Claude, and Send to Gemini.</li>
+          <li><strong>Smart Dictation:</strong> Removes filler words, applies self-corrections, and formats spoken line or paragraph breaks before inserting text cleanly into your active field.</li>
+          <li><strong>Chrome profiles &amp; WhatsApp automation:</strong> Detects duplicate Chrome profile names by email or alias, launches with <code>--profile-directory</code>, and supports WhatsApp Web and Desktop messaging with saved contacts and a pre-send countdown.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="content-section reveal">
+      <div class="container">
+        <h2>Default shortcuts</h2>
+        <p>Every global shortcut can be rebound interactively using click-to-record pills inside <strong>Voxa &rarr; Shortcuts</strong>.</p>
+        <div class="table-wrapper">
+          <table class="permission-table">
+            <thead>
+              <tr>
+                <th scope="col">Action</th>
+                <th scope="col">Default shortcut</th>
+                <th scope="col">Behavior</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Agent push-to-talk</td>
+                <td>Hold <code>Left Ctrl</code> (&ge;200 ms solo)</td>
+                <td>Listens while held and runs on release; double-tap to lock continuous hands-free listening.</td>
+              </tr>
+              <tr>
+                <td>Agent hands-free</td>
+                <td>Tap <code>Ctrl+Alt+Space</code></td>
+                <td>Listens without holding and stops automatically on silence.</td>
+              </tr>
+              <tr>
+                <td>Smart dictation</td>
+                <td>Hold <code>Ctrl+Shift+Space</code></td>
+                <td>Cleans filler words and self-corrections, then types directly at your cursor.</td>
+              </tr>
+              <tr>
+                <td>Cancel / stop</td>
+                <td><code>Esc</code></td>
+                <td>Global abort that cancels listening, speech, countdowns, or active agent steps.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section reveal" id="how-it-works">
+      <div class="container">
+        <h2>How it works</h2>
+        <p>Voxa runs locally on your Windows PC first and connects to cloud providers only if you explicitly supply your own API key.</p>
+        <p class="mt-4">Speech capture uses <code>sounddevice</code> and <code>soundfile</code>, transcribed locally with <code>faster-whisper</code> (default <code>small</code> model, auto CPU int8 or CUDA float16) and optional Groq, OpenAI, or Gemini STT fallback.</p>
+        <p class="mt-4">Reasoning and vision decisions connect directly to local Ollama (such as <code>qwen3.5:9b</code> at <code>127.0.0.1:11434</code>) or your own Gemini, Groq, or OpenAI key. Screen actions pair <code>uiautomation</code> accessibility trees with <code>mss</code> screenshots and native Win32 input primitives.</p>
+        <p class="mt-4">Spoken replies synthesize offline through Voxa's custom pure-Python CMUdict grapheme-to-phoneme engine and <code>onnxruntime</code> running Apache-2.0 Kokoro-82M weights, with an in-memory LRU cache so repeated confirmations play back immediately.</p>
+      </div>
+    </section>
+
+    <section class="content-section reveal">
+      <div class="container">
+        <h2>Under the hood</h2>
+        <p>Engineered in Python with PySide6 (Qt 6) and packaged as a standalone Windows installer (<code>Voxa_Setup.exe</code>, v1.0.0, ~104 MB).</p>
+
+        <div class="accordion-group">
+          <details class="accordion-item" open>
+            <summary class="accordion-summary">
+              <span>Desktop Interface &amp; 6-Step Setup</span>
+              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="accordion-content">
+              <p>Includes 11 workspace views (Command Center, AI &amp; Voice, Shortcuts, Chrome Profiles, Apps, Contacts, Workflows, App Hints, Safety, History, and About &amp; Licenses), a floating command capsule overlay, system tray integration, dual Matte Obsidian dark and Porcelain Ceramic light themes (plus Auto following Windows), and a guided 6-step first-run wizard.</p>
+            </div>
+          </details>
+
+          <details class="accordion-item">
+            <summary class="accordion-summary">
+              <span>Safety Guardrails</span>
+              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="accordion-content">
+              <ul>
+                <li>Configurable send mode: 3-second cancel countdown (default), explicit confirmation dialog, or auto.</li>
+                <li>Risky-action confirmation checks for phrases such as delete, uninstall, format drive, purchase, or checkout.</li>
+                <li>Built-in detection blocking automated typing into password, passcode, CVV, or credit card fields.</li>
+                <li>Global <code>Esc</code> abort and configurable maximum agent step limit (default 25 steps).</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="accordion-item">
+            <summary class="accordion-summary">
+              <span>GPL-Free Runtime Licensing</span>
+              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="accordion-content">
+              <p>Designed for clean distribution with zero GPL runtime dependencies: replaces <code>phonemizer</code>/<code>espeak-ng</code> with a pure-Python BSD-2-Clause CMUdict G2P engine and uses native Win32 input instead of <code>pyautogui</code>/<code>MouseInfo</code>. Dynamically linked PySide6/Qt 6 (LGPL-3.0), ONNX Runtime (MIT), faster-whisper (MIT), Kokoro-82M weights (Apache-2.0), and uiautomation (Apache-2.0) attributions are bundled in <code>THIRD_PARTY_LICENSES.txt</code>.</p>
+            </div>
+          </details>
+
+          <details class="accordion-item">
+            <summary class="accordion-summary">
+              <span>Testing &amp; Known Limits</span>
+              <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="accordion-content">
+              <p>Verified by 20 automated unit and Qt UI tests covering JSON/schema parsing, Chrome profile and folder ambiguity, dictation cleanup, prompt improvement, safety countdown cancellation, G2P conversion, theme round-tripping, and hotkey locking.</p>
+              <ul>
+                <li><strong>Local 9B vision clicking:</strong> Approximate on fine UI controls (~8&ndash;45 px error); an optional Gemini API key improves clicking precision.</li>
+                <li><strong>Neural CPU TTS latency:</strong> First synthesis takes ~1&ndash;3 s on CPU (cached repeats are instant); switch to Windows Built-in speech for sub-100 ms replies.</li>
+                <li><strong>IntelliJ IDEA &amp; admin windows:</strong> Swing apps expose sparse accessibility trees (shortcuts and vision are used instead), and Windows UIPI prevents non-elevated clicks inside Administrator windows.</li>
+                <li><strong>Unsigned installer:</strong> Windows SmartScreen displays an unknown-publisher notice until the build is code-signed.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section reveal">
+      <div class="container">
+        <div class="privacy-data-block">
+          <h2>Privacy &amp; Current Status</h2>
+          <p>Voxa is built locally with zero embedded API keys and zero ARRIVA telemetry servers. Configuration, logs, history, and downloaded models remain in <code>%APPDATA%\Voxa\</code> on your machine.</p>
+          <p class="mt-4">A compiled Windows installer (<code>Voxa_Setup.exe</code>, v1.0.0) is in active testing. Reach out if you'd like to try an early test build or share feedback.</p>
+          <p class="mt-4">
+            <a href="/voxa/privacy/">Read the Voxa Privacy Notice</a> &middot;
+            <a href="/contact/">Contact the studio</a>
+          </p>
+          <p class="last-updated">Status: Windows v1.0.0 build &middot; Active development &amp; testing &middot; Updated December 2026</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col footer-brand">
+        <a href="/" class="wordmark">ARRIVA</a>
+        <p>Independent software studio in Pune, India. Building thoughtful, offline-capable digital tools.</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Tourist Guide</p>
+        <ul>
+          <li><a href="/tourist-guide/">Product Overview</a></li>
+          <li><a href="/tourist-guide/privacy/">Privacy Policy</a></li>
+          <li><a href="/tourist-guide/delete-account/">Account Deletion</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Voxa</p>
+        <ul>
+          <li><a href="/voxa/">Product Overview</a></li>
+          <li><a href="/voxa/privacy/">Privacy Notice</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">NEXUS</p>
+        <ul>
+          <li><a href="/nexus/">Product Overview</a></li>
+          <li><a href="/nexus/privacy/">Privacy Notice</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">ORVIX</p>
+        <ul>
+          <li><a href="/orvix/">Product Overview</a></li>
+          <li><a href="/orvix/privacy/">Privacy Notice</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Studio</p>
+        <ul>
+          <li><a href="/privacy/">Website Privacy</a></li>
+          <li><a href="https://github.com/Sachin85469" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 ARRIVA. Independent software studio, Pune, Maharashtra, India. No tracking cookies or advertising scripts.</p>
+    </div>
+  </footer>
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+  <script src="/main.js"></script>
+</body>
+</html>

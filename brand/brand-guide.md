@@ -39,9 +39,10 @@ Balanced professional and casual. Explain the benefit first, show real product b
 - Use `#1E1B16` deep charcoal for headings and body copy to preserve strong contrast.
 - Keep layouts spacious, readable, and mobile-friendly with `>= 44x44px` touch targets.
 - Prefer genuine app screenshots and screen recordings over generic stock visuals.
-- Product brands use the unified naming system: ARRIVA Tourist Guide, ARRIVA NEXUS, ARRIVA ORVIX.
+- Product brands use the unified naming system: ARRIVA Tourist Guide, ARRIVA Voxa, ARRIVA NEXUS, ARRIVA ORVIX.
 
 ## Product summaries (verify before publishing)
 - **ARRIVA Tourist Guide:** a tourist guide app for discovering places and planning experiences.
+- **ARRIVA Voxa:** a local-first Windows desktop voice agent built with Python and PySide6, combining Whisper STT, pure-Python CMUdict G2P + ONNX Kokoro-82M neural TTS, Windows UI Automation with vision fallback, smart dictation, and Prompt Studio.
 - **ARRIVA NEXUS:** a chatting app.
 - **ARRIVA ORVIX:** a tool that connects to Ollama running locally and exposes an API workflow for development/testing without requiring a paid external API for that local workflow. Do not imply that all models or use cases are free; local hardware and model requirements still apply.

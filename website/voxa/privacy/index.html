@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Notice — Voxa — ARRIVA</title>
+  <meta name="description" content="Privacy notice for Voxa, a local-first Windows desktop voice agent built by ARRIVA.">
+  <link rel="canonical" href="https://arrivaa.tech/voxa/privacy/">
+  <meta property="og:title" content="Privacy Notice — Voxa — ARRIVA">
+  <meta property="og:description" content="Privacy notice for Voxa, a local-first Windows desktop voice agent built by ARRIVA.">
+  <meta property="og:url" content="https://arrivaa.tech/voxa/privacy/">
+  <meta property="og:image" content="https://arrivaa.tech/assets/og-image.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Privacy Notice — Voxa — ARRIVA">
+  <meta name="twitter:description" content="Privacy notice for Voxa, a local-first Windows desktop voice agent built by ARRIVA.">
+  <meta name="twitter:image" content="https://arrivaa.tech/assets/og-image.png">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="wordmark">ARRIVA</a>
+      <nav class="main-nav" id="main-nav" aria-label="Main Navigation">
+        <a href="/#products">What we make</a>
+        <a href="/#spotlight">Tourist Guide</a>
+        <a href="/#about">About</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+  <main class="privacy-layout">
+    <h1>Privacy Notice</h1>
+    <p class="privacy-subtitle">ARRIVA Voxa &middot; Windows Desktop Agent</p>
+    <p class="effective-date">Effective date: December 21, 2026</p>
+
+    <div class="sand-panel">
+      <span class="status-label status-testing">In testing &middot; Windows v1.0.0 build</span>
+      <p class="mt-3">Voxa is a local-first Windows desktop voice agent currently in active testing. ARRIVA does not operate cloud servers for Voxa, embed API keys, or collect telemetry from the desktop application.</p>
+    </div>
+
+    <section class="privacy-section">
+      <h2>Local Processing &amp; Storage</h2>
+      <ul>
+        <li><strong>On-device audio &amp; voice:</strong> By default, microphone capture is transcribed locally with <code>faster-whisper</code> and replies are synthesized locally with Kokoro-82M ONNX weights or Windows built-in speech. Audio is captured only when you trigger a configured hotkey or microphone button.</li>
+        <li><strong>Local configuration directory:</strong> Settings (<code>config.json</code>), command history (<code>history.jsonl</code>), logs (<code>logs\voxa.log</code>), cache files, and downloaded voice/speech models are stored under <code>%APPDATA%\Voxa\</code> on your machine.</li>
+        <li><strong>No studio telemetry:</strong> Voxa contains no analytics SDKs, advertising trackers, or remote crash-reporting services sending data to ARRIVA.</li>
+      </ul>
+    </section>
+
+    <section class="privacy-section">
+      <h2>Optional Third-Party Services &amp; Downloads</h2>
+      <ul>
+        <li><strong>First-run model downloads:</strong> During setup, Voxa downloads local speech and voice models directly to your computer—Whisper (<code>small</code>) via <code>faster-whisper</code>/Hugging Face and Kokoro-82M ONNX model files (<code>kokoro-v1.0.int8.onnx</code>, <code>voices-v1.0.bin</code>) from GitHub Releases.</li>
+        <li><strong>Optional cloud providers:</strong> If you explicitly add your own Gemini, Groq, or OpenAI API key and select that provider for reasoning, speech-to-text, or TTS, requests (including audio, prompts, or screenshots when vision is enabled) are sent directly from your PC to that provider under their privacy policy.</li>
+        <li><strong>Local Ollama default:</strong> When using Ollama (default <code>http://127.0.0.1:11434</code>), prompts and screenshots stay on your local machine.</li>
+        <li><strong>Desktop automation:</strong> If you ask Voxa to open websites or send WhatsApp messages, it interacts directly with Chrome or the desktop app on your computer. Safety checks pause before sending messages and block typing into password, passcode, CVV, or credit card fields.</li>
+      </ul>
+    </section>
+
+    <section class="privacy-section">
+      <h2>Deleting Local Data</h2>
+      <p>Because Voxa keeps your settings, history, logs, and models locally, you can remove all Voxa data at any time by uninstalling the application and deleting the <code>%APPDATA%\Voxa\</code> folder.</p>
+    </section>
+
+    <section class="privacy-section">
+      <h2>Contact</h2>
+      <p>For questions about Voxa privacy or test builds, contact Sachin Bableshwar at <a href="mailto:sachinbableshwar1828@gmail.com">sachinbableshwar1828@gmail.com</a>.</p>
+      <p class="mt-4"><a href="/voxa/">&larr; Return to Voxa Overview</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col footer-brand">
+        <a href="/" class="wordmark">ARRIVA</a>
+        <p>Independent software studio in Pune, India. Building thoughtful, offline-capable digital tools.</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Tourist Guide</p>
+        <ul>
+          <li><a href="/tourist-guide/">Product Overview</a></li>
+          <li><a href="/tourist-guide/privacy/">Privacy Policy</a></li>
+          <li><a href="/tourist-guide/delete-account/">Account Deletion</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Voxa</p>
+        <ul>
+          <li><a href="/voxa/">Product Overview</a></li>
+          <li><a href="/voxa/privacy/">Privacy Notice</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">NEXUS</p>
+        <ul>
+          <li><a href="/nexus/">Product Overview</a></li>
+          <li><a href="/nexus/privacy/">Privacy Notice</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">ORVIX</p>
+        <ul>
+          <li><a href="/orvix/">Product Overview</a></li>
+          <li><a href="/orvix/privacy/">Privacy Notice</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Studio</p>
+        <ul>
+          <li><a href="/privacy/">Website Privacy</a></li>
+          <li><a href="https://github.com/Sachin85469" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 ARRIVA. Independent software studio, Pune, Maharashtra, India. No tracking cookies or advertising scripts.</p>
+    </div>
+  </footer>
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+  <script src="/main.js"></script>
+</body>
+</html>

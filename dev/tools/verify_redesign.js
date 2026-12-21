@@ -116,6 +116,8 @@ async function run() {
     '/tourist-guide/',
     '/tourist-guide/privacy/',
     '/tourist-guide/delete-account/',
+    '/voxa/',
+    '/voxa/privacy/',
     '/nexus/',
     '/nexus/privacy/',
     '/orvix/',
@@ -129,6 +131,8 @@ async function run() {
     '/tourist-guide',
     '/tourist-guide/privacy',
     '/tourist-guide/delete-account',
+    '/voxa',
+    '/voxa/privacy',
     '/nexus',
     '/nexus/privacy',
     '/orvix',
@@ -226,6 +230,8 @@ async function run() {
     { name: 'tourist-guide', url: `http://localhost:${httpPort}/tourist-guide/` },
     { name: 'tourist-guide-privacy', url: `http://localhost:${httpPort}/tourist-guide/privacy/` },
     { name: 'tourist-guide-delete', url: `http://localhost:${httpPort}/tourist-guide/delete-account/` },
+    { name: 'voxa', url: `http://localhost:${httpPort}/voxa/` },
+    { name: 'voxa-privacy', url: `http://localhost:${httpPort}/voxa/privacy/` },
     { name: 'nexus', url: `http://localhost:${httpPort}/nexus/` },
     { name: 'nexus-privacy', url: `http://localhost:${httpPort}/nexus/privacy/` },
     { name: 'orvix', url: `http://localhost:${httpPort}/orvix/` },
@@ -317,8 +323,8 @@ async function run() {
         overflowIssues.push(msg);
       }
 
-      // Save screenshot for home, tourist-guide, and tourist-guide-privacy
-      if (['home', 'tourist-guide', 'tourist-guide-privacy'].includes(p.name)) {
+      // Save screenshot for home, tourist-guide, tourist-guide-privacy, and voxa
+      if (['home', 'tourist-guide', 'tourist-guide-privacy', 'voxa'].includes(p.name)) {
         const screenshot = await send('Page.captureScreenshot', { format: 'png' });
         const filePath = path.join(screenshotsDir, `redesign-${p.name}-${vp.label}.png`);
         fs.writeFileSync(filePath, Buffer.from(screenshot.data, 'base64'));

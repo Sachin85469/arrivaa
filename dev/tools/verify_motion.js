@@ -85,6 +85,8 @@ async function runVerification() {
     { name: 'tourist-guide', path: '/tourist-guide/' },
     { name: 'tourist-guide-privacy', path: '/tourist-guide/privacy/' },
     { name: 'tourist-guide-delete', path: '/tourist-guide/delete-account/' },
+    { name: 'voxa', path: '/voxa/' },
+    { name: 'voxa-privacy', path: '/voxa/privacy/' },
     { name: 'nexus', path: '/nexus/' },
     { name: 'nexus-privacy', path: '/nexus/privacy/' },
     { name: 'orvix', path: '/orvix/' },
