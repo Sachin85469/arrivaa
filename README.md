@@ -18,8 +18,9 @@ Independent software engineering studio based in Pune, Maharashtra, India, run b
 - **Account Deletion:** [https://arrivaa.tech/tourist-guide/delete-account/](https://arrivaa.tech/tourist-guide/delete-account/)
 
 ### 2. Voxa (Windows Desktop Voice Agent)
-- **Status:** In Testing (Windows v1.0.0 build, active development)
+- **Status:** In Testing (Windows v1.0.0 free beta build, active development)
 - **Description:** A local-first, GPL-free Windows desktop voice agent built with Python and PySide6. Combines `faster-whisper` speech-to-text, a pure-Python CMUdict G2P + ONNX Runtime Kokoro-82M neural voice engine (plus instant Windows Speech or optional OpenAI TTS), Windows UI Automation with screenshot vision fallback, smart dictation, exact Chrome profile control, WhatsApp automation with send countdowns, and a built-in Prompt Studio.
+- **Download (Windows Beta):** [https://github.com/Sachin85469/voxa-releases/releases/tag/v1.0.0](https://github.com/Sachin85469/voxa-releases/releases/tag/v1.0.0)
 - **Privacy Notice:** [https://arrivaa.tech/voxa/privacy/](https://arrivaa.tech/voxa/privacy/)
 
 ### 3. NEXUS (Private Messaging)
