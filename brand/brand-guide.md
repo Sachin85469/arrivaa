@@ -26,12 +26,14 @@ Balanced professional and casual. Explain the benefit first, show real product b
 - Dense jargon when a simple explanation works
 - Treating every product as if it serves the same audience
 
-## Visual identity — Warm Matte Studio (medium-light tactile 3D)
-- **Canvas:** `#E4DFD6` warm mid-tone stone (`#DCD6CB` alternate clay band, `#F0ECE4` matte ceramic cards, `#D4CEC2` recessed wells, `#C8C1B4` physical extrusion lip)
-- **Primary violet:** `#5D24C7` (hover `#4C1BA8`, bevel `#3C0091`, soft tint `#E9E1F9`)
-- **Deep charcoal text:** `#1E1C19` (secondary `#4E4942`, muted `#5A544C`)
+## Visual identity — Luminous Mineral Glassmorphism (medium-light 3D frosted glass)
+- **Canvas:** `#D5DCE8` cool-warm mineral mist backed by a subtle drifting ambient mesh (lavender-quartz, champagne-mist, glacial sky, seafoam-sage) and fine architectural dot matrix
+- **Frosted Glass:** `rgba(250, 252, 255, 0.56)` (`backdrop-filter: blur(22px) saturate(160%)`), elevated/legal glass `rgba(252, 253, 255, 0.74)`, etched recessed glass wells `rgba(176, 189, 214, 0.30)`, specular rims `rgba(255, 255, 255, 0.90)` / optical edge lip `rgba(38, 48, 76, 0.16)`
+- **Refractive indigo-violet:** `#5B32D6` (hover `#4923BD`, bevel `#31118A`, soft glass tint `rgba(91, 50, 214, 0.14)`)
+- **Deep slate ink:** `#151A25` (secondary `#313B4E`, muted `#465168`)
+- **Hardware preview screens:** Smoked obsidian glass (`rgba(12, 15, 22, 0.88)`) with signal coral (`#FF5A36`) scoped strictly to Voxa / ORVIX hardware displays
 - **Typefaces:** `Fraunces` (editorial display headings), `Inter` (body/UI), and `JetBrains Mono` (versions, shortcuts, SHA-256), all self-hosted WOFF2
-- **Navigation:** Product-agnostic header (`Products · Releases · About · Support` + `Explore Projects`) and scalable 4-column footer (`ARRIVA · Products · Resources · Legal`)
+- **Navigation:** Product-agnostic frosted header (`Home · Products · Releases · About · Support` + `Explore Projects`) and scalable 4-column glass footer (`ARRIVA · Products · Resources · Legal`)
 - **Wordmark & domain:** `ARRIVA` studio wordmark on `arrivaa.tech` (`arrivaa-6bab1`)
 
 ## Usage
