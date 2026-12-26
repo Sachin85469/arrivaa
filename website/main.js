@@ -562,7 +562,7 @@
     var note = document.getElementById('team-filter-note');
     var notes = {
       'all': 'Showing all 5 studio members. Filter by project to see each build\'s assigned contributors.',
-      'tourist-guide': 'Showing the 2 assigned contributors for Tourist Guide: Sachin Bableshwar & Srushti Bagad.',
+      'tourist-guide': 'Showing the 3 assigned contributors for Tourist Guide: Sachin Bableshwar, Srushti Bagad & Atharva Jaju.',
       'voxa': 'Showing the 2 assigned contributors for Voxa: Sachin Bableshwar & Srushti Bagad.',
       'nexus': 'Showing the 2 assigned contributors for NEXUS: Sachin Bableshwar & Srushti Bagad.',
       'orvix': 'Showing the 2 assigned contributors for ORVIX: Sachin Bableshwar & Srushti Bagad.'
