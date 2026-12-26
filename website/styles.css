@@ -2770,7 +2770,7 @@ html.js .reveal.revealed.tilt-3d {
 }
 
 /* Sculpted 3D Toast Pill */
-.arriva-toast {
+.arrivaa-toast {
   position: fixed;
   left: 50%;
   bottom: 26px;
@@ -2795,7 +2795,7 @@ html.js .reveal.revealed.tilt-3d {
   transition: opacity 220ms var(--ease), transform 280ms var(--ease);
 }
 
-.arriva-toast.is-visible {
+.arrivaa-toast.is-visible {
   opacity: 1;
   transform: translate(-50%, 0) perspective(600px) rotateX(0deg) scale(1);
 }
@@ -2831,7 +2831,7 @@ html.js .reveal.revealed.tilt-3d {
     scroll-behavior: auto !important;
   }
   html.js .reveal { opacity: 1 !important; transform: none !important; }
-  .stage-rig, .tg-rig, .device-plate, .err-hw, .tilt-3d, .tilt-card, .hardware-shot, .main-nav, .nav-backdrop, .arriva-toast {
+  .stage-rig, .tg-rig, .device-plate, .err-hw, .tilt-3d, .tilt-card, .hardware-shot, .main-nav, .nav-backdrop, .arrivaa-toast {
     transform: none !important;
     transition: none !important;
     animation: none !important;
@@ -2850,7 +2850,7 @@ html.js .reveal.revealed.tilt-3d {
 }
 
 @media print {
-  body::before, body::after, .site-header, .site-footer, .menu-toggle, .btn, .back-to-top, .scroll-gauge, .arriva-toast { display: none !important; }
+  body::before, body::after, .site-header, .site-footer, .menu-toggle, .btn, .back-to-top, .scroll-gauge, .arrivaa-toast { display: none !important; }
   body { background: #FFFFFF; color: #000000; }
   .card-3d, .recessed { box-shadow: none; background: #FFFFFF; border: 1px solid #CCCCCC; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }

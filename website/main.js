@@ -8,23 +8,23 @@
 
   var toastTimer = null;
   function showToast(message) {
-    var toast = document.getElementById('arriva-toast');
+    var toast = document.getElementById('arrivaa-toast');
     if (!toast) {
       toast = document.createElement('div');
-      toast.id = 'arriva-toast';
-      toast.className = 'arriva-toast';
+      toast.id = 'arrivaa-toast';
+      toast.className = 'arrivaa-toast';
       toast.setAttribute('role', 'status');
       toast.setAttribute('aria-live', 'polite');
       var dot = document.createElement('span');
       dot.className = 'status-dot dot-available';
       dot.setAttribute('aria-hidden', 'true');
       var txt = document.createElement('span');
-      txt.id = 'arriva-toast-text';
+      txt.id = 'arrivaa-toast-text';
       toast.appendChild(dot);
       toast.appendChild(txt);
       document.body.appendChild(toast);
     }
-    var label = document.getElementById('arriva-toast-text');
+    var label = document.getElementById('arrivaa-toast-text');
     if (label) label.textContent = message;
     toast.classList.add('is-visible');
     if (toastTimer) clearTimeout(toastTimer);
@@ -680,7 +680,7 @@
       btn.addEventListener('click', function () {
         var topic = btn.getAttribute('data-topic') || 'General Inquiry';
         btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
-        var subj = 'ARRIVA: ' + topic;
+        var subj = 'ARRIVAA: ' + topic;
         preview.textContent = subj;
         triggerBounce(preview, 'is-bouncing');
         mailto.setAttribute('href', 'mailto:sachinbableshwar1828@gmail.com?subject=' + encodeURIComponent(subj));
