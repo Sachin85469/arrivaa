@@ -57,7 +57,7 @@
     <section class="hero-pad">
       <div class="container hero-grid hero-grid-even">
         <div class="hero-col">
-          <span class="status-pill"><span class="status-dot dot-available" aria-hidden="true"></span>Pune, India &middot; IST (UTC+5:30)</span>
+          <span class="status-pill"><span class="status-dot dot-available" aria-hidden="true"></span>About Founder &middot; Pune, India</span>
           <h1>Sachin Bableshwar</h1>
           <p class="hero-sub">Independent software developer &amp; machine learning student running ARRIVA. I build desktop AI agents, Android apps, and developer tools designed to run locally on real hardware without studio telemetry.</p>
           <div class="btn-group mt-2">
@@ -75,7 +75,7 @@
             <div class="recessed profile-plate-well">
               <div class="profile-monogram" aria-hidden="true">SB</div>
               <strong>Sachin Bableshwar</strong>
-              <span class="mono text-xs text-muted">Founder &amp; Solo Developer &middot; ARRIVA</span>
+              <span class="mono text-xs text-muted">Founder &amp; Lead Developer &middot; ARRIVA</span>
             </div>
             <div class="row-between mt-3 text-xs text-muted">
               <span class="mono">arrivaa.tech</span>
@@ -86,7 +86,179 @@
       </div>
     </section>
 
-    <section class="band">
+    <section class="band" id="team">
+      <div class="container">
+        <div class="section-head">
+          <h2>Team &amp; contributors</h2>
+          <p>Not every ARRIVA project is built by the same members — each project has its own contributor lineup. Filter by project below to see who worked on what.</p>
+        </div>
+
+        <div class="filter-pills team-filter-bar" role="group" aria-label="Filter contributors by project">
+          <button type="button" class="filter-pill" data-team-proj="all" aria-pressed="true">All Members (5)</button>
+          <button type="button" class="filter-pill" data-team-proj="tourist-guide" aria-pressed="false">Tourist Guide</button>
+          <button type="button" class="filter-pill" data-team-proj="voxa" aria-pressed="false">Voxa</button>
+          <button type="button" class="filter-pill" data-team-proj="nexus" aria-pressed="false">NEXUS</button>
+          <button type="button" class="filter-pill" data-team-proj="orvix" aria-pressed="false">ORVIX</button>
+        </div>
+        <p class="text-xs text-muted team-filter-note" id="team-filter-note" aria-live="polite">Showing all 5 people associated with ARRIVA. Project-specific credits for Voxa, NEXUS, and ORVIX will be updated once confirmed.</p>
+
+        <div class="grid-3 mt-4" id="team-grid">
+          <article class="card-3d tilt-card product-card member-card member-founder reveal" data-projects="tourist-guide voxa nexus orvix">
+            <div class="stack-3">
+              <div class="member-head">
+                <span class="member-monogram" aria-hidden="true">SB</span>
+                <div>
+                  <h3>Sachin Bableshwar</h3>
+                  <p class="text-xs text-muted">Founder &amp; Lead Developer</p>
+                </div>
+              </div>
+              <p class="text-sm">Studio founder. Leads architecture and core engineering across ARRIVA products, including local-first desktop AI and native Android systems.</p>
+              <div class="chip-list project-tag-row" aria-label="Projects">
+                <span class="chip-mono chip-accent">Founder</span>
+                <span class="chip-mono">Tourist Guide</span>
+                <span class="chip-mono">Voxa</span>
+                <span class="chip-mono">NEXUS</span>
+                <span class="chip-mono">ORVIX</span>
+              </div>
+            </div>
+            <div class="row-wrap">
+              <a href="https://github.com/Sachin85469" target="_blank" rel="noopener noreferrer" class="btn btn-text btn-sm">GitHub &rarr;</a>
+              <a href="https://www.linkedin.com/in/sachin-bableshwar-657853392/" target="_blank" rel="noopener noreferrer" class="btn btn-text btn-sm">LinkedIn &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card-3d tilt-card product-card member-card reveal" data-projects="tourist-guide">
+            <div class="stack-3">
+              <div class="member-head">
+                <span class="member-monogram" aria-hidden="true">SB</span>
+                <div>
+                  <h3>Srushti Bagad</h3>
+                  <p class="text-xs text-muted">Contributor &middot; UI/UX, Routing &amp; ML Kit</p>
+                </div>
+              </div>
+              <p class="text-sm">Designed UI flows, multi-stop day trip routing, on-device Google ML Kit translation integration, and phrasebook UX for Tourist Guide.</p>
+              <div class="chip-list project-tag-row" aria-label="Projects">
+                <span class="chip-mono">Tourist Guide</span>
+              </div>
+            </div>
+            <div class="row-wrap">
+              <a href="https://github.com/bagadsrushti" target="_blank" rel="noopener noreferrer" class="btn btn-text btn-sm">GitHub &rarr;</a>
+              <a href="https://www.linkedin.com/in/srushti-bagad/" target="_blank" rel="noopener noreferrer" class="btn btn-text btn-sm">LinkedIn &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card-3d tilt-card product-card member-card reveal" data-projects="tourist-guide">
+            <div class="stack-3">
+              <div class="member-head">
+                <span class="member-monogram" aria-hidden="true">AS</span>
+                <div>
+                  <h3>Atharva Surange</h3>
+                  <p class="text-xs text-muted">Contributor &middot; Offline Maps &amp; osmdroid</p>
+                </div>
+              </div>
+              <p class="text-sm">Built osmdroid integration, 20m contour trail rendering, offline vector tile caching, and trail resilience for Tourist Guide.</p>
+              <div class="chip-list project-tag-row" aria-label="Projects">
+                <span class="chip-mono">Tourist Guide</span>
+              </div>
+            </div>
+            <div class="row-wrap">
+              <a href="https://github.com/atharvasur-hub" target="_blank" rel="noopener noreferrer" class="btn btn-text btn-sm">GitHub &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card-3d tilt-card product-card member-card reveal" data-projects="tourist-guide">
+            <div class="stack-3">
+              <div class="member-head">
+                <span class="member-monogram" aria-hidden="true">AJ</span>
+                <div>
+                  <h3>Atharva Jaju</h3>
+                  <p class="text-xs text-muted">Contributor &middot; Research &amp; Marathi Curation</p>
+                </div>
+              </div>
+              <p class="text-sm">Led field research on Sahyadri forts, heritage documentation, destination metadata, and Marathi localization for Tourist Guide.</p>
+              <div class="chip-list project-tag-row" aria-label="Projects">
+                <span class="chip-mono">Tourist Guide</span>
+              </div>
+            </div>
+            <div class="row-wrap">
+              <a href="https://www.linkedin.com/search/results/all/?keywords=Atharva%20Jaju" target="_blank" rel="noopener noreferrer" class="btn btn-text btn-sm">LinkedIn &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card-3d tilt-card product-card member-card reveal" data-projects="tourist-guide">
+            <div class="stack-3">
+              <div class="member-head">
+                <span class="member-monogram" aria-hidden="true">AB</span>
+                <div>
+                  <h3>Atharva Bodke</h3>
+                  <p class="text-xs text-muted">Contributor &middot; QA &amp; Beta Coordination</p>
+                </div>
+              </div>
+              <p class="text-sm">Handled cross-device Android verification, regression checking, and closed testing feedback coordination for Tourist Guide.</p>
+              <div class="chip-list project-tag-row" aria-label="Projects">
+                <span class="chip-mono">Tourist Guide</span>
+              </div>
+            </div>
+            <span class="text-xs text-muted">Pune, Maharashtra, India</span>
+          </article>
+        </div>
+
+        <div class="section-head credits-subhead">
+          <h3>Credits by project</h3>
+          <p>Each build tracks its own contributor roster independently.</p>
+        </div>
+        <div class="credits-list">
+          <div class="recessed credit-row reveal">
+            <div class="credit-proj">
+              <a href="/tourist-guide/">Tourist Guide</a>
+              <span class="text-xs text-muted">Android &middot; 5 contributors</span>
+            </div>
+            <div class="chip-list">
+              <span class="chip-mono">Sachin Bableshwar</span>
+              <span class="chip-mono">Srushti Bagad</span>
+              <span class="chip-mono">Atharva Surange</span>
+              <span class="chip-mono">Atharva Jaju</span>
+              <span class="chip-mono">Atharva Bodke</span>
+            </div>
+          </div>
+
+          <div class="recessed credit-row reveal">
+            <div class="credit-proj">
+              <a href="/voxa/">Voxa</a>
+              <span class="text-xs text-muted">Windows &middot; Free Beta</span>
+            </div>
+            <div class="chip-list">
+              <span class="chip-mono">Sachin Bableshwar</span>
+              <span class="chip-mono chip-pending">Additional credits pending</span>
+            </div>
+          </div>
+
+          <div class="recessed credit-row reveal">
+            <div class="credit-proj">
+              <a href="/nexus/">NEXUS</a>
+              <span class="text-xs text-muted">Concept</span>
+            </div>
+            <div class="chip-list">
+              <span class="chip-mono">Sachin Bableshwar</span>
+              <span class="chip-mono chip-pending">Contributors TBA</span>
+            </div>
+          </div>
+
+          <div class="recessed credit-row reveal">
+            <div class="credit-proj">
+              <a href="/orvix/">ORVIX</a>
+              <span class="text-xs text-muted">Concept</span>
+            </div>
+            <div class="chip-list">
+              <span class="chip-mono">Sachin Bableshwar</span>
+              <span class="chip-mono chip-pending">Contributors TBA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad">
       <div class="container">
         <div class="section-head">
           <h2>Engineering principles</h2>
@@ -112,7 +284,7 @@
       </div>
     </section>
 
-    <section class="section-pad">
+    <section class="band">
       <div class="container">
         <div class="section-head">
           <h2>Technical focus</h2>
@@ -127,71 +299,6 @@
           <span class="chip-mono">Google ML Kit</span>
           <span class="chip-mono">osmdroid</span>
           <span class="chip-mono">Local LLMs / Ollama</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="band">
-      <div class="container">
-        <div class="section-head">
-          <h2>Collaborators</h2>
-          <p>Independent developers, designers, and researchers who contributed to the Tourist Guide Android project.</p>
-        </div>
-        <div class="grid-3">
-          <article class="card-3d tilt-card product-card reveal">
-            <div class="stack-2">
-              <h3>Sachin Bableshwar</h3>
-              <p class="text-xs text-muted">Lead Developer &middot; Architecture &amp; Room Database</p>
-              <p class="text-sm">Native Android architecture, Room SQLite caching, Retrofit API client, and intent-based safety actions.</p>
-            </div>
-            <div class="row-wrap">
-              <a href="https://github.com/Sachin85469" target="_blank" rel="noopener noreferrer" class="btn btn-text btn-sm">GitHub &rarr;</a>
-              <a href="https://www.linkedin.com/in/sachin-bableshwar-657853392/" target="_blank" rel="noopener noreferrer" class="btn btn-text btn-sm">LinkedIn &rarr;</a>
-            </div>
-          </article>
-
-          <article class="card-3d tilt-card product-card reveal">
-            <div class="stack-2">
-              <h3>Srushti Bagad</h3>
-              <p class="text-xs text-muted">UI/UX, Route Algorithm &amp; Translation Models</p>
-              <p class="text-sm">UI flows, multi-stop day trip routing, on-device Google ML Kit translation integration, and phrasebook design.</p>
-            </div>
-            <div class="row-wrap">
-              <a href="https://github.com/bagadsrushti" target="_blank" rel="noopener noreferrer" class="btn btn-text btn-sm">GitHub &rarr;</a>
-              <a href="https://www.linkedin.com/in/srushti-bagad/" target="_blank" rel="noopener noreferrer" class="btn btn-text btn-sm">LinkedIn &rarr;</a>
-            </div>
-          </article>
-
-          <article class="card-3d tilt-card product-card reveal">
-            <div class="stack-2">
-              <h3>Atharva Surange</h3>
-              <p class="text-xs text-muted">Offline Topographic Maps &amp; osmdroid</p>
-              <p class="text-sm">osmdroid integration, 20m contour trail rendering, offline vector tile caching, and trail resilience.</p>
-            </div>
-            <div class="row-wrap">
-              <a href="https://github.com/atharvasur-hub" target="_blank" rel="noopener noreferrer" class="btn btn-text btn-sm">GitHub &rarr;</a>
-            </div>
-          </article>
-
-          <article class="card-3d tilt-card product-card reveal">
-            <div class="stack-2">
-              <h3>Atharva Jaju</h3>
-              <p class="text-xs text-muted">Destination Research &amp; Marathi Curation</p>
-              <p class="text-sm">Field research on Sahyadri forts, heritage documentation, destination metadata, and Marathi localization.</p>
-            </div>
-            <div class="row-wrap">
-              <a href="https://www.linkedin.com/search/results/all/?keywords=Atharva%20Jaju" target="_blank" rel="noopener noreferrer" class="btn btn-text btn-sm">LinkedIn &rarr;</a>
-            </div>
-          </article>
-
-          <article class="card-3d tilt-card product-card reveal">
-            <div class="stack-2">
-              <h3>Atharva Bodke</h3>
-              <p class="text-xs text-muted">QA Testing &amp; Closed Beta Coordination</p>
-              <p class="text-sm">Cross-device Android verification, regression checking, and closed testing feedback coordination.</p>
-            </div>
-            <span class="text-xs text-muted">Pune, Maharashtra, India</span>
-          </article>
         </div>
       </div>
     </section>

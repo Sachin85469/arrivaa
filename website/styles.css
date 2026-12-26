@@ -2109,6 +2109,119 @@ code, kbd, .mono {
   color: var(--color-accent);
 }
 
+/* Studio team & per-project contributor credits on About */
+.team-filter-bar {
+  margin-top: var(--space-4);
+}
+
+.team-filter-note {
+  margin-top: var(--space-3);
+}
+
+.member-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.member-monogram {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent-soft);
+  border: 1px solid rgba(93, 36, 199, 0.24);
+  border-bottom: 3px solid rgba(60, 0, 145, 0.22);
+  color: var(--color-accent);
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.member-founder {
+  border-color: rgba(93, 36, 199, 0.42);
+}
+
+.member-founder .member-monogram {
+  background: var(--color-accent);
+  color: #ffffff;
+  border-color: rgba(49, 17, 138, 0.45);
+}
+
+.project-tag-row {
+  gap: 6px;
+}
+
+.project-tag-row .chip-mono {
+  font-size: 0.72rem;
+  padding: 4px 9px;
+}
+
+.chip-accent {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  border-color: rgba(93, 36, 199, 0.3);
+}
+
+.chip-pending {
+  opacity: 0.72;
+  border-style: dashed;
+}
+
+.credits-subhead {
+  margin-top: var(--space-7);
+}
+
+.credits-subhead h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2.5vw, 1.6rem);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.credits-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.credit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-4) var(--space-5);
+}
+
+.credit-proj {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 170px;
+}
+
+.credit-proj a {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.credit-proj a:hover {
+  color: var(--color-accent);
+}
+
+.credit-row .chip-list {
+  padding: 0;
+  justify-content: flex-start;
+  flex: 1 1 320px;
+}
+
 /* 404 sculpted hardware badge */
 .error-wrap {
   display: flex;

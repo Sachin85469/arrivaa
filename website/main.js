@@ -553,6 +553,38 @@
     });
   }
 
+  function initTeamFilter() {
+    var grid = document.getElementById('team-grid');
+    if (!grid) return;
+
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('[data-projects]'));
+    var btns = document.querySelectorAll('[data-team-proj]');
+    var note = document.getElementById('team-filter-note');
+    var notes = {
+      'all': 'Showing all 5 people associated with ARRIVA. Project-specific credits for Voxa, NEXUS, and ORVIX will be updated once confirmed.',
+      'tourist-guide': 'Showing the 5 confirmed contributors to Tourist Guide (Android).',
+      'voxa': 'Showing confirmed credits for Voxa. Additional contributors will be added once confirmed.',
+      'nexus': 'Showing confirmed credits for NEXUS (Concept). Additional contributors TBA.',
+      'orvix': 'Showing confirmed credits for ORVIX (Concept). Additional contributors TBA.'
+    };
+
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var proj = btn.getAttribute('data-team-proj') || 'all';
+        btns.forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        cards.forEach(function (card) {
+          var list = (card.getAttribute('data-projects') || '').split(/\s+/);
+          var show = proj === 'all' || list.indexOf(proj) !== -1;
+          card.hidden = !show;
+          if (show) triggerBounce(card, 'is-filtering-in');
+        });
+        if (note && notes[proj]) note.textContent = notes[proj];
+      });
+    });
+  }
+
   function initProductCatalogFilter() {
     var grid = document.getElementById('catalog-grid');
     if (!grid) return;
@@ -759,6 +791,7 @@
     initTouristPhoneSwitcher();
     initVoxaKeycaps();
     initProductCatalogFilter();
+    initTeamFilter();
     initSupportFaq();
     initContactTopics();
     initCopyButtons();
