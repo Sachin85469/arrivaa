@@ -561,11 +561,11 @@
     var btns = document.querySelectorAll('[data-team-proj]');
     var note = document.getElementById('team-filter-note');
     var notes = {
-      'all': 'Showing all 5 people associated with ARRIVA. Project-specific credits for Voxa, NEXUS, and ORVIX will be updated once confirmed.',
-      'tourist-guide': 'Showing the 5 confirmed contributors to Tourist Guide (Android).',
-      'voxa': 'Showing confirmed credits for Voxa. Additional contributors will be added once confirmed.',
-      'nexus': 'Showing confirmed credits for NEXUS (Concept). Additional contributors TBA.',
-      'orvix': 'Showing confirmed credits for ORVIX (Concept). Additional contributors TBA.'
+      'all': 'Showing all 5 studio members. Filter by project to see each build\'s assigned contributors.',
+      'tourist-guide': 'Showing the 2 assigned contributors for Tourist Guide: Sachin Bableshwar & Srushti Bagad.',
+      'voxa': 'Showing the 2 assigned contributors for Voxa: Sachin Bableshwar & Srushti Bagad.',
+      'nexus': 'Showing the 2 assigned contributors for NEXUS: Sachin Bableshwar & Srushti Bagad.',
+      'orvix': 'Showing the 2 assigned contributors for ORVIX: Sachin Bableshwar & Srushti Bagad.'
     };
 
     btns.forEach(function (btn) {
