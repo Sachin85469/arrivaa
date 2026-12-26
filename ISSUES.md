@@ -1,6 +1,6 @@
 # Project Audit & Issues Register (ISSUES.md)
 
-**Project:** ARRIVA Studio Brand & Product Website  
+**Project:** ARRIVAA Studio Brand & Product Website  
 **Domain:** https://arrivaa.tech  
 **Audit Date:** November 3, 2026  
 **Auditor:** Automated Engineering Audit  
@@ -73,7 +73,7 @@ The project was audited across code structure, external dependencies, compliance
 ### 2.2 Outdated Project Documentation & Unsubstantiated Claims in README
 - **File:** `README.md` (lines 14–60)
 - **Problem:** The repository README contained unverified claims such as "Status: Live / Version 1.0.4", "100% Intent-based emergency actions", "<2% battery per day", and listed obsolete technologies like Poppins and JetBrains Mono fonts. It also cited contradictory permission statements (mentioning `CAMERA` in disclosures while the policy stated no camera was declared).
-- **Fix:** Completely overhauled `README.md` to accurately describe ARRIVA as a Pune-based independent studio, highlighting Tourist Guide entering closed testing, NEXUS and ORVIX in development, detailing the actual file structure, self-hosted typography, and correct privacy policy routes.
+- **Fix:** Completely overhauled `README.md` to accurately describe ARRIVAA as a Pune-based independent studio, highlighting Tourist Guide entering closed testing, NEXUS and ORVIX in development, detailing the actual file structure, self-hosted typography, and correct privacy policy routes.
 
 ### 2.3 Obsolete 3D Scene Tools, Build Artifacts, and Screenshots
 - **File:** `dev/tools/` & `screenshots/`

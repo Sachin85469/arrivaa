@@ -1,6 +1,6 @@
-# ARRIVA Website Redesign Changelog (CHANGES.md)
+# ARRIVAA Website Redesign Changelog (CHANGES.md)
 
-**Project:** ARRIVA Studio Brand & Product Website  
+**Project:** ARRIVAA Studio Brand & Product Website  
 **Branch:** `redesign`  
 **Date:** November 3, 2026  
 **Auditor/Engineer:** Automated Redesign & Verification Suite  
@@ -9,7 +9,7 @@
 
 ## 1. Overview of Changes
 
-This update audits, cleans up, and redesigns the official web portal for ARRIVA, an independent software engineering studio in Pune, India, run by developer Sachin Bableshwar. The redesign replaces an outdated, heavy dark-mode template and unverified claims with a calm, editorial, light-themed website. The updated site has zero external runtime dependencies, accurate privacy documentation for Google Play Console submission, and strict security and caching headers.
+This update audits, cleans up, and redesigns the official web portal for ARRIVAA, an independent software engineering studio in Pune, India, run by developer Sachin Bableshwar. The redesign replaces an outdated, heavy dark-mode template and unverified claims with a calm, editorial, light-themed website. The updated site has zero external runtime dependencies, accurate privacy documentation for Google Play Console submission, and strict security and caching headers.
 
 ---
 

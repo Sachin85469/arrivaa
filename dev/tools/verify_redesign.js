@@ -385,7 +385,7 @@ async function run() {
       const btn = document.querySelector('[data-copy-target]');
       if (btn) btn.click();
       await new Promise(r => setTimeout(r, 150));
-      const toast = document.getElementById('arriva-toast');
+      const toast = document.getElementById('arrivaa-toast');
       return !!(toast && toast.classList.contains('is-visible'));
     })()`
   })).result.value;
@@ -423,7 +423,7 @@ async function run() {
       };
     })()`
   });
-  if (contactCheck.result.value.subj !== 'ARRIVA: Bug Report') {
+  if (contactCheck.result.value.subj !== 'ARRIVAA: Bug Report') {
     functionalIssues.push('Contact topic selector failed');
   }
 

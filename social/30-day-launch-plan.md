@@ -1,7 +1,7 @@
-# ARRIVA: 30-Day Social Launch Plan
+# ARRIVAA: 30-Day Social Launch Plan
 
 ## Objective
-Attract relevant users to ARRIVA products and learn which content drives product interest, clicks, trials, and repeat use. Prioritize real product demonstrations over generic brand posts.
+Attract relevant users to ARRIVAA products and learn which content drives product interest, clicks, trials, and repeat use. Prioritize real product demonstrations over generic brand posts.
 
 ## Platform roles
 - **Instagram:** product discovery, short demos, stories, feedback.
@@ -10,7 +10,7 @@ Attract relevant users to ARRIVA products and learn which content drives product
 
 ## Profile copy
 ### Instagram
-**Name:** ARRIVA | Digital Products  
+**Name:** ARRIVAA | Digital Products  
 **Bio:**  
 Ideas Into Innovation.  
 Digital products, practical tech & AI.  
@@ -19,10 +19,10 @@ Explore what we're building ↓
 
 ### LinkedIn
 **Tagline:** Ideas Into Innovation.  
-**About:** ARRIVA is a technology brand and community exploring ideas, building digital products, and sharing practical knowledge about software development and AI. Follow for product demonstrations, releases, development lessons, and opportunities to try our products and share feedback.
+**About:** ARRIVAA is a technology brand and community exploring ideas, building digital products, and sharing practical knowledge about software development and AI. Follow for product demonstrations, releases, development lessons, and opportunities to try our products and share feedback.
 
 ### YouTube
-**Description:** Explore ARRIVA's digital products, app demonstrations, new features, and practical technology content. Follow the journey as we build, test, and improve products across travel, communication, and AI developer tools.
+**Description:** Explore ARRIVAA's digital products, app demonstrations, new features, and practical technology content. Follow the journey as we build, test, and improve products across travel, communication, and AI developer tools.
 
 ## Content pillars
 1. Product demos and use cases (40%)
@@ -31,7 +31,7 @@ Explore what we're building ↓
 4. Product updates and user feedback (20%)
 
 ## First nine posts
-1. **Meet ARRIVA** — Carousel. Introduce the brand and tagline. CTA: Follow the journey.
+1. **Meet ARRIVAA** — Carousel. Introduce the brand and tagline. CTA: Follow the journey.
 2. **The three products** — Carousel. Tourist Guide, NEXUS, ORVIX; one sentence each. CTA: Which would you like to explore?
 3. **ORVIX in action** — Reel/Short. Screen recording of the actual local Ollama workflow. CTA: See the setup / try it if available.
 4. **A real problem, a practical solution** — Carousel focused on one verified product use case.
@@ -45,11 +45,11 @@ Explore what we're building ↓
 ### Brand introduction
 Ideas are everywhere. Building something useful takes action.
 
-Meet ARRIVA — a technology brand and community exploring ideas, building digital products, and sharing practical knowledge about technology and AI.
+Meet ARRIVAA — a technology brand and community exploring ideas, building digital products, and sharing practical knowledge about technology and AI.
 
 Follow along as we build, test, and improve.
 
-#ARRIVA #IdeasIntoInnovation #DigitalProducts
+#ARRIVAA #IdeasIntoInnovation #DigitalProducts
 
 ### Product demo
 Here's [PRODUCT NAME] in action.
@@ -58,7 +58,7 @@ This demo shows how to [VERIFIED TASK] and why it can help with [SPECIFIC USER N
 
 Explore it here: [WORKING PRODUCT LINK]
 
-#ARRIVA #[PRODUCTTAG] #TechProducts
+#ARRIVAA #[PRODUCTTAG] #TechProducts
 
 ### Behind the build
 A product is shaped by the small decisions, tests, and improvements behind the scenes.
@@ -67,7 +67,7 @@ Here's what changed in [PRODUCT NAME] this week: [REAL CHANGE].
 
 What would you improve next?
 
-#ARRIVA #BuildInPublic #ProductDevelopment
+#ARRIVAA #BuildInPublic #ProductDevelopment
 
 ### User feedback
 We're improving [PRODUCT NAME] and want to understand what would help most.
@@ -76,7 +76,7 @@ Which would be more useful: [OPTION A] or [OPTION B]?
 
 Tell us why in the comments.
 
-#ARRIVA #UserFeedback #ProductBuilding
+#ARRIVAA #UserFeedback #ProductBuilding
 
 ## Four short video scripts
 ### 1. Product reveal (20 sec)
@@ -96,7 +96,7 @@ Tell us why in the comments.
 - 3–9s: Show design/code/test process.
 - 9–17s: Show a real improvement or bug fix.
 - 17–22s: Show the result.
-- 22–25s: "Follow ARRIVA for the next update."
+- 22–25s: "Follow ARRIVAA for the next update."
 
 ### 4. ORVIX local workflow (20 sec)
 - 0–3s: "Want to experiment with an API workflow without starting with a paid hosted API?"
@@ -112,7 +112,7 @@ Aim for 3 main posts per week plus lightweight stories. Batch-record demos to ke
 |---|---|
 | 1 | Finalize profiles, bio, links, and brand templates |
 | 2 | Story poll asking what technology problems people face |
-| 3 | Post 1: Meet ARRIVA |
+| 3 | Post 1: Meet ARRIVAA |
 | 4 | Reply to comments; engage with relevant accounts |
 | 5 | Reel 1: Product reveal |
 | 6 | Story: behind the scenes |

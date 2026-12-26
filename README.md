@@ -1,6 +1,6 @@
-# ARRIVA — Software Studio & Product Suite
+# ARRIVAA — Software Studio & Product Suite
 
-**ARRIVA** — *Ideas Into Innovation.*  
+**ARRIVAA** — *Ideas Into Innovation.*  
 Independent software engineering studio based in Pune, Maharashtra, India, run by developer Sachin Bableshwar. We build native Android applications and developer utilities focused on offline utility, privacy, and simplicity.
 
 - **Live Website:** [https://arrivaa.tech](https://arrivaa.tech)
@@ -114,22 +114,29 @@ ARRIVAA/
 
 ## Contributors
 
-Tourist Guide is built collaboratively with independent makers, designers, and researchers in Pune:
+Each ARRIVAA project tracks its own contributors independently:
 
-1. **Sachin Bableshwar** (Lead Developer)
-   - **Contribution:** Android Architecture, Room Database, API integration & core system engineering.
+- **Tourist Guide (Android):** Sachin Bableshwar, Srushti Bagad, Atharva Jaju
+- **Voxa (Windows Beta):** Sachin Bableshwar, Srushti Bagad
+- **NEXUS (Concept):** Sachin Bableshwar, Srushti Bagad
+- **ORVIX (Concept):** Sachin Bableshwar, Srushti Bagad
+
+Studio members & profiles:
+
+1. **Sachin Bableshwar** (Founder & Lead Developer)
+   - **Contribution:** Architecture, core engineering & systems across ARRIVAA products.
    - **Profiles:** [GitHub](https://github.com/Sachin85469) &middot; [LinkedIn](https://www.linkedin.com/in/sachin-bableshwar-657853392/)
-2. **Srushti Bagad** (Co-Founder & UI/UX Contributor)
-   - **Contribution:** UI/UX Design, Route Algorithm flows, on-device Google ML Kit translation & phrasebook.
+2. **Srushti Bagad** (Core Contributor)
+   - **Contribution:** UI/UX, routing flows, ML integration & product design across Tourist Guide, Voxa, NEXUS & ORVIX.
    - **Profiles:** [GitHub](https://github.com/bagadsrushti) &middot; [LinkedIn](https://www.linkedin.com/in/srushti-bagad/)
-3. **Atharva Surange** (Contributor)
-   - **Contribution:** Offline Topographic Maps, osmdroid integration & Sahyadri mountain trail caching.
-   - **Profile:** [GitHub](https://github.com/atharvasur-hub)
-4. **Atharva Jaju** (Contributor)
-   - **Contribution:** Destination Research, Maharashtra fort & heritage metadata & Marathi curation.
+3. **Atharva Jaju** (Contributor — Tourist Guide)
+   - **Contribution:** Destination research, Maharashtra fort & heritage metadata & Marathi curation.
    - **Profile:** [LinkedIn](https://www.linkedin.com/search/results/all/?keywords=Atharva%20Jaju)
-5. **Atharva Bodke** (Contributor)
-   - **Contribution:** QA Testing, cross-device Android compatibility verification & closed beta coordination.
+4. **Atharva Surange** (Studio Collaborator — Project credits TBA)
+   - **Focus:** Offline topographic maps & osmdroid.
+   - **Profile:** [GitHub](https://github.com/atharvasur-hub)
+5. **Atharva Bodke** (Studio Collaborator — Project credits TBA)
+   - **Focus:** QA testing & closed beta coordination.
    - **Location:** Pune, Maharashtra, India
 
 ---
@@ -137,7 +144,7 @@ Tourist Guide is built collaboratively with independent makers, designers, and r
 ## Contact & Grievance Redressal
 
 **Sachin Bableshwar**  
-Lead Developer & Privacy Contact, ARRIVA  
+Lead Developer & Privacy Contact, ARRIVAA  
 Pune, Maharashtra, India  
 Email: [sachinbableshwar1828@gmail.com](mailto:sachinbableshwar1828@gmail.com)  
 GitHub: [https://github.com/Sachin85469](https://github.com/Sachin85469)

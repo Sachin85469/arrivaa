@@ -1,6 +1,6 @@
-# ARRIVA — Future Tasks & Launch Checklist
+# ARRIVAA — Future Tasks & Launch Checklist
 
-This document tracks pending follow-ups for **ARRIVA** (`https://arrivaa.tech`), **Voxa** (`VOICE`), **Tourist Guide**, **NEXUS**, and **ORVIX**.
+This document tracks pending follow-ups for **ARRIVAA** (`https://arrivaa.tech`), **Voxa** (`VOICE`), **Tourist Guide**, **NEXUS**, and **ORVIX**.
 
 > Last updated: 2026-12-21  
 > Current live website commit before this doc: `55aab2c` (Warm Matte Studio 3D redesign deployed via GitHub Actions run `50807648116`).

@@ -1,7 +1,7 @@
-# ARRIVA Brand Guide
+# ARRIVAA Brand Guide
 
 ## Brand foundation
-**Brand:** ARRIVA  
+**Brand:** ARRIVAA  
 **Tagline:** Ideas Into Innovation.  
 **Role:** Technology brand and community promoting digital products and sharing practical technology, software development, and AI content.
 
@@ -33,8 +33,8 @@ Balanced professional and casual. Explain the benefit first, show real product b
 - **Deep slate ink:** `#151A25` (secondary `#313B4E`, muted `#465168`)
 - **Hardware preview screens:** Smoked obsidian glass (`rgba(12, 15, 22, 0.88)`) with signal coral (`#FF5A36`) scoped strictly to Voxa / ORVIX hardware displays
 - **Typefaces:** `Fraunces` (editorial display headings), `Inter` (body/UI), and `JetBrains Mono` (versions, shortcuts, SHA-256), all self-hosted WOFF2
-- **Navigation:** Product-agnostic frosted header (`Home · Products · Releases · About · Support` + `Explore Projects`) and scalable 4-column glass footer (`ARRIVA · Products · Resources · Legal`)
-- **Wordmark & domain:** `ARRIVA` studio wordmark on `arrivaa.tech` (`arrivaa-6bab1`)
+- **Navigation:** Product-agnostic frosted header (`Home · Products · Releases · About · Support` + `Explore Projects`) and scalable 4-column glass footer (`ARRIVAA · Products · Resources · Legal`)
+- **Wordmark & domain:** `ARRIVAA` studio wordmark on `arrivaa.tech` (`arrivaa-6bab1`)
 
 ## Usage
 - Let `#6D28D9` purple serve as the single primary interactive accent.
@@ -42,10 +42,10 @@ Balanced professional and casual. Explain the benefit first, show real product b
 - Use `#1E1B16` deep charcoal for headings and body copy to preserve strong contrast.
 - Keep layouts spacious, readable, and mobile-friendly with `>= 44x44px` touch targets.
 - Prefer genuine app screenshots and screen recordings over generic stock visuals.
-- Product brands use the unified naming system: ARRIVA Tourist Guide, ARRIVA Voxa, ARRIVA NEXUS, ARRIVA ORVIX.
+- Product brands use the unified naming system: ARRIVAA Tourist Guide, ARRIVAA Voxa, ARRIVAA NEXUS, ARRIVAA ORVIX.
 
 ## Product summaries (verify before publishing)
-- **ARRIVA Tourist Guide:** a tourist guide app for discovering places and planning experiences.
-- **ARRIVA Voxa:** a local-first Windows desktop voice agent built with Python and PySide6, combining Whisper STT, pure-Python CMUdict G2P + ONNX Kokoro-82M neural TTS, Windows UI Automation with vision fallback, smart dictation, and Prompt Studio.
-- **ARRIVA NEXUS:** a chatting app.
-- **ARRIVA ORVIX:** a tool that connects to Ollama running locally and exposes an API workflow for development/testing without requiring a paid external API for that local workflow. Do not imply that all models or use cases are free; local hardware and model requirements still apply.
+- **ARRIVAA Tourist Guide:** a tourist guide app for discovering places and planning experiences.
+- **ARRIVAA Voxa:** a local-first Windows desktop voice agent built with Python and PySide6, combining Whisper STT, pure-Python CMUdict G2P + ONNX Kokoro-82M neural TTS, Windows UI Automation with vision fallback, smart dictation, and Prompt Studio.
+- **ARRIVAA NEXUS:** a chatting app.
+- **ARRIVAA ORVIX:** a tool that connects to Ollama running locally and exposes an API workflow for development/testing without requiring a paid external API for that local workflow. Do not imply that all models or use cases are free; local hardware and model requirements still apply.
